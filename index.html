@@ -1,24 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kage — Where stillness reveals the unseen</title>
-<meta name="description" content="A five-chapter night walk through a Kyoto mountain temple. Charred cypress, lantern light and a vermilion moon, rendered live in WebGL.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070a'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23e0231c'/%3E%3Crect x='4' y='8' width='24' height='2.6' fill='%23dfe7e0'/%3E%3Crect x='7' y='13' width='18' height='2' fill='%23dfe7e0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="secret-pathways-assets/fonts.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title data-i18n="meta.title">Huế — Một chiều trong hoàng thành</title>
+<meta content="Qua Ngọ Môn, dọc cầu Trung Đạo và bên hồ Thái Dịch: một cuộc dạo bước khám phá Cố đô Huế trong ánh chiều tà." data-i18n-content="meta.description" name="description"/>
+<link rel="icon" type="image/png" sizes="32x32" href="secret-pathways-assets/icons/association-32.png?v=79622199c0"/>
+<link rel="icon" type="image/png" sizes="16x16" href="secret-pathways-assets/icons/association-16.png?v=79622199c0"/>
+<link rel="shortcut icon" href="secret-pathways-assets/icons/association.ico?v=79622199c0"/>
+<link rel="apple-touch-icon" sizes="180x180" href="secret-pathways-assets/icons/association-180.png?v=79622199c0"/>
+<link href="secret-pathways-assets/fonts.css" rel="stylesheet"/>
 <style>
 /* ============================================================= tokens */
 :root{
-  --ink:#05070a;          /* page black */
-  --ink-2:#0a0e12;        /* raised black */
+  --ink:#141719;          /* page black */
+  --ink-2:#201e23;        /* raised black */
   --bone:#dfe7e0;         /* the pale sage white of the wordmark */
   --bone-dim:#aab4ad;
   --muted:#78837c;
   --line:rgba(223,231,224,.13);
   --line-soft:rgba(223,231,224,.07);
-  --vermilion:#e0231c;
-  --ember:#ff5a3c;
+  --vermilion:#b96748;
+  --ember:#e7ac79;
   --gold:#c9a24a;
   --pad:clamp(20px, 3.4vw, 56px);
   --nav-h:84px;
@@ -30,7 +34,7 @@
 html{ -webkit-text-size-adjust:100%; scroll-behavior:auto; }
 body{
   margin:0; background:var(--ink); color:var(--bone);
-  font-family:'Onest',system-ui,-apple-system,'Helvetica Neue',sans-serif;
+  font-family:'HueSans','HueChinese',system-ui,-apple-system,'Helvetica Neue',sans-serif;
   font-weight:300; font-size:16px; line-height:1.6;
   -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
   overflow-x:hidden;
@@ -48,12 +52,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 #grain{
   position:fixed; inset:-1px; z-index:60; pointer-events:none;
-  opacity:.055; mix-blend-mode:overlay;
+  opacity:.022; mix-blend-mode:overlay;
   background-repeat:repeat; background-size:180px 180px;
 }
 #vignette{
   position:fixed; inset:0; z-index:55; pointer-events:none;
-  background:radial-gradient(125% 95% at 50% 42%, transparent 40%, rgba(2,4,6,.55) 100%);
+  background:radial-gradient(125% 95% at 50% 42%, transparent 40%, rgba(2,4,6,.19) 100%);
 }
 .page{ position:relative; z-index:10; }
 
@@ -62,7 +66,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase;
   color:var(--bone-dim); text-shadow:0 1px 16px rgba(3,6,8,.9);
 }
-.jp{ font-family:'NotoJP','Onest',sans-serif; font-weight:400; }
+.locale-note{ font-family:'HueSans','HueChinese',sans-serif; font-weight:400; }
 h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .display{
   text-transform:uppercase; line-height:1.055; letter-spacing:-.012em;
@@ -100,8 +104,9 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 #pre.done{ opacity:0; visibility:hidden; pointer-events:none; }
 .pre-in{ width:min(420px,74vw); text-align:center; }
-.pre-mark{ margin:0 auto 26px; width:44px; height:44px; opacity:.9; }
-.pre-mark svg{ width:100%; height:100%; display:block; }
+.pre-mark{ margin:0 auto 26px; width:44px; height:44px; }
+.association-logo{ display:block; height:auto; object-fit:contain; flex-shrink:0; }
+.pre-mark .association-logo{ width:44px; }
 .pre-jp{ font-size:12px; letter-spacing:.5em; color:var(--bone-dim); margin-bottom:20px; }
 .pre-bar{ position:relative; height:1px; background:rgba(223,231,224,.14); overflow:hidden; }
 .pre-bar i{ position:absolute; inset:0 100% 0 0; background:var(--bone); transition:right .35s linear; }
@@ -139,7 +144,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .nav.stuck::after{ opacity:1; }
 .nav.hide{ transform:translate3d(0,-101%,0); }
 .brand{ display:flex; align-items:center; gap:11px; flex:0 0 auto; }
-.brand svg{ width:34px; height:34px; display:block; }
+.brand .association-logo{ width:38px; height:auto; }
 .brand-tx{ display:flex; flex-direction:column; line-height:1; gap:3px; }
 .brand-tx b{ font-size:12px; font-weight:500; letter-spacing:.26em; }
 .brand-tx i{ font-style:normal; font-size:8px; letter-spacing:.34em; color:var(--muted); }
@@ -200,14 +205,14 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   width:clamp(150px,16vw,262px); display:block;
   transition:transform .8s var(--ease-out);
 }
-.peek-fr{ display:block; aspect-ratio:16/10;
+.peek-fr{ display:block; aspect-ratio:2/1;
   background:linear-gradient(180deg, rgba(3,6,9,.04) 24%, rgba(3,6,9,.48) 100%),
     url('secret-pathways-assets/generated/kage-sanmon-preview.webp') center / cover no-repeat;
   outline:1px solid rgba(223,231,224,.16); outline-offset:-1px;
   box-shadow:0 34px 70px -30px rgba(0,0,0,.9); transition:outline-color .5s; }
 .peek:hover{ transform:translate3d(0,-5px,0); }
 .peek:hover .peek-fr{ outline-color:rgba(223,231,224,.42); }
-.peek-play{ position:absolute; top:0; right:0; left:0; bottom:auto; aspect-ratio:16/10;
+.peek-play{ position:absolute; top:0; right:0; left:0; bottom:auto; aspect-ratio:2/1;
   display:grid; place-items:center; pointer-events:none; }
 .peek-play svg{ width:clamp(30px,3.2vw,46px); height:auto; filter:drop-shadow(0 2px 12px rgba(0,0,0,.7));
   transition:transform .55s var(--ease-out); }
@@ -277,7 +282,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
    into this rectangle with a scissored viewport, so each card is a live
    window onto a different corner of the sanctuary */
 .card-fr{
-  position:relative; aspect-ratio:4/5; background:transparent;
+  position:relative; aspect-ratio:4/5; background:transparent; isolation:isolate;
   outline:1px solid var(--line-soft); outline-offset:-1px;
   transition:outline-color .5s var(--ease);
 }
@@ -307,69 +312,26 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .on-cloth{ background:none !important; outline:0 !important; overflow:visible; }
 .on-cloth::after{ display:none; }
 
-/* ------------------------------------------------- the lights in the stills
-   The three plates each have one source in them — two blood moons and a lit
-   stone lantern — and they are the only warm thing in an otherwise cold set of
-   images. A glow laid over each one, screened so it adds light rather than
-   painting over it, is enough to make a flat still look like it is burning.
-
-   Two tracks per light, at durations that do not divide into each other: the
-   wrapper swells, the gradient inside it pulses. One track on its own reads as
-   a loop within a couple of seconds; two beating against each other do not
-   come back around inside the time anyone looks at a card.
-
-   The moon and the lantern are not the same event. A flame gutters — short,
-   irregular, deep — so the lantern's track is written unevenly by hand. A moon
-   only breathes through moving air, so the moons get a slow, shallow swell and
-   nothing more. Giving them both a flicker is what makes this kind of thing
-   look like a novelty; the difference is the whole effect. */
-.card-fr{ isolation:isolate; }        /* keep the screen blend inside the card */
-.glow{
-  position:absolute; z-index:1; pointer-events:none;
-  left:var(--gx); top:var(--gy); width:calc(var(--gr) * 2); aspect-ratio:1;
-  translate:-50% -50%;                /* leaves transform free for the swell */
-  mix-blend-mode:screen;
-  animation:glow-swell var(--gt2) var(--ease-io) infinite alternate;
-}
-.glow::before{
-  content:''; position:absolute; inset:0; border-radius:50%;
-  background:radial-gradient(closest-side, var(--gc1), var(--gc2) 40%, transparent 72%);
-  animation:glow-pulse var(--gt) var(--ease-io) infinite;
-}
-@keyframes glow-swell{ from{ transform:scale(.93); } to{ transform:scale(1.07); } }
-@keyframes glow-pulse{ from{ opacity:.78; } 50%{ opacity:1; } to{ opacity:.78; } }
-/* a flame does not breathe, it gutters */
-@keyframes glow-flame{
-  0%{ opacity:.74 }   6%{ opacity:.97 }  12%{ opacity:.63 }  19%{ opacity:.90 }
-  27%{ opacity:.55 }  34%{ opacity:.94 } 42%{ opacity:.71 }  51%{ opacity:1 }
-  58%{ opacity:.60 }  66%{ opacity:.88 } 74%{ opacity:.67 }  83%{ opacity:.96 }
-  91%{ opacity:.72 } 100%{ opacity:.74 }
-}
-.glow--flame::before{ animation-name:glow-flame; }
-.glow--flame{ animation-duration:var(--gt2); }
-@media (prefers-reduced-motion:reduce){
-  .glow, .glow::before{ animation:none; }
-}
 .no-webgl .card-fr{ background:linear-gradient(150deg,#101a1d,#0a0d10 62%,#1a0c0b); }
 /* If WebGL will not start, the page stays a page: the scene simply becomes a
    still, and the wordmark moves from the 3-D layer into the document. */
-.word-fb{ display:none; }
+.word-fb{ display:none; white-space:pre-line; text-align:center; text-transform:none; }
+.word-fb span{display:block}.word-fb-kicker{font-size:.46em;line-height:1.5}.word-fb-main{line-height:1.25}
 .no-webgl #gl, .no-webgl .peek-play{ display:none; }
-/* fixed, or the gradient is measured against a 6000-pixel body box and the
-   moon ends up somewhere around the curriculum table */
+/* Keep the dusk fallback tied to the viewport, just like the live sky. */
 .no-webgl body{ background:
-  radial-gradient(11vw 11vw at 73% 17%, rgba(232,52,28,.95), rgba(158,20,16,.62) 44%, rgba(96,12,12,.20) 64%, transparent 72%),
-  radial-gradient(38vw 32vw at 50% 46%, rgba(228,104,24,.40), rgba(122,42,10,.18) 54%, transparent 74%),
-  radial-gradient(120% 80% at 50% 0%, rgba(120,150,158,.16), transparent 60%), #05070a;
+  radial-gradient(90% 65% at 70% 15%, rgba(213,151,124,.34), transparent 72%),
+  linear-gradient(#655366, #4d5960 55%, #141719);
   background-attachment:fixed; }
-.no-webgl .peek-fr{ background:linear-gradient(160deg,#162326,#0b1013 55%,#241010); }
 .no-webgl .word-fb{
-  display:block; position:absolute; left:0; right:0; bottom:16%; z-index:1;
-  font-family:'Wordmark','Onest',sans-serif; font-weight:600; font-size:21.4vw; line-height:.78;
+  display:block; position:absolute; left:0; right:0; top:70vh; bottom:auto; z-index:1;
+  font-family:'HueSans','HueChinese',sans-serif; font-weight:600; font-size:min(18vw,11.5vh); line-height:1;
   letter-spacing:.052em; text-align:center; pointer-events:none;
   background:linear-gradient(#e2ece5, #97a89c); -webkit-background-clip:text; background-clip:text;
   color:transparent;
 }
+.no-webgl .word-fb-kicker{line-height:1.3}.no-webgl .word-fb-main{line-height:1.15}
+@media(max-aspect-ratio:1.05){.no-webgl .word-fb{top:58vh}}
 /* The live hero has no foot scrim, but the fallback still needs one: there it
    stands on a bright CSS sky rather than a night scene, and the chips and the
    wordmark have nothing else holding them off it. So this carries the whole
@@ -380,7 +342,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .card-lab{ position:absolute; left:16px; right:16px; bottom:14px; z-index:2;
   display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
 .card-lab b{ font-size:clamp(13px,1.15vw,17px); font-weight:400; letter-spacing:.02em; text-transform:uppercase; }
-.card-lab .jp{ font-size:11px; letter-spacing:.3em; color:rgba(223,231,224,.62); }
+.card-lab .locale-note{ font-size:11px; letter-spacing:.3em; color:rgba(223,231,224,.62); }
 .card-ar{ position:absolute; top:14px; right:14px; z-index:2; width:26px; height:26px;
   opacity:0; transform:translate3d(-4px,4px,0); transition:.5s var(--ease-out); }
 .card:hover .card-ar{ opacity:1; transform:none; }
@@ -406,7 +368,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .les .k{ font-size:11px; letter-spacing:.16em; color:var(--muted); font-variant-numeric:tabular-nums; transition:color .4s; }
 .les:hover .k{ color:var(--vermilion); }
 .les h3{ font-size:clamp(16px,1.5vw,23px); font-weight:400; letter-spacing:-.005em; }
-.les h3 em{ font-style:normal; font-family:'NotoJP',sans-serif; font-size:.72em; color:var(--muted); margin-left:12px; letter-spacing:.24em; }
+.les h3 em{ font-style:normal; font-family:'HueSans','HueChinese',sans-serif; font-size:.72em; color:var(--muted); margin-left:12px; letter-spacing:.24em; }
 .les p{ margin:0; font-size:13px; line-height:1.6; color:#909b95; text-shadow:0 1px 16px rgba(3,6,8,.92); }
 .les .t{ text-align:right; font-size:11px; letter-spacing:.14em; color:#8b958f; font-variant-numeric:tabular-nums; text-shadow:0 1px 16px rgba(3,6,8,.92); }
 .les .bar{ position:absolute; left:0; bottom:-1px; height:1px; width:100%; background:var(--vermilion);
@@ -546,8 +508,8 @@ body[data-layout-hero="b"] .chip .tx{
 body[data-layout-hero="b"] .peek{
   left:auto; right:var(--pad); top:auto; bottom:clamp(38px,7vh,96px);
 }
-body[data-layout-hero="b"] .peek-cap b.jp{ font-size:clamp(20px,2.2vw,34px); letter-spacing:.18em; }
-/* The Japanese title reads down the right edge, hung under the navigation —
+body[data-layout-hero="b"] .peek-cap b.locale-note{ font-size:clamp(20px,2.2vw,34px); letter-spacing:.18em; }
+/* The destination title reads down the right edge, hung under the navigation —
    the one mark on that side of the frame now that the romanization has gone. */
 body[data-layout-hero="b"] .hero-side{
   left:auto; right:var(--pad); top:calc(var(--nav-h) + clamp(14px,3vh,42px));
@@ -626,7 +588,7 @@ body[data-layout-footer="b"] .foot-brand{
   grid-column:1 / -1; display:grid; grid-template-columns:70px minmax(0,1fr); align-items:center;
   padding-bottom:34px; margin-bottom:8px; border-bottom:1px solid var(--line-soft);
 }
-body[data-layout-footer="b"] .foot-brand svg{ width:54px; height:54px; }
+body[data-layout-footer="b"] .foot-brand .association-logo{ width:54px; height:auto; }
 body[data-layout-footer="b"] .foot-brand p{
   margin:0; max-width:48ch; font-size:clamp(18px,2vw,30px); line-height:1.35; color:var(--bone-dim);
 }
@@ -636,7 +598,7 @@ body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
 body[data-layout-footer="b"] .foot-base{ display:grid; grid-template-columns:1fr auto 1fr; }
 body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
-/* ================================================= foreground layers (KAGE)
+/* ================================================= foreground layers (HUE)
    The transparent PNG library in secret-pathways-assets/foreground/png is
    introduced as a near plane. Each section carries one .fg box holding a few
    cut-outs that stand between the live sanctuary and the reading: the scene
@@ -692,7 +654,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 .fg-el > img{
   width:100%; height:auto;   /* the width/height attrs hold the box before the lazy image lands */
   opacity:1;
-  filter:saturate(.88) brightness(.86);
+  filter:saturate(.96) brightness(.98);
 }
 .fg-el--flip > img{ transform:scaleX(-1); }
 /* each piece waits off the edge it is anchored to until its chapter is called */
@@ -743,44 +705,44 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
    left:0, not a negative offset — the plate is trimmed to its own artwork, so
    pulling it off-frame cuts the gate itself rather than trimming empty margin.
    Its left edge sits on the viewport's. */
-[data-fg="gate"] .fg-wall  { left:0; bottom:-30px; width:clamp(430px,47vw,780px); }
-[data-fg="gate"] .fg-pine  { right:-4%; bottom:-46px; width:clamp(190px,21vw,370px); }
-[data-fg="gate"] .fg-grass { left:3%;   bottom:-150px; width:clamp(420px,60vw,1050px); }
+[data-fg="gate"] .fg-wall  { left:0; bottom:-18px; width:clamp(430px,47vw,780px); }
+[data-fg="gate"] .fg-pine  { right:-7%; bottom:-46px; width:clamp(190px,18vw,310px); }
+[data-fg="gate"] .fg-grass { left:-7%; bottom:-180px; width:clamp(420px,50vw,880px); }
 
 /* — II · still gardens: sakura and maple sweep in from the two lower corners
      and carry their whole length, a lit lantern and a low bush hold the edges */
-[data-fg="pathways"] .fg-sakura { left:-6%;  bottom:-86px;  width:clamp(430px,50vw,880px); }
-[data-fg="pathways"] .fg-leaves { right:-6%; bottom:-62px;  width:clamp(330px,38vw,670px); }
-[data-fg="pathways"] .fg-lantern{ left:-1%;  bottom:-96px;  width:clamp(120px,13vw,215px); }
+[data-fg="pathways"] .fg-sakura { left:-6%; bottom:-150px; width:clamp(260px,28vw,490px); }
+[data-fg="pathways"] .fg-leaves { right:-6%; bottom:-135px; width:clamp(240px,26vw,460px); }
+[data-fg="pathways"] .fg-lantern{ left:-1%; bottom:-130px; width:clamp(100px,9vw,160px); }
 [data-fg="pathways"] .fg-bush   { right:-4%; bottom:-38px;  width:clamp(250px,30vw,530px); }
-/* the lantern is the one lit object in the library — it keeps its ember */
-[data-fg="pathways"] .fg-lantern > img{ filter:saturate(.96) brightness(1); }
+/* The bronze column reflects the same late sun as the other cut-outs. */
+[data-fg="pathways"] .fg-lantern > img{ filter:saturate(.96) brightness(.98); }
 [data-fg="pathways"] .fg-leaves > img{ transform-origin:100% 40%; }
 
 /* — III · sacred craft: basalt and a low wall fragment bracket the atlas and
      a stand of grass ties them together, all three below the plate grid */
-[data-fg="lessons"] .fg-wall   { right:-8%; bottom:-78px; width:clamp(390px,50vw,870px); }
-[data-fg="lessons"] .fg-stones { left:-4%;  bottom:-48px; width:clamp(250px,30vw,530px); }
+[data-fg="lessons"] .fg-wall   { right:-8%; bottom:-22px; width:clamp(390px,50vw,870px); }
+[data-fg="lessons"] .fg-stones { left:-4%;  bottom:-20px; width:clamp(250px,30vw,530px); }
 [data-fg="lessons"] .fg-grass  { left:24%;  bottom:-84px; width:clamp(280px,33vw,580px); }
 
 /* — IV · afterlight: a far hill closes the horizon, the shrine ruins stand at
      the left of it, grass banks the right, one branch hangs into the corner */
-[data-fg="eternity"] .fg-hill   { left:-8%; width:min(150vh,116%); bottom:calc(-1 * min(20vh,15.5vw)); }
+[data-fg="eternity"] .fg-hill   { left:-8%; width:min(150vh,116%); bottom:calc(-1 * min(9vh,6vw)); }
 [data-fg="eternity"] .fg-ruins  { left:-5%;  bottom:-32px; width:clamp(240px,28vw,500px); }
 [data-fg="eternity"] .fg-grass  { right:-7%; bottom:-60px; width:clamp(300px,37vw,670px); }
 [data-fg="eternity"] .fg-sakura { left:-15%; bottom:-70px; width:clamp(280px,33vw,580px); }
 
 /* — colophon: one restrained planting along the lower edge, nothing above it */
-[data-fg="foot"] .fg-bush   { left:-6%;  bottom:-110px; width:clamp(230px,28vw,480px); }
+[data-fg="foot"] .fg-bush   { left:-6%;  bottom:-22px; width:clamp(230px,28vw,480px); }
 [data-fg="foot"] .fg-grass  { right:-5%; bottom:-98px;  width:clamp(255px,30vw,530px); }
-[data-fg="foot"] .fg-stones { left:36%;  bottom:-104px; width:clamp(190px,22vw,370px); }
+[data-fg="foot"] .fg-stones { left:36%;  bottom:-20px; width:clamp(190px,22vw,370px); }
 
 @media (max-width:1080px){
   /* the columns have collapsed and the copy has taken the width back, so the
      framing layers step down rather than crowd it */
   [data-fg="gate"] .fg-wall      { width:clamp(390px,42vw,600px); }
-  [data-fg="pathways"] .fg-sakura{ width:clamp(400px,46vw,660px); }
-  [data-fg="pathways"] .fg-leaves{ width:clamp(310px,35vw,500px); }
+  [data-fg="pathways"] .fg-sakura{ width:clamp(260px,28vw,370px); }
+  [data-fg="pathways"] .fg-leaves{ width:clamp(240px,26vw,350px); }
   [data-fg="lessons"] .fg-wall   { width:clamp(360px,45vw,640px); }
   [data-fg="eternity"] .fg-sakura{ width:clamp(260px,30vw,430px); }
 }
@@ -881,331 +843,377 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   [data-rv]{ opacity:1 !important; transform:none !important; }
   .mask-line > span,.word{ opacity:1 !important; transform:none !important; }
 }
-</style>
-</head>
-<body data-layout-hero="b" data-layout-story="b" data-layout-gallery="b"
-      data-layout-curriculum="b" data-layout-closing="b" data-layout-footer="b">
 
-<canvas id="gl" aria-hidden="true"></canvas>
+/* Locale controls and font metrics: preserve the page's existing compositions. */
+html{overflow-anchor:none}
+body{font-synthesis:weight}
+.display{line-height:1.18}
+.word-mask{padding-block:.12em; margin-block:-.12em}
+.word{transition-delay:var(--word-delay,0ms)}
+[data-i18n]{overflow-wrap:break-word}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.language-switch{position:fixed;z-index:54;top:28px;right:var(--pad);display:flex;align-items:center;gap:6px;height:28px;padding:0 7px;border:1px solid var(--line);border-radius:20px;background:rgba(20,23,25,.88);font-size:10px;letter-spacing:.06em;white-space:nowrap}
+.language-switch button{padding:4px 3px;min-width:24px;line-height:18px;color:var(--bone-dim);font-weight:500}
+.language-switch button[aria-pressed="true"]{color:var(--ember)}
+.language-switch > span{color:var(--muted)}
+.language-switch button:focus-visible{outline:1px solid var(--gold);outline-offset:1px;border-radius:3px}
+.nav{padding-right:calc(var(--pad) + 145px)}
+.nav-burger{display:none}
+.nav-link,.nav-link span{height:22px;line-height:22px}
+.brand-tx i{letter-spacing:.19em}
+.peek-cap{align-items:flex-start}
+body[data-layout-hero="b"] .peek-cap b.locale-note{font-size:clamp(15px,1.5vw,22px);letter-spacing:.02em;line-height:1.3;flex-shrink:1;min-width:0}
+.peek-cap i{letter-spacing:.08em;min-width:0;overflow-wrap:anywhere}
+.card-lab{gap:10px;align-items:flex-end}
+.card-lab b{line-height:1.35;min-width:0}
+.card-lab .locale-note{font-size:10px;white-space:nowrap}
+body[data-layout-story="b"] .gate-grid h2{max-width:17ch}
+.hero-side .v{max-height:52vh}
+.locale-note{font-family:'HueSans','HueChinese',sans-serif}
+html[lang="zh-CN"] body{font-family:'HueChinese','HueSans',sans-serif}
+html[lang="zh-CN"] .display{line-height:1.3}
+html[lang="zh-CN"] .eyebrow,html[lang="zh-CN"] .nav-link{letter-spacing:.12em}
+html[lang="zh-CN"] .word-mask{vertical-align:top}
+@media(max-width:1080px){.nav{gap:16px}.nav-links{gap:18px}.nav-link{letter-spacing:.08em}.brand-tx i{letter-spacing:.1em}}
+@media(max-width:820px){
+ .nav{padding-right:calc(var(--pad) + 145px);gap:10px}
+ .nav-burger{display:block;margin-left:auto;width:24px}
+ .language-switch{gap:3px;padding:0 5px;top:28px}
+ .brand-tx i{font-size:7px;letter-spacing:.07em}
+ .brand{gap:7px}.brand .association-logo{width:32px;height:auto}
+ .nav-links .nav-link{height:auto;line-height:1.4}
+ .nav-links .nav-link span{height:auto;line-height:1.4}
+ .nav-links .nav-link .alt{display:none}
+ .card-lab .locale-note{font-size:9px}
+ body[data-layout-hero="b"] .hero-top{padding-right:42px}
+ body[data-layout-hero="b"] .hero-side .v{font-size:22px;max-height:40vh}
+ .chip b{letter-spacing:.10em}
+ .foot-base{align-items:flex-start}
+}
+@media(max-width:380px){.brand-tx i{display:none}.nav{padding-right:calc(var(--pad) + 120px)}.language-switch{font-size:9px;gap:1px}.language-switch button{min-width:22px;padding-inline:2px}}
+
+.les h3{max-width:100%;line-height:1.35}
+.les h3 em{display:block;margin:6px 0 0;font-size:.62em;letter-spacing:.1em}
+.fin h2{line-height:1.22}
+</style>
+<link href="secret-pathways-assets/rsvp.css" rel="stylesheet"/>
+</head>
+<body data-layout-closing="b" data-layout-curriculum="b" data-layout-footer="b" data-layout-gallery="b" data-layout-hero="b" data-layout-story="b">
+<canvas aria-hidden="true" id="gl"></canvas>
 <div id="vignette"></div>
 <div id="grain"></div>
 <div class="cur-dot" id="cursor"></div>
-
 <!-- ============================================================ preloader -->
 <div id="pre">
-  <div class="pre-in">
-    <div class="pre-mark">
-      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <circle cx="22" cy="24" r="9.5" stroke="#e0231c" stroke-width="1.2"/>
-        <path d="M6 12h32M9.5 17h25M22 8v28" stroke="#dfe7e0" stroke-width="1.2"/>
-      </svg>
-    </div>
-    <div class="pre-jp jp">影の道</div>
-    <div class="pre-bar"><i id="pre-fill"></i></div>
-    <div class="pre-meta">
-      <span>Raising the mountain temple</span><b><span id="pre-pct">0</span>%</b>
-    </div>
-  </div>
+<div class="pre-in">
+<div class="pre-mark">
+<img class="association-logo" src="secret-pathways-assets/association-logo.jpg" width="337" height="333" alt="Logo Hội Lưu học sinh Việt Nam tại Đại học Trùng Khánh" data-i18n-alt="logo.alt" decoding="async"/>
 </div>
-
+<div class="pre-jp locale-note" data-i18n="pre.title">Chiều trên hoàng thành</div>
+<div class="pre-bar"><i id="pre-fill"></i></div>
+<div class="pre-meta">
+<span data-i18n="pre.loading">Mở lối vào chiều Huế</span><b><span id="pre-pct">0</span>%</b>
+</div>
+</div>
+</div>
 <!-- ============================================================ nav -->
 <header class="nav" id="nav">
-  <a class="brand" href="#top" data-cursor>
-    <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-      <circle cx="22" cy="25" r="8.6" fill="#e0231c" fill-opacity=".9"/>
-      <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"/>
-      <path d="M14 35.5h16" stroke="#dfe7e0" stroke-width="1.2" stroke-opacity=".6"/>
-    </svg>
-    <span class="brand-tx"><b>KAGE</b><i>HIDDEN REALMS OF KYOTO</i></span>
-  </a>
-  <nav class="nav-links" id="navlinks">
-    <a class="nav-link" href="#gate" data-cursor><span>Temples</span><span class="alt">伽藍</span></a>
-    <a class="nav-link" href="#pathways" data-cursor><span>Gardens</span><span class="alt">庭園</span></a>
-    <a class="nav-link" href="#lessons" data-cursor><span>Rituals</span><span class="alt">神事</span></a>
-    <a class="nav-link" href="#eternity" data-cursor><span>Afterlight</span><span class="alt">残光</span></a>
-  </nav>
-  <button class="nav-burger" aria-label="Menu" data-cursor><i></i><i></i></button>
-</header>
-
+<a aria-label="Huế — Một chiều trong hoàng thành" class="brand" data-cursor="" data-i18n-aria-label="meta.title" href="#top">
+<img class="association-logo" src="secret-pathways-assets/association-logo.jpg" width="337" height="333" alt="Logo Hội Lưu học sinh Việt Nam tại Đại học Trùng Khánh" data-i18n-alt="logo.alt" decoding="async"/>
+<span class="brand-tx"><b data-i18n="brand.name">MỘT VÒNG VIỆT NAM</b><i data-i18n="brand.tagline">NGÀY LỄ VĂN HÓA VIỆT NAM</i></span>
+</a>
+<nav aria-label="Các chương khám phá Huế" class="nav-links" data-i18n-aria-label="nav.label" id="navlinks">
+<a class="nav-link" data-cursor="" href="#gate"><span data-i18n="nav.gate">Ngọ Môn</span><span aria-hidden="true" class="alt" data-i18n="nav.gate">Ngọ Môn</span></a>
+<a class="nav-link" data-cursor="" href="#pathways"><span data-i18n="nav.pathways">Lối dạo</span><span aria-hidden="true" class="alt" data-i18n="nav.pathways">Lối dạo</span></a>
+<a class="nav-link" data-cursor="" href="#lessons"><span data-i18n="nav.lessons">Dấu xưa</span><span aria-hidden="true" class="alt" data-i18n="nav.lessons">Dấu xưa</span></a>
+<a class="nav-link" data-cursor="" href="#eternity"><span data-i18n="nav.eternity">Dư chiều</span><span aria-hidden="true" class="alt" data-i18n="nav.eternity">Dư chiều</span></a>
+</nav>
+<button aria-label="Mở menu khám phá" class="nav-burger" data-cursor="" data-i18n-aria-label="menu.open"><i></i><i></i></button>
+</header><div aria-label="Ngôn ngữ" class="language-switch" data-i18n-aria-label="language.label" role="group">
+<button aria-label="Tiếng Việt" data-i18n-aria-label="language.native.vi" aria-pressed="true" data-language="vi" lang="vi" type="button">VI</button><span aria-hidden="true">/</span>
+<button aria-label="English" data-i18n-aria-label="language.native.en" aria-pressed="false" data-language="en" lang="en" type="button">EN</button><span aria-hidden="true">/</span>
+<button aria-label="中文" data-i18n-aria-label="language.native.zh" aria-pressed="false" data-language="zh" lang="zh-CN" type="button">中文</button></div>
+<span aria-atomic="true" aria-live="polite" class="sr-only" id="language-status" role="status"></span>
 <div class="page" id="top">
-
 <!-- ============================================================ hero -->
-<section class="hero" id="hero" data-cam="0">
-  <div class="hero-top">
-    <div class="eyebrow" data-rv="fade"><span class="dot"></span> Chapter 00 — The Hidden Gate</div>
-    <h1 class="display h-hero">
-      <span class="mask-line"><span>Where stillness</span></span>
-      <span class="mask-line"><span>reveals the</span></span>
-      <span class="mask-line"><span>unseen.</span></span>
-    </h1>
-    <p class="hero-sub body" data-rv="up">Enter Kyoto through its quiet thresholds, where ritual,
-      craft, and memory shape the path.</p>
-  </div>
-
-  <div class="hero-spacer"></div>
-
-  <div class="hero-foot">
-    <div class="hero-cue" data-rv="fade"><span>Scroll to enter</span><span class="track"><i></i></span></div>
-    <div class="chapters" id="chips">
-      <div class="chip" data-chip="0" data-rv="up" data-cursor><span class="num">01</span>
-        <span class="tx"><b>Thresholds</b><p>Discover the hidden gates that open on to deeper paths.</p></span></div>
-      <div class="chip" data-chip="1" data-rv="up" data-cursor><span class="num">02</span>
-        <span class="tx"><b>Still Gardens</b><p>Witness the courts where silence gently unfolds.</p></span></div>
-      <div class="chip" data-chip="2" data-rv="up" data-cursor><span class="num">03</span>
-        <span class="tx"><b>Sacred Craft</b><p>Embrace the hands and heritage that shape devotion.</p></span></div>
-      <div class="chip" data-chip="3" data-rv="up" data-cursor><span class="num">04</span>
-        <span class="tx"><b>Night Rituals</b><p>Explore the rites that awaken when the day is done.</p></span></div>
-    </div>
-  </div>
-
-  <a class="peek" href="#pathways" data-view="3" data-rv="fade" data-cursor aria-label="Preview: Sanmon, before the bell">
-    <!-- data-frame, or the live view is blitted over the whole anchor and
+<section class="hero" data-cam="0" id="hero">
+<div class="hero-top">
+<div class="eyebrow" data-rv="fade"><span aria-hidden="true" class="dot"></span><span data-i18n="hero.chapter">Lời mở — Chiều ở Huế</span></div>
+<h1 class="display h-hero">
+<span class="mask-line" data-i18n="hero.line1">Chạm vào Huế,</span>
+<span class="mask-line" data-i18n="hero.line2">khi nắng</span>
+<span class="mask-line" data-i18n="hero.line3">chậm rơi.</span>
+</h1>
+<p class="hero-sub body" data-i18n="hero.intro" data-rv="up">Qua những lớp cổng, men theo bờ nước, để một buổi chiều kể chuyện Cố đô.</p>
+</div>
+<div class="hero-spacer"></div>
+<div class="hero-foot">
+<div class="hero-cue" data-rv="fade"><span data-i18n="hero.scroll">Cuộn để dạo bước</span><span class="track"><i></i></span></div>
+<div class="chapters" id="chips">
+<div class="chip" data-chip="0" data-cursor="" data-rv="up"><span class="num">01</span>
+<span class="tx"><b data-i18n="chip.0.title">Qua Ngọ Môn</b><p data-i18n="chip.0.body">Từ khối thành vững chãi đến những mái ngói đón nắng.</p></span></div>
+<div class="chip" data-chip="1" data-cursor="" data-rv="up"><span class="num">02</span>
+<span class="tx"><b data-i18n="chip.1.title">Theo lối nước</b><p data-i18n="chip.1.body">Qua cầu Trung Đạo, ngắm bóng chiều trên hồ Thái Dịch.</p></span></div>
+<div class="chip" data-chip="2" data-cursor="" data-rv="up"><span class="num">03</span>
+<span class="tx"><b data-i18n="chip.2.title">Nhìn thật gần</b><p data-i18n="chip.2.body">Tìm nét rồng trên đá, màu son trên cột và hoa sứ bên thềm.</p></span></div>
+<div class="chip" data-chip="3" data-cursor="" data-rv="up"><span class="num">04</span>
+<span class="tx"><b data-i18n="chip.3.title">Giữ chút chiều</b><p data-i18n="chip.3.body">Dừng lại khi mặt nước giữ những vệt nắng cuối.</p></span></div>
+</div>
+</div>
+<a aria-label="Xem Ngọ Môn và mở chương Lối dạo" class="peek" data-cursor="" data-i18n-aria-label="preview.label" data-i18n-title="preview.label" data-rv="fade" data-view="3" href="#pathways" title="Xem Ngọ Môn và mở chương Lối dạo">
+<!-- data-frame, or the live view is blitted over the whole anchor and
          runs on down behind the caption instead of stopping at the frame -->
-    <span class="peek-fr" data-frame></span>
-    <span class="peek-play"><svg viewBox="0 0 22 22" fill="none"><path d="M8 5.6 16.4 11 8 16.4z" fill="#dfe7e0"/></svg></span>
-    <span class="peek-cap"><b class="jp">山門</b><i>Sanmon — before the bell</i></span>
-  </a>
-
-  <div class="word-fb" aria-hidden="true">KAGE</div>
-
-  <div class="hero-side" data-rv="up">
-    <span class="v jp">影の道</span>
-  </div>
+<span class="peek-fr" data-frame=""></span>
+<span class="peek-play"><svg fill="none" viewbox="0 0 22 22"><path d="M8 5.6 16.4 11 8 16.4z" fill="#dfe7e0"></path></svg></span>
+<span class="peek-cap"><b class="locale-note" data-i18n="preview.title">Ngọ Môn</b><i data-i18n="preview.caption">Nắng cuối trên mái ngói</i></span>
+</a>
+<div aria-hidden="true" class="word-fb" data-i18n="brand.word">HUẾ</div>
+<div class="hero-side" data-rv="up">
+<span class="v locale-note" data-i18n="hero.side">Chiều Huế</span>
+</div>
 </section>
-
 <!-- ============================================================ chapter I -->
-<section class="sec" id="gate" data-cam="1">
-  <!-- foreground: the wall arrives first, the pine at the edge, the grass last -->
-  <div class="fg" data-fg="gate" aria-hidden="true">
-    <span class="fg-el fg-wall" data-fg-in="left">
-      <img src="secret-pathways-assets/foreground/png/temple-wall.webp" alt="" width="1536" height="884" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-pine" data-fg-in="right">
-      <img src="secret-pathways-assets/foreground/png/pine-tree.webp" alt="" width="1024" height="1438" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-grass" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
-    </span>
-  </div>
-  <div class="sec-head" data-rv="fade">
-    <span class="k"><b>01</b> — The Sanmon</span><span class="rule"></span><span class="k jp">山門</span>
-  </div>
-  <div class="gate-grid">
-    <h2 class="display h-sec" data-rv="up">Charred cypress, worn stone, one gate left open.</h2>
-    <div class="gate-copy">
-      <p class="lead" data-rv="up">Kage begins where the city stops: a mountain gate of cedar burned black,
-        standing in its own weather. The soot is not decoration. It is how a board is taught to survive a
-        hundred rainy seasons, and the first thing this place asks you to understand.</p>
-      <p class="body" data-rv="up">Climb the worn steps and the worship hall lifts out of the mist, its paper
-        screens lit from inside like a lantern the size of a house. Above the eaves a vermilion moon holds
-        its place, patient, half hidden. Nothing here is in a hurry. Neither, for the next ninety minutes,
-        are you.</p>
-      <a class="arrowlink" href="#pathways" data-rv="fade" data-cursor>
-        <span>Cross the threshold</span>
-        <span class="ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
-      </a>
-    </div>
-  </div>
-  <div class="gate-stats" data-rv="up">
-    <div><b>05</b><span>Chapters</span></div>
-    <div><b>92</b><span>Minutes</span></div>
-    <div><b>1611</b><span>Hall raised</span></div>
-    <div><b>∞</b><span>Stillness</span></div>
-  </div>
+<section class="sec" data-cam="1" id="gate">
+<!-- foreground: the wall arrives first, the pine at the edge, the grass last -->
+<div aria-hidden="true" class="fg" data-fg="gate">
+<span class="fg-el fg-wall" data-fg-in="left">
+<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/temple-wall.webp" width="2172"/>
+</span>
+<span class="fg-el fg-pine" data-fg-in="right">
+<img alt="" decoding="async" height="1536" loading="lazy" src="secret-pathways-assets/foreground/png/pine-tree.webp" width="1024"/>
+</span>
+<span class="fg-el fg-grass" data-fg-in="up">
+<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/tall-grass.webp" width="1774"/>
+</span>
+</div>
+<div class="sec-head" data-rv="fade">
+<span class="k" data-i18n="gate.chapter">01 — Qua Ngọ Môn</span><span class="rule"></span><span class="k locale-note" data-i18n="gate.note">Cửa ngõ</span>
+</div>
+<div class="gate-grid">
+<h2 class="display h-sec" data-i18n="gate.heading" data-rv="up">Đá giữ dấu xưa. Mái ngói đón chiều.</h2>
+<div class="gate-copy">
+<p class="lead" data-i18n="gate.lead" data-rv="up">Bắt đầu từ Ngọ Môn, nơi khối thành trầm mặc nâng những mái lầu lên nền trời tím hồng. Ánh chiều lướt qua ngói, qua lan can, làm đường nét Cố đô hiện ra từng lớp.</p>
+<p class="body" data-i18n="gate.body" data-rv="up">Đi chậm qua lối cổng. Ở phía trước là những khoảng sân mở, cột son và mặt nước. Không cần vội tìm hết mọi điều; chỉ một vệt nắng trên bậc đá cũng đủ để bắt đầu câu chuyện.</p>
+<a class="arrowlink" data-cursor="" data-rv="fade" href="#pathways">
+<span data-i18n="gate.cta">Theo lối vào thành</span>
+<span class="ar"><svg fill="none" viewbox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg></span>
+</a>
+</div>
+</div>
+<div class="gate-stats" data-rv="up">
+<div><b>04</b><span data-i18n="stat.0">Chương khám phá</span></div>
+<div><b>03</b><span data-i18n="stat.1">Góc nhìn</span></div>
+<div><b>01</b><span data-i18n="stat.2">Chiều ở Huế</span></div>
+<div><b>∞</b><span data-i18n="stat.3">Điều để nhớ</span></div>
+</div>
 </section>
-
 <!-- ============================================================ chapter II -->
-<section class="sec" id="pathways" data-cam="2">
-  <!-- foreground: the garden frames the mosaic from the sides and the two lower corners -->
-  <div class="fg" data-fg="pathways" aria-hidden="true">
-    <span class="fg-el fg-sakura fg-el--sway" data-fg-in="left">
-      <img src="secret-pathways-assets/foreground/png/sakura-branch.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-leaves fg-el--sway" data-fg-in="right">
-      <img src="secret-pathways-assets/foreground/png/maple-leaves.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-lantern" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/stone-lantern.webp" alt="" width="1024" height="1499" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-bush" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/garden-bush.webp" alt="" width="1717" height="876" loading="lazy" decoding="async">
-    </span>
-  </div>
-  <div class="sec-head" data-rv="fade">
-    <span class="k"><b>02</b> — Still Gardens</span><span class="rule"></span><span class="k jp">庭園</span>
-  </div>
-  <div class="cards" id="cards">
-    <article class="card" data-rv="up" data-view="0" data-cursor>
-      <div class="card-fr" data-frame>
-                <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
-        <i class="glow" style="--gx:80.2%; --gy:23.9%; --gr:22%; --gt:6.1s; --gt2:9.7s; --gc1:rgba(255,142,108,.50); --gc2:rgba(212,56,38,.24)"></i>
-        <div class="card-lab"><b>Approach</b><span class="jp">参道</span></div>
-      </div>
-      <div class="card-meta"><span>The long climb</span><span>01 / 03</span></div>
-    </article>
-    <article class="card" data-rv="up" data-view="1" data-cursor>
-      <div class="card-fr" data-frame>
-                <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
-        <i class="glow glow--flame" style="--gx:70.5%; --gy:47.2%; --gr:14%; --gt:3.7s; --gt2:5.3s; --gc1:rgba(255,198,124,.62); --gc2:rgba(226,118,40,.30)"></i>
-        <div class="card-lab"><b>Lanterns</b><span class="jp">灯籠</span></div>
-      </div>
-      <div class="card-meta"><span>Lantern court</span><span>02 / 03</span></div>
-    </article>
-    <article class="card" data-rv="up" data-view="2" data-cursor>
-      <div class="card-fr" data-frame>
-                <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
-        <i class="glow" style="--gx:48.0%; --gy:16.8%; --gr:20%; --gt:7.3s; --gt2:11.2s; --gc1:rgba(255,138,104,.52); --gc2:rgba(208,54,36,.24)"></i>
-        <div class="card-lab"><b>Moonwater</b><span class="jp">月影</span></div>
-      </div>
-      <div class="card-meta"><span>The wet court</span><span>03 / 03</span></div>
-    </article>
-  </div>
+<section class="sec" data-cam="2" id="pathways">
+<!-- foreground: the garden frames the mosaic from the sides and the two lower corners -->
+<div aria-hidden="true" class="fg" data-fg="pathways">
+<span class="fg-el fg-sakura fg-el--sway" data-fg-in="left">
+<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/sakura-branch.webp" width="1774"/>
+</span>
+<span class="fg-el fg-leaves fg-el--sway" data-fg-in="right">
+<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/maple-leaves.webp" width="1774"/>
+</span>
+<span class="fg-el fg-lantern" data-fg-in="up">
+<img alt="" decoding="async" height="1536" loading="lazy" src="secret-pathways-assets/foreground/png/stone-lantern.webp" width="1024"/>
+</span>
+<span class="fg-el fg-bush" data-fg-in="up">
+<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/garden-bush.webp" width="2172"/>
+</span>
+</div>
+<div class="sec-head" data-rv="fade">
+<span class="k" data-i18n="pathways.chapter">02 — Theo lối nước</span><span class="rule"></span><span class="k locale-note" data-i18n="pathways.note">Lối dạo</span>
+</div>
+<div class="cards" id="cards">
+<article class="card" data-cursor="" data-rv="up" data-view="0">
+<div class="card-fr" data-frame="">
+<span class="card-ar"><svg fill="none" viewbox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg></span>
+<div class="card-lab"><b data-i18n="card.0.title">Qua Phường Môn</b><span class="locale-note" data-i18n="card.0.note">Long vân</span></div>
+</div>
+<div class="card-meta"><span data-i18n="card.0.caption">Cột đồng mở lối vào chiều</span><span>01 / 03</span></div>
+</article>
+<article class="card" data-cursor="" data-rv="up" data-view="1">
+<div class="card-fr" data-frame="">
+<span class="card-ar"><svg fill="none" viewbox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg></span>
+<div class="card-lab"><b data-i18n="card.1.title">Bậc đá, cột son</b><span class="locale-note" data-i18n="card.1.note">Nét chạm</span></div>
+</div>
+<div class="card-meta"><span data-i18n="card.1.caption">Nắng nghiêng trên thềm cũ</span><span>02 / 03</span></div>
+</article>
+<article class="card" data-cursor="" data-rv="up" data-view="2">
+<div class="card-fr" data-frame="">
+<span class="card-ar"><svg fill="none" viewbox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg></span>
+<div class="card-lab"><b data-i18n="card.2.title">Hồ Thái Dịch</b><span class="locale-note" data-i18n="card.2.note">Bóng nước</span></div>
+</div>
+<div class="card-meta"><span data-i18n="card.2.caption">Cầu Trung Đạo in bóng chiều</span><span>03 / 03</span></div>
+</article>
+</div>
 </section>
-
 <!-- ============================================================ chapter III -->
-<section class="sec" id="lessons" data-cam="3">
-  <!-- foreground: a low periphery for the atlas — wall fragment, basalt, one stand of grass -->
-  <div class="fg" data-fg="lessons" aria-hidden="true">
-    <span class="fg-el fg-wall fg-el--flip" data-fg-in="right">
-      <img src="secret-pathways-assets/foreground/png/temple-wall.webp" alt="" width="1536" height="884" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-stones" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/basalt-stones.webp" alt="" width="1536" height="996" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-grass" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
-    </span>
-  </div>
-  <div class="sec-head" data-rv="fade">
-    <span class="k"><b>03</b> — Sacred Craft</span><span class="rule"></span><span class="k jp">手業</span>
-  </div>
-  <div class="cur-head">
-    <h2 class="display h-sec" data-rv="up">Five chapters. Ninety minutes. One quiet mind.</h2>
-    <p class="body-lg" data-rv="up">Each chapter is a walk, not a lecture. You arrive at the gate, climb the
-      steps, sit with the lantern, and leave with one thing worth keeping.</p>
-  </div>
-  <div class="cur" id="cur">
-    <div class="les" data-les="0" data-cursor>
-      <span class="k">01</span>
-      <h3>The Hidden Gate<em class="jp">山門</em></h3>
-      <p>Why a gate is a sentence, and what you agree to when you walk under one.</p>
-      <span class="t">14 min</span><i class="bar"></i>
-    </div>
-    <div class="les" data-les="1" data-cursor>
-      <span class="k">02</span>
-      <h3>Borrowed Scenery<em class="jp">借景</em></h3>
-      <p>Shakkei: composing with a mountain you will never own.</p>
-      <span class="t">18 min</span><i class="bar"></i>
-    </div>
-    <div class="les" data-les="2" data-cursor>
-      <span class="k">03</span>
-      <h3>Charred Cypress<em class="jp">焼杉</em></h3>
-      <p>Yakisugi: burning a board black so the weather will let it live.</p>
-      <span class="t">21 min</span><i class="bar"></i>
-    </div>
-    <div class="les" data-les="3" data-cursor>
-      <span class="k">04</span>
-      <h3>Lantern Light<em class="jp">灯籠</em></h3>
-      <p>How a single ember decides the scale of everything around it.</p>
-      <span class="t">17 min</span><i class="bar"></i>
-    </div>
-    <div class="les" data-les="4" data-cursor>
-      <span class="k">05</span>
-      <h3>The Vermilion Moon<em class="jp">朱月</em></h3>
-      <p>Why the moon burns red over the valley, and what the garden does with it.</p>
-      <span class="t">22 min</span><i class="bar"></i>
-    </div>
-  </div>
+<section class="sec" data-cam="3" id="lessons">
+<!-- foreground: a low periphery for the atlas — wall fragment, basalt, one stand of grass -->
+<div aria-hidden="true" class="fg" data-fg="lessons">
+<span class="fg-el fg-wall fg-el--flip" data-fg-in="right">
+<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/temple-wall.webp" width="2172"/>
+</span>
+<span class="fg-el fg-stones" data-fg-in="up">
+<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/basalt-stones.webp" width="2172"/>
+</span>
+<span class="fg-el fg-grass" data-fg-in="up">
+<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/tall-grass.webp" width="1774"/>
+</span>
+</div>
+<div class="sec-head" data-rv="fade">
+<span class="k" data-i18n="lessons.chapter">03 — Nhìn thật gần</span><span class="rule"></span><span class="k locale-note" data-i18n="lessons.note">Dấu xưa</span>
+</div>
+<div class="cur-head">
+<h2 class="display h-sec" data-i18n="lessons.heading" data-rv="up">Năm điểm dừng. Một chiều để nhớ.</h2>
+<p class="body-lg" data-i18n="lessons.intro" data-rv="up">Vẻ đẹp ở cả những điều nhỏ: nét chạm trên trụ đồng, mặt đá qua mưa nắng, một cành sứ nghiêng về phía hồ. Hãy để mắt mình dừng lại.</p>
+</div>
+<div class="cur" id="cur">
+<div class="les" data-cursor="" data-les="0">
+<span class="k">01</span>
+<h3><span data-i18n="note.0.title">Ngọ Môn</span><em class="locale-note" data-i18n="note.0.note">Dáng thành</em></h3>
+<p data-i18n="note.0.body">Nhìn khối thành, các mái lầu và khoảng trời mở giữa những đường nét.</p>
+<span class="t" data-i18n="note.0.pause">Ngước nhìn</span><i class="bar"></i>
+</div>
+<div class="les" data-cursor="" data-les="1">
+<span class="k">02</span>
+<h3><span data-i18n="note.1.title">Cầu Trung Đạo</span><em class="locale-note" data-i18n="note.1.note">Lối qua hồ</em></h3>
+<p data-i18n="note.1.body">Theo nhịp lan can để thấy chiều sâu của lối đi qua mặt nước.</p>
+<span class="t" data-i18n="note.1.pause">Bước chậm</span><i class="bar"></i>
+</div>
+<div class="les" data-cursor="" data-les="2">
+<span class="k">03</span>
+<h3><span data-i18n="note.2.title">Thềm điện</span><em class="locale-note" data-i18n="note.2.note">Đá và son</em></h3>
+<p data-i18n="note.2.body">Ghé gần bậc đá chạm rồng, rồi nhìn lên hàng cột son dưới mái.</p>
+<span class="t" data-i18n="note.2.pause">Nhìn gần</span><i class="bar"></i>
+</div>
+<div class="les" data-cursor="" data-les="3">
+<span class="k">04</span>
+<h3><span data-i18n="note.3.title">Vườn cung</span><em class="locale-note" data-i18n="note.3.note">Hương sứ</em></h3>
+<p data-i18n="note.3.body">Một tán sứ, một cụm lá long não, một khoảng bóng mát bên lối dạo.</p>
+<span class="t" data-i18n="note.3.pause">Dừng chân</span><i class="bar"></i>
+</div>
+<div class="les" data-cursor="" data-les="4">
+<span class="k">05</span>
+<h3><span data-i18n="note.4.title">Hồ Thái Dịch</span><em class="locale-note" data-i18n="note.4.note">Giữ bóng chiều</em></h3>
+<p data-i18n="note.4.body">Ngắm mái điện và bầu trời đổi màu trong những gợn nước cuối ngày.</p>
+<span class="t" data-i18n="note.4.pause">Lặng ngắm</span><i class="bar"></i>
+</div>
+</div>
 </section>
-
 <!-- ============================================================ chapter IV -->
-<section class="sec fin" id="eternity" data-cam="4">
-  <!-- foreground: the closing horizon: hill, ruins, grass, and the last branch -->
-  <div class="fg" data-fg="eternity" aria-hidden="true">
-    <span class="fg-el fg-hill" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/hill.webp" alt="" width="1774" height="887" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-ruins" data-fg-in="left">
-      <img src="secret-pathways-assets/foreground/png/shrine-ruins.webp" alt="" width="1536" height="1001" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-grass" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-sakura" data-fg-in="left">
-      <img src="secret-pathways-assets/foreground/png/sakura-branch.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-    </span>
-  </div>
-  <div class="eyebrow" data-rv="fade">Chapter 04 — Afterlight</div>
-  <h2 class="display" data-rv="up">Afterlight</h2>
-  <p class="body-lg" data-rv="up">The gate does not close behind you. Take the walk whenever the noise
-    gets loud — it is always the same path, and never the same light.</p>
-  <a class="cta" href="#top" data-rv="fade" data-cursor>
-    <i></i><span>Begin the walk</span>
-    <svg viewBox="0 0 14 14" fill="none" width="13" height="13"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg>
-  </a>
+<section class="sec fin" data-cam="4" id="eternity">
+<!-- foreground: the closing horizon: hill, ruins, grass, and the last branch -->
+<div aria-hidden="true" class="fg" data-fg="eternity">
+<span class="fg-el fg-hill" data-fg-in="up">
+<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/hill.webp" width="2172"/>
+</span>
+<span class="fg-el fg-ruins" data-fg-in="left">
+<img alt="" decoding="async" height="1024" loading="lazy" src="secret-pathways-assets/foreground/png/shrine-ruins.webp" width="1536"/>
+</span>
+<span class="fg-el fg-grass" data-fg-in="up">
+<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/tall-grass.webp" width="1774"/>
+</span>
+<span class="fg-el fg-sakura" data-fg-in="left">
+<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/sakura-branch.webp" width="1774"/>
+</span>
+</div>
+<div class="eyebrow" data-i18n="closing.chapter" data-rv="fade">04 — Giữ chút chiều</div>
+<h2 class="display" data-i18n="closing.heading" data-rv="up">Dư chiều</h2>
+<div class="rsvp-content">
+<p class="body-lg" data-i18n="closing.body" data-rv="up">Rời hoàng thành, mang theo một sắc trời, một bóng mái, một nhịp bước chậm. Huế còn đó để bạn trở lại, vào một buổi chiều khác.</p>
+<form id="rsvp-form" class="rsvp-form" novalidate aria-labelledby="rsvp-title">
+<h3 id="rsvp-title" data-i18n="rsvp.title">Xác nhận tham dự</h3>
+<p class="rsvp-intro" data-i18n="rsvp.intro">Để lại thông tin để ban tổ chức đón tiếp bạn chu đáo.</p>
+<div class="rsvp-fields">
+<div class="rsvp-field"><label for="rsvp-fullName"><span data-i18n="rsvp.name">Họ và tên</span> <small data-i18n="rsvp.required">Bắt buộc</small></label>
+<input type="text" id="rsvp-fullName" name="fullName" maxlength="120" autocomplete="name" aria-describedby="rsvp-fullName-error" required/>
+<span class="rsvp-error" id="rsvp-fullName-error"></span></div>
+<div class="rsvp-field"><label for="rsvp-email"><span data-i18n="rsvp.email">Email</span> <small data-i18n="rsvp.required">Bắt buộc</small></label>
+<input type="email" id="rsvp-email" name="email" maxlength="254" autocomplete="email" aria-describedby="rsvp-email-error" required inputmode="email" autocapitalize="none" spellcheck="false"/>
+<span class="rsvp-error" id="rsvp-email-error"></span></div>
+<div class="rsvp-field"><label for="rsvp-wechat"><span data-i18n="rsvp.wechat">ID WeChat</span> <small data-i18n="rsvp.optional">Tùy chọn</small></label>
+<input type="text" id="rsvp-wechat" name="wechat" maxlength="100" autocomplete="off" aria-describedby="rsvp-wechat-error"/>
+<span class="rsvp-error" id="rsvp-wechat-error"></span></div>
+<div class="rsvp-field"><label for="rsvp-phone"><span data-i18n="rsvp.phone">Số điện thoại</span> <small data-i18n="rsvp.optional">Tùy chọn</small></label>
+<input type="tel" id="rsvp-phone" name="phone" maxlength="40" autocomplete="tel" aria-describedby="rsvp-phone-error rsvp-phone-hint"/>
+<span id="rsvp-phone-hint" class="rsvp-hint" data-i18n="rsvp.phoneHint">Có thể nhập mã quốc gia, ví dụ +84 912 345 678.</span>
+<span class="rsvp-error" id="rsvp-phone-error"></span></div>
+<div class="rsvp-field rsvp-wide"><label for="rsvp-question"><span data-i18n="rsvp.question">Bạn có điều gì muốn hỏi ban tổ chức?</span> <small data-i18n="rsvp.optional">Tùy chọn</small></label>
+<textarea id="rsvp-question" name="question" maxlength="2000" autocomplete="off" aria-describedby="rsvp-question-error" rows="2"></textarea>
+<span class="rsvp-error" id="rsvp-question-error"></span></div>
+</div>
+<button class="rsvp-submit" type="submit" data-i18n="rsvp.submit">Gửi đăng ký</button>
+<p id="rsvp-status" class="rsvp-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</form>
+</div>
+<a class="cta" data-cursor="" data-rv="fade" href="#top">
+<i></i><span data-i18n="closing.cta">Dạo lại từ đầu</span>
+<svg fill="none" height="13" viewbox="0 0 14 14" width="13"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg>
+</a>
 </section>
-
 <!-- ============================================================ footer -->
 <footer class="foot" data-cam="5">
-  <!-- foreground: one planting along the lower edge of the colophon -->
-  <div class="fg" data-fg="foot" aria-hidden="true">
-    <span class="fg-el fg-bush" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/garden-bush.webp" alt="" width="1717" height="876" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-grass" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-stones" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/basalt-stones.webp" alt="" width="1536" height="996" loading="lazy" decoding="async">
-    </span>
-  </div>
-  <div class="foot-grid">
-    <div class="foot-brand">
-      <svg viewBox="0 0 44 44" fill="none" width="34" height="34" aria-hidden="true">
-        <circle cx="22" cy="25" r="8.6" fill="#e0231c" fill-opacity=".9"/>
-        <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"/>
-      </svg>
-      <p>A five-chapter night walk through a Kyoto mountain temple. Three illustrated garden field notes
-        sit inside a live Three.js sanctuary.</p>
-    </div>
-    <div><h4>Chapters</h4><ul>
-      <li><a href="#gate" data-cursor>The Sanmon</a></li>
-      <li><a href="#pathways" data-cursor>Still Gardens</a></li>
-      <li><a href="#lessons" data-cursor>Sacred Craft</a></li>
-      <li><a href="#eternity" data-cursor>Afterlight</a></li>
-    </ul></div>
-    <div><h4>Practice</h4><ul>
-      <li><a href="#lessons" data-cursor>Borrowed scenery</a></li>
-      <li><a href="#lessons" data-cursor>Lantern light</a></li>
-      <li><a href="#lessons" data-cursor>Charred cypress</a></li>
-      <li><a href="#lessons" data-cursor>Raked gravel</a></li>
-    </ul></div>
-    <div><h4>Elsewhere</h4><ul>
-      <li><a href="#top" data-cursor>Journal</a></li>
-      <li><a href="#top" data-cursor>Field notes</a></li>
-      <li><a href="#top" data-cursor>Colophon</a></li>
-    </ul></div>
-  </div>
-  <div class="foot-base">
-    <span>© 2026 Kage — Kage no Michi</span>
-    <span class="jp">静けさは一つの技である</span>
-    <span>WebGL · Onest · Kyoto</span>
-  </div>
+<!-- foreground: one planting along the lower edge of the colophon -->
+<div aria-hidden="true" class="fg" data-fg="foot">
+<span class="fg-el fg-bush" data-fg-in="up">
+<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/garden-bush.webp" width="2172"/>
+</span>
+<span class="fg-el fg-grass" data-fg-in="up">
+<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/tall-grass.webp" width="1774"/>
+</span>
+<span class="fg-el fg-stones" data-fg-in="up">
+<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/basalt-stones.webp" width="2172"/>
+</span>
+</div>
+<div class="foot-grid">
+<div class="foot-brand">
+<img class="association-logo" src="secret-pathways-assets/association-logo.jpg" width="337" height="333" alt="Logo Hội Lưu học sinh Việt Nam tại Đại học Trùng Khánh" data-i18n-alt="logo.alt" decoding="async"/>
+<p data-i18n="footer.intro">Một buổi chiều khám phá Cố đô Huế: qua Ngọ Môn, theo cầu Trung Đạo, dừng bên hồ Thái Dịch. Đi chậm để thấy những điều ở lại.</p>
+</div>
+<div><h4 data-i18n="footer.chapters">Hành trình</h4><ul>
+<li><a data-cursor="" data-i18n="footer.chapter.0" href="#gate">Qua Ngọ Môn</a></li>
+<li><a data-cursor="" data-i18n="footer.chapter.1" href="#pathways">Theo lối nước</a></li>
+<li><a data-cursor="" data-i18n="footer.chapter.2" href="#lessons">Nhìn thật gần</a></li>
+<li><a data-cursor="" data-i18n="footer.chapter.3" href="#eternity">Giữ chút chiều</a></li>
+</ul></div>
+<div><h4 data-i18n="footer.details">Góc nhìn</h4><ul>
+<li><a data-cursor="" data-i18n="footer.detail.0" href="#lessons">Nét chạm long vân</a></li>
+<li><a data-cursor="" data-i18n="footer.detail.1" href="#lessons">Bậc đá, cột son</a></li>
+<li><a data-cursor="" data-i18n="footer.detail.2" href="#lessons">Hoa sứ vườn cung</a></li>
+<li><a data-cursor="" data-i18n="footer.detail.3" href="#lessons">Bóng nước Thái Dịch</a></li>
+</ul></div>
+<div><h4 data-i18n="footer.return">Hẹn trở lại</h4><ul>
+<li><a data-cursor="" data-i18n="footer.return.0" href="#top">Lời mở</a></li>
+<li><a data-cursor="" data-i18n="footer.return.1" href="#lessons">Những điểm dừng</a></li>
+<li><a data-cursor="" data-i18n="footer.return.2" href="#eternity">Dư chiều</a></li>
+</ul></div>
+</div>
+<div class="foot-base">
+<span data-i18n="footer.copyright">© 2026 Huế — Một chiều Cố đô</span>
+<span class="locale-note" data-i18n="footer.motto">Đi chậm, thấy Huế.</span>
+<span data-i18n="footer.location">Hoàng thành · Huế · Việt Nam</span>
+</div>
 </footer>
-
 </div><!-- /.page -->
-
 <!-- The near plane of the active chapter is parked here rather than inside its
      section: .page is a stacking context at z-index 10, so nothing living in it
      can rise past the nav. #fg-sky sits above the whole layout instead. -->
-<div id="fg-sky" aria-hidden="true"></div>
-
-<div class="rail" id="rail"></div>
-
-<script src="secret-pathways-assets/three.min.js"></script>
+<div aria-hidden="true" id="fg-sky"></div>
+<div aria-label="Điều hướng chương" class="rail" data-i18n-aria-label="rail.label" id="rail" role="navigation"></div>
+<div class="music-control" hidden><button id="music-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♫</span><span id="music-label"></span></button><span id="music-status" role="status" aria-live="polite"></span></div>
+<!-- Text source: secret-pathways-assets/i18n.js (vi / en / zh).
+     data-i18n HTML is a fallback; the dictionary replaces it on page load. -->
+<script src="secret-pathways-assets/site-config.js"></script>
+<script src="secret-pathways-assets/i18n.js"></script>
+<script src="secret-pathways-assets/rsvp.js"></script><script src="secret-pathways-assets/three.min.js"></script>
 <script>
 /* =====================================================================
-   KAGE — a live Kyoto mountain temple, after dark.
+   HUE — an afternoon exploring the Imperial City.
    Everything on this page is generated at runtime: no photographs,
    no video, no external assets beyond three.js and two subset fonts.
    ===================================================================== */
@@ -1655,10 +1663,10 @@ function texLacquer() {
   rx.fillStyle = '#8c8c8c'; rx.fillRect(0, 0, W, H);   /* lacquer half-holds a sheen */
 
   /* the coat */
-  x.globalAlpha = .80; x.fillStyle = '#7c1610'; x.fillRect(0, 0, W, H);
+  x.globalAlpha = .90; x.fillStyle = '#a4472c'; x.fillRect(0, 0, W, H);
   x.globalAlpha = 1;
   /* pull the grain back through it */
-  x.globalCompositeOperation = 'multiply'; x.globalAlpha = .42;
+  x.globalCompositeOperation = 'multiply'; x.globalAlpha = .18;
   x.drawImage(wood.map, 0, 0);
   x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
   /* uneven pigment: the brush left it thicker in places */
@@ -1741,17 +1749,10 @@ function texLeaf() {
   const S = 128, c = cvs(S, S), x = c.getContext('2d');
   x.translate(S / 2, S * .92); x.scale(S / 2.2, -S / 2.2);
   x.beginPath();
-  const lobes = 5, spread = 1.9;
-  for (let i = 0; i < lobes; i++) {
-    const a = -spread / 2 + spread * (i / (lobes - 1)) + Math.PI / 2;
-    const len = i === 2 ? .96 : (i === 1 || i === 3 ? .82 : .60);
-    const wob = .17;
-    x.moveTo(0, .02);
-    x.lineTo(Math.cos(a - wob) * len * .55, Math.sin(a - wob) * len * .55);
-    x.lineTo(Math.cos(a) * len, Math.sin(a) * len);
-    x.lineTo(Math.cos(a + wob) * len * .55, Math.sin(a + wob) * len * .55);
-    x.closePath();
-  }
+  x.moveTo(0,0);
+  x.bezierCurveTo(-.62,.24,-.52,.83,0,1.15);
+  x.bezierCurveTo(.52,.83,.62,.24,0,0);
+  x.closePath();
   x.fillStyle = '#fff'; x.fill();
   x.lineWidth = .05; x.strokeStyle = '#fff'; x.stroke();
   x.setTransform(1, 0, 0, 1, 0, 0);
@@ -1761,28 +1762,28 @@ function texLeaf() {
   return c;
 }
 
-/* the night sky itself: black at altitude, going to the fog colour at the
-   horizon so the backdrop and the depth cue meet without a seam */
+/* Late Hue dusk: mauve above, copper at the horizon, blue-grey in shade.
+   The existing cloud texture and depth cues keep their original motion. */
 function texSky() {
   const W = 512, H = 512, c = cvs(W, H), x = c.getContext('2d');
   const g = x.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, 'rgb(6,10,15)');    g.addColorStop(.34, 'rgb(13,22,31)');
-  g.addColorStop(.66, 'rgb(17,26,34)'); g.addColorStop(.88, 'rgb(24,35,42)');
-  g.addColorStop(1, 'rgb(14,22,28)');
+  g.addColorStop(0, 'rgb(91,85,107)');    g.addColorStop(.34, 'rgb(131,108,126)');
+  g.addColorStop(.66, 'rgb(183,143,145)'); g.addColorStop(.88, 'rgb(223,157,126)');
+  g.addColorStop(1, 'rgb(109,113,117)');
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   /* cloud, and a low warm bloom off the valley behind the ridge */
   x.globalAlpha = .34; x.globalCompositeOperation = 'overlay';
   x.drawImage(fbmCanvas(W, H, 313, 5, 3, .9), 0, 0);
   x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
   const wg = x.createRadialGradient(W * .68, H * .95, 4, W * .68, H * .95, W * .44);
-  wg.addColorStop(0, 'rgba(150,66,26,.30)'); wg.addColorStop(.5, 'rgba(96,44,22,.12)');
+  wg.addColorStop(0, 'rgba(237,175,117,.30)'); wg.addColorStop(.5, 'rgba(197,125,106,.12)');
   wg.addColorStop(1, 'rgba(0,0,0,0)');
   x.fillStyle = wg; x.fillRect(0, 0, W, H);
-  /* a scatter of stars, faint enough to survive the bloom */
+  /* The original stellar flecks recede into the brighter dusk. */
   const rnd = mulberry32(881);
   for (let i = 0; i < 420; i++) {
     const sx = rnd() * W, sy = rnd() * H * .78, r = .5 + rnd() * rnd() * 1.7;
-    x.fillStyle = 'rgba(214,232,240,' + (.12 + rnd() * .42) * (1 - sy / H) + ')';
+    x.fillStyle = 'rgba(232,220,219,' + (.015 + rnd() * .04) * (1 - sy / H) + ')';
     x.beginPath(); x.arc(sx, sy, r, 0, TAU); x.fill();
   }
   return c;
@@ -1818,13 +1819,13 @@ function texRidge() {
 function texRoof() {
   const W = 512, H = 512, c = cvs(W, H), x = c.getContext('2d');
   const h = cvs(W, H), hx = h.getContext('2d');
-  x.fillStyle = '#151c20'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#c6bea8'; x.fillRect(0, 0, W, H);
   hx.fillStyle = '#606060'; hx.fillRect(0, 0, W, H);
   const ribs = 14, s = W / ribs;
   for (let i = 0; i < ribs; i++) {
     const g = x.createLinearGradient(i * s, 0, (i + 1) * s, 0);
-    g.addColorStop(0, 'rgba(0,0,0,.62)');  g.addColorStop(.30, 'rgba(148,178,192,.13)');
-    g.addColorStop(.66, 'rgba(84,110,124,.05)'); g.addColorStop(1, 'rgba(0,0,0,.62)');
+    g.addColorStop(0, 'rgba(0,0,0,.62)');  g.addColorStop(.30, 'rgba(255,235,182,.30)');
+    g.addColorStop(.66, 'rgba(208,184,130,.18)'); g.addColorStop(1, 'rgba(0,0,0,.62)');
     x.fillStyle = g; x.fillRect(i * s, 0, s, H);
     x.fillStyle = 'rgba(0,0,0,.50)'; x.fillRect(i * s - 3, 0, 6, H);
     x.fillStyle = 'rgba(168,196,208,.09)'; x.fillRect(i * s - 1.2, 0, 1.6, H);
@@ -2241,7 +2242,7 @@ function texBranchCutout(seed) {
     tx.drawImage(leafImg, 0, 0);
     tx.globalCompositeOperation = 'source-in';
     const v = l[4];
-    tx.fillStyle = hex(96 + v * 96, 14 + v * 22, 16 + v * 18);
+    tx.fillStyle = hex(46 + v * 58, 55 + v * 48, 27 + v * 20);
     tx.fillRect(0, 0, 128, 128);
     tx.globalCompositeOperation = 'source-over';
     x.save(); x.translate(l[0], l[1]); x.rotate(l[2]);
@@ -2267,7 +2268,7 @@ let renderer, scene, camera, maxAniso = 1;
 const HI = qs('q', COARSE ? 'low' : 'high');
 const LOW = HI === 'low';
 const WANT_POST    = qs('post', '1') !== '0';
-const WANT_SHADOW  = qs('shadow', LOW ? '0' : '1') !== '0';
+const WANT_SHADOW  = qs('shadow', '1') !== '0';
 const DPR_CAP      = qn('dpr', LOW ? 1.4 : 1.8);
 /* the renderer trades resolution for frame rate on its own — the scene is
    fill-bound (five big alpha-blended veils plus a bloom chain), so pixels
@@ -2296,9 +2297,9 @@ function initGL() {
      moved the hall by 0.18 of a luminance unit, the fog colour moves it
      properly. And it reaches by distance, so the foreground does not
      follow it down. */
-  scene.fog = new THREE.FogExp2(0x050a0e, 0.0168);
-  scene.background = new THREE.Color(0x060a0d);
-  camera = new THREE.PerspectiveCamera(36, vpW() / vpH(), .35, 220);
+  scene.fog = new THREE.FogExp2(0x8d8790, 0.0028);
+  scene.background = new THREE.Color(0x655366);
+  camera = new THREE.PerspectiveCamera(36, vpW() / vpH(), .35, 900);
   scene.add(camera);
 }
 
@@ -2416,7 +2417,7 @@ function roofGeo(A, B, R, Hr, thick, flare) {
     }
     for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
       const a = k * VPS + j * (NX + 1) + i, b = a + 1, c = a + NX + 2, d = a + NX + 1;
-      k ? idx.push(a, c, b, a, d, c) : idx.push(a, b, c, a, c, d);
+      k ? idx.push(a, b, c, a, c, d) : idx.push(a, c, b, a, d, c);
     }
   }
   /* fascia: its own ring of vertices so the eave edge keeps a sideways normal */
@@ -2479,228 +2480,185 @@ const swayers = [];               /* things the wind touches */
 /* ---- the site plan, in metres ----------------------------------------
    Everything downstream — camera waypoints, lantern rows, the moon — is
    pinned to these, so the approach can be re-proportioned in one place. */
-const PODIUM    = 7.0;            /* how far the hall stands above the court */
-const STEPS     = 40;
-const STAIR_Z0  = -11.0;          /* the bottom riser                        */
-const STAIR_RUN = .55;            /* → the flight tops out at z = −33        */
-const STAIR_W   = 8.4;
-const TEMPLE_Z  = -44;            /* the hall's centre line                   */
+const PODIUM    = 5.3;            /* how far the hall stands above the court */
+const TEMPLE_Z  = -41;            /* the hall's centre line                   */
 
-function buildShell() {
-  const wallT = texWall();
-  const wallMap = tx(wallT.map, { wrap: THREE.RepeatWrapping, repeat: [4, 1.4] });
-  const wallNrm = tx(wallT.normal, { wrap: THREE.RepeatWrapping, repeat: [4, 1.4], srgb: false });
-  const wallMat = new THREE.MeshStandardMaterial({
-    map: wallMap, normalMap: wallNrm, normalScale: new THREE.Vector2(.85, .85),
-    roughness: .78, metalness: .05, color: 0x525c60
-  });
-  /* The court used to be a roofless box. It is now an open mountain approach:
-     nothing encloses the frame but the night, the ridge and the fog. */
-
-  /* the sky, hung far enough back that the whole frustum sits inside it */
-  const sky = new THREE.Mesh(new THREE.PlaneGeometry(360, 190),
-    new THREE.MeshBasicMaterial({ color: hdr(.60, .70, .80), map: tx(texSky()),
-      depthWrite: false, fog: false, toneMapped: false }));
-  sky.position.set(0, 62, -108); sky.renderOrder = 0; scene.add(sky);
-  WORLD.sky = sky;
-
-  /* the wooded ridge that closes the valley — three-quarters eaten by fog,
-     which is the only reason the ground plane can just stop out there */
-  /* z, centre y, width, height, x — kept low: a crest that climbs past the
-     hall's eaves stops reading as distance and starts reading as a cut-out */
-  const ridgeMap = tx(texRidge(), { wrap: THREE.RepeatWrapping, repeat: [1.7, 1] });
-  [[-90, 13, 300, 26, 0], [-63, 9.5, 210, 19, 16]].forEach((r, i) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(r[2], r[3]),
-      /* fog off: at a hundred metres it would lift a black silhouette to 80%
-         of the fog colour, and the treeline came back as a *pale* band */
-      new THREE.MeshBasicMaterial({ map: i ? tx(texRidge()) : ridgeMap, transparent: true,
-        color: i ? 0x0a1015 : 0x06090d, depthWrite: false, fog: false }));
-    m.position.set(r[4], r[1], r[0]); m.renderOrder = 1; scene.add(m);
-  });
-
-  /* floor + podium */
-  const fT = texFloor();
-  const floorMat = new THREE.MeshStandardMaterial({
-    map: tx(fT.map, { wrap: THREE.RepeatWrapping, repeat: [7, 7], aniso: 16 }),
-    normalMap: tx(fT.normal, { wrap: THREE.RepeatWrapping, repeat: [7, 7], srgb: false, aniso: 16 }),
-    roughnessMap: tx(fT.rough, { wrap: THREE.RepeatWrapping, repeat: [3.4, 3.4], srgb: false }),
-    normalScale: new THREE.Vector2(.30, .30),
-    /* The court used to carry a planar mirror and this was tuned to feed it —
-       near-polished, and metal enough to hold a reflection. With the mirror
-       gone those numbers only made the paving read as sheet metal, so it goes
-       back to being wet stone: rough, barely metallic, and lit rather than
-       reflecting. */
-    roughness: .74, metalness: .06, color: 0x69757a
-  });
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(150, 150), floorMat);
-  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -18); floor.receiveShadow = true;
-  scene.add(floor);
-  WORLD.floor = floor; WORLD.floorMat = floorMat;
-
-  /* The podium and the flight use their own material: the mirror shader below
-     is only ever attached to the water-level floor, and sharing it would make
-     the reflection buffer sample itself. It is also deliberately matte — with
-     the floor's metalness the forty risers strobed as the camera drifted. */
-  const platMat = new THREE.MeshStandardMaterial({
-    map: tx(fT.map, { wrap: THREE.RepeatWrapping, repeat: [3, 1.2], aniso: 16 }),
-    normalMap: tx(fT.normal, { wrap: THREE.RepeatWrapping, repeat: [3, 1.2], srgb: false, aniso: 16 }),
-    normalScale: new THREE.Vector2(.18, .18), roughness: .93, metalness: .02, color: 0x58636a
-  });
-  /* the podium the hall stands on */
-  const plat = new THREE.Mesh(new THREE.BoxGeometry(42, PODIUM, 24), platMat);
-  plat.position.set(0, PODIUM / 2, -45); plat.receiveShadow = true; plat.castShadow = true;
-  scene.add(plat);
-  const cope = new THREE.Mesh(new THREE.BoxGeometry(43, .34, 25), wallMat);
-  cope.position.set(0, PODIUM - .17, -45); cope.receiveShadow = true; scene.add(cope);
-
-  /* The flight. Twenty-six risers merged into one buffer — as separate meshes
-     it is twenty-six draw calls for a shape nobody ever gets close to. */
-  const treads = [], cheeks = [];
-  for (let i = 0; i < STEPS; i++) {
-    const y = (i + 1) * (PODIUM / STEPS), z = STAIR_Z0 - (i + .5) * STAIR_RUN;
-    const w = STAIR_W + (STEPS - i) * .052;               /* splayed at the foot */
-    treads.push(new THREE.BoxGeometry(w, PODIUM / STEPS + .04, STAIR_RUN + .04)
-      .translate(0, y - (PODIUM / STEPS) / 2, z));
-    [-1, 1].forEach(s => cheeks.push(new THREE.BoxGeometry(.9, 1.5, STAIR_RUN + .06)
-      .translate(s * (w / 2 + .45), y - .3, z)));
+/* Ngo Mon: a U-shaped masonry platform and nine roofs, not a stacked palace.
+   Documentary proportions: ~58m across, ~5m podium; three straight central passages.
+   Geometry is batched by textured material to keep the scroll rig affordable. */
+/* Mineral albedo, recessed joints and fine pitting: baked locally, no external images. */
+function texNgoStone() {
+  const W=1024,H=512,map=cvs(W,H),ctx=map.getContext('2d'),height=cvs(W,H),hx=height.getContext('2d'),rough=cvs(W,H),rx=rough.getContext('2d'),rnd=mulberry32(917);
+  ctx.fillStyle='#5a5b55';ctx.fillRect(0,0,W,H);hx.fillStyle='#6c6c6c';hx.fillRect(0,0,W,H);
+  for(let row=0;row<8;row++)for(let col=-1;col<9;col++){
+    const x=col*128+(row%2)*64,y=row*64,t=.97+rnd()*.06;
+    ctx.fillStyle=hex(109*t,111*t,108*t);ctx.fillRect(x+1.2,y+1.4,125.6,61.2);
+    hx.fillStyle='#9b9b9b';hx.fillRect(x+2,y+2,124,60);
+    ctx.fillStyle='rgba(221,206,174,.12)';ctx.fillRect(x+2,y+2,123,1.4);
+    for(let i=0;i<35;i++){ctx.fillStyle=rnd()>.5?'rgba(39,48,44,.12)':'rgba(204,191,161,.12)';ctx.fillRect(x+rnd()*126,y+rnd()*62,1+rnd()*5,1+rnd()*3);}
   }
-  const stair = new THREE.Mesh(mergeGeos(treads), platMat);
-  stair.receiveShadow = true; stair.castShadow = true; scene.add(stair);
-  const rail = new THREE.Mesh(mergeGeos(cheeks), wallMat);
-  rail.receiveShadow = true; rail.castShadow = true; scene.add(rail);
+  ctx.globalCompositeOperation='multiply';ctx.globalAlpha=.20;ctx.drawImage(fbmCanvas(W,H,918,5,9,.5),0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  for(let i=0;i<90;i++){const x=rnd()*W,y=rnd()*H,len=10+rnd()*120;ctx.fillStyle='rgba(54,66,53,.10)';ctx.fillRect(x,y,1+rnd()*4,len);}
+  rx.fillStyle='#e8e8e8';rx.fillRect(0,0,W,H);
+  return{map,normal:normalFromHeight(height,1.1),rough};
+}
+function texNgoPaving() {
+  const W=1024,H=1024,map=cvs(W,H),ctx=map.getContext('2d'),height=cvs(W,H),hx=height.getContext('2d'),rough=cvs(W,H),rx=rough.getContext('2d'),rnd=mulberry32(136);
+  ctx.fillStyle='#6e6a60';ctx.fillRect(0,0,W,H);hx.fillStyle='#777777';hx.fillRect(0,0,W,H);
+  for(let row=0;row<8;row++)for(let col=-1;col<9;col++){
+    const x=col*128+(row%2)*64,y=row*128,t=.96+rnd()*.08;
+    ctx.fillStyle=hex(137*t,131*t,117*t);ctx.fillRect(x+1,y+1,126,126);hx.fillStyle='#8e8e8e';hx.fillRect(x+1,y+1,126,126);
+  }
+  ctx.globalAlpha=.13;ctx.globalCompositeOperation='multiply';ctx.drawImage(fbmCanvas(W,H,137,5,13,.35),0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  rx.fillStyle='#f2f2f2';rx.fillRect(0,0,W,H);
+  return{map,normal:normalFromHeight(height,.8),rough};
 }
 
-/* ------------------------------------------------------- the worship hall
-   A two-storey Sanmon on the podium at the head of the flight: charred
-   timber, two flaring tiled roofs, a bracket band under each eave, and a
-   ground floor lit from inside so the lattice reads as the only warm thing
-   for two hundred metres.                                                 */
+function buildShell() {
+  const stoneSet = lib('citadelStone', () => texNgoStone());
+  const wallMat = surface(stoneSet, [4, 1.1], { color: 0xaab1b3, roughness: .94, normal: .55 });
+  const floorSet = lib('courtPaving',()=>texNgoPaving());
+  const floorMat = surface(floorSet, [30, 30], { color: 0x626d76, roughness: .88, metalness: .01, normal: .22 });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(320, 360), floorMat);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, -.025, -20); floor.receiveShadow = true; scene.add(floor);
+  WORLD.floor = floor; WORLD.floorMat = floorMat;
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(380,48,24), new THREE.MeshBasicMaterial({ map: tx(texSky()), side:THREE.BackSide, depthWrite: false, fog: false, toneMapped: false }));
+  sky.position.set(0, 15, -35); scene.add(sky); WORLD.sky = sky;
+  const pieces = [];
+  const box = (w,h,d,x,y,z) => pieces.push(new THREE.BoxGeometry(w,h,d).translate(x,y,z));
+  // The openings are gaps through the entire masonry, with real jambs/soffits.
+  const gaps = [{x:-7,w:2.8,h:3.6},{x:0,w:3.6,h:4.15},{x:7,w:2.8,h:3.6}];
+  let edge = -17;
+  gaps.forEach(o => {
+    const left = o.x-o.w/2;
+    box(left-edge,PODIUM,12,(left+edge)/2,PODIUM/2,-41);
+    box(o.w,PODIUM-o.h,12,o.x,(PODIUM+o.h)/2,-41);
+    edge=o.x+o.w/2;
+  });
+  box(17-edge,PODIUM,12,(17+edge)/2,PODIUM/2,-41);
+  // Wings project twelve metres into the court. Side access is on the inward face.
+  [-1,1].forEach(s=>{
+    box(13,PODIUM,24,s*23.5,PODIUM/2,-35);
+    box(13.5,.30,24.5,s*23.5,PODIUM+.10,-35);
+    box(30,4.5,1.6,s*43,2.25,-47);
+  });
+  box(34,.30,12.4,0,PODIUM+.10,-41);
+  const podium = new THREE.Mesh(mergeGeos(pieces),wallMat);podium.name='ngo-mon-stone-platform';podium.castShadow=podium.receiveShadow=true;scene.add(podium);WORLD.podium=podium;
+  // Dressed stone jambs emphasise the rectangular portals without false arch graphics.
+  const dressed = surface(stoneSet,[1,.7],{color:0xc2b7a0,roughness:.89,normal:.4});
+  const dress=[];
+  gaps.forEach(o=>{
+    [-1,1].forEach(s=>dress.push(new THREE.BoxGeometry(.34,o.h+.34,.36).translate(o.x+s*(o.w/2+.17),(o.h+.34)/2,-34.82)));
+    dress.push(new THREE.BoxGeometry(o.w+.68,.30,.40).translate(o.x,o.h+.15,-34.8));
+  });
+  const rims=new THREE.Mesh(mergeGeos(dress),dressed);rims.castShadow=rims.receiveShadow=true;scene.add(rims);
+  // Flush, finer slabs trace the imperial axis rather than an invented stair flight.
+  const pathMat=surface(floorSet,[1,13],{color:0x7d8384,roughness:.87,normal:.2});
+  const path=new THREE.Mesh(new THREE.PlaneGeometry(7.2,110),pathMat);path.rotation.x=-Math.PI/2;path.position.set(0,.008,-7);path.receiveShadow=true;scene.add(path);
+}
+
 function buildTemple() {
-  const g = new THREE.Group();
-  /* One board library, sampled at two scales: the hall's flanks want the grain
-     long and lying down, the columns want it running their own length. */
-  const timber = surface(wallWood(), [4, 1.6], { color: 0x565150, normal: 1.5 });
-  const post   = surface(postWood(), [1.1, 1.0], { color: 0x8a746d, normal: 1.05, metalness: .03 });
-  const gold   = new THREE.MeshStandardMaterial({ color: 0x8f6f2e, roughness: .38, metalness: .78 });
-  const rf = lib('roof', () => texRoof());
-  /* Nearly a silhouette: the roof carries almost no colour of its own, and
-     what reads on it is relief rather than tone — so the normal goes up as
-     the albedo comes down. */
-  const tileMat = surface(rf, [1, 1], { color: 0x2b343a, roughness: .74, metalness: .10, normal: 1.4 });
-  /* the paper the lamps burn through — the only thing in the hall that is
-     allowed to be bright, and even then only just above white */
-  const paper = new THREE.MeshBasicMaterial({ color: hdr(1.06, .48, .18), fog: true, toneMapped: false });
-  const grid  = new THREE.MeshBasicMaterial({ map: tx(texShoji()), transparent: true,
-    depthWrite: false, fog: true });
-  WORLD.paper = paper;
-
-  /* one lit bay: a glowing sheet with a lattice hung just in front of it */
-  function bay(w, h, x, y, z) {
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), paper);
-    p.position.set(x, y, z); g.add(p);
-    const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), grid);
-    s.position.set(x, y, z + .06); s.renderOrder = 3; g.add(s);
+  const g = new THREE.Group();g.name='ngo-mon-ngu-phung';
+  const stone=surface(lib('citadelStone',()=>texNgoStone()),[1,1],{color:0xc7bda6,roughness:.95,normal:.45});
+  const son=surface(lib('lacquer',()=>texLacquer()),[1,1],{color:0xd08862,roughness:.72,metalness:.01,normal:.3});
+  const timber=surface(postWood(),[1,1],{color:0x675245,roughness:.88,normal:.4});
+  const gold=new THREE.MeshStandardMaterial({color:0x937847,roughness:.74,metalness:.17});
+  const tile=surface(lib('roof',()=>texRoof()),[1,1],{color:0xd69a30,roughness:.76,metalness:.03,normal:.45});
+  const green=surface(lib('roof',()=>texRoof()),[1,1],{color:0x2c5849,roughness:.8,metalness:.02,normal:.45});
+  const dark=new THREE.MeshStandardMaterial({color:0x302720,roughness:1});
+  const enamel=new THREE.MeshStandardMaterial({color:0x334d45,roughness:.88});
+  const buckets=new Map();
+  function put(geo,mat){if(!buckets.has(mat))buckets.set(mat,[]);buckets.get(mat).push(geo);}
+  function box(w,h,d,x,y,z,mat){put(new THREE.BoxGeometry(w,h,d).translate(x,y,z),mat);}
+  function column(x,y,z,h,r){
+    put(new THREE.CylinderGeometry(r*.88,r,h,12).translate(x,y+h/2,z),son);
+    box(r*2.8,.20,r*2.8,x,y+.10,z,stone);
+    box(r*3.0,.18,r*2.8,x,y+h-.15,z,timber);
+    box(r*4.7,.16,r*3.4,x,y+h+.02,z,son);
+    box(r*2.2,.09,r*2.2,x,y+.26,z,gold);
   }
-  /* The block-and-arm band that carries every eave. The pieces are merged, so
-     they carry absolute coordinates — TEMPLE_Z has to go in here, not on the
-     mesh, or the whole band ends up hanging in the air by the camera. */
-  function brackets(halfW, halfD, y, step) {
-    const parts = [];
-    for (let x = -halfW; x <= halfW + 1e-3; x += step) {
-      [-halfD, halfD].forEach(dz => {
-        parts.push(new THREE.BoxGeometry(.34, .46, .34).translate(x, y, TEMPLE_Z + dz));
-        parts.push(new THREE.BoxGeometry(.92, .17, .24).translate(x, y + .30, TEMPLE_Z + dz));
+  function line(points,r,mat){put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),Math.max(8,points.length*3),r,5,false),mat);}
+  function rail(x,y,z,w,alongZ){
+    const count=Math.max(2,Math.floor(w/1.55)),axis=alongZ?'z':'x';
+    function b(a,h,d,offset,yy,mat){box(alongZ?d:a,h,alongZ?a:d,x+(alongZ?0:offset),yy,z+(alongZ?offset:0),mat);}
+    b(w,.17,.32,0,y+.82,stone);b(w,.15,.3,0,y+.08,stone);
+    for(let i=0;i<=count;i++)b(.18,.85,.24,-w/2+w*i/count,y+.45,stone);
+    for(let i=0;i<count;i++){
+      const xx=-w/2+w*(i+.5)/count;
+      b(w/count-.28,.50,.12,xx,y+.45,timber);
+      b(w/count-.44,.31,.14,xx,y+.45,gold);
+      b(w/count-.62,.18,.16,xx,y+.45,enamel);
+    }
+  }
+  function roof(x,y,z,w,d,rise,mat){
+    const A=w/2,B=d/2,R=w*.27,FL=.10;
+    const height=(px,pz)=>{const a=Math.min(1,Math.abs(px)/A),b=Math.min(1,Math.abs(pz)/B),t=Math.min(1,Math.max(Math.max(0,(Math.abs(px)-R)/(A-R)),b));return rise*Math.pow(1-t,1.45)+FL*rise*smooth(.72,1,t)*(.52+.68*Math.min(a,b));};
+    put(roofGeo(A,B,R,rise,.22,FL).translate(x,y,z),mat);
+    // Recessed soffits, continuous fascia and actual half-round tile ribs.
+    box(w-.3,.24,d-.3,x,y-.20,z,timber);
+    [-1,1].forEach(s=>{
+      box(w,.16,.19,x,y+.02,z+s*B,son);
+      box(w,.07,.10,x,y+.14,z+s*(B+.04),gold);
+    });
+    for(let xx=-A+.15;xx<A;xx+=.38){
+      [-1,1].forEach(s=>{
+        const points=[];for(let j=0;j<=8;j++){const zz=s*B*j/8;points.push([x+xx,y+height(xx,zz)+.035,z+zz]);}
+        line(points,.042,mat);
       });
     }
-    for (let dz = -halfD + step; dz < halfD - 1e-3; dz += step) {
-      [-halfW, halfW].forEach(x => {
-        parts.push(new THREE.BoxGeometry(.34, .46, .34).translate(x, y, TEMPLE_Z + dz));
-        parts.push(new THREE.BoxGeometry(.24, .17, .92).translate(x, y + .30, TEMPLE_Z + dz));
+    // Thin ridge, ceramic panels, paired dragons reduced to a restrained silhouette.
+    box(R*2,.18,.22,x,y+rise+.10,z,gold);
+    for(let xx=-R+.4;xx<R;xx+=.65){box(.47,.24,.13,x+xx,y+rise+.23,z,gold);box(.31,.12,.15,x+xx,y+rise+.23,z,enamel);}
+    [-1,1].forEach(s=>{
+      line([[x+s*R,y+rise+.16,z],[x+s*(R+.32),y+rise+.33,z],[x+s*(R+.46),y+rise+.72,z],[x+s*(R+.25),y+rise+.83,z]],.055,gold);
+      [-1,1].forEach(t=>{
+        const pts=[];for(let j=0;j<=10;j++){const a=j/10,xx=R+(A-R)*a,zz=B*a;pts.push([x+s*xx,y+height(xx,zz)+.10,z+t*zz]);}
+        line(pts,.065,gold);
       });
+    });
+  }
+  function pavilion(x,z,w,d,central){
+    const y=PODIUM+.3,lower=3.15,upper=1.65;
+    const n=central?8:3;
+    box(w*.82,2.50,.26,x,y+1.45,z-d*.20,son);
+    for(let px=x-w*.36;px<=x+w*.37;px+=1.5){box(.98,1.75,.12,px,y+1.40,z-d*.20+.18,dark);box(.05,1.75,.16,px,y+1.40,z-d*.20+.25,gold);}
+    for(let i=0;i<=n;i++){
+      const xx=x-w*.42+w*.84*i/n;
+      [-1,1].forEach(s=>column(xx,y,z+s*d*.34,lower,.17));
+      // Closely spaced brackets and beams throw real eave shadows.
+      box(w/n,.25,.28,xx+w/n/2,y+lower-.12,z+d*.34,son);
+      [-1,1].forEach(s=>box(.14,.18,d*.8,xx,y+lower-.32,z,timber));
     }
-    const m = new THREE.Mesh(mergeGeos(parts), post);
-    m.castShadow = false; g.add(m);
+    box(w*.86,.29,d*.72,x,y+lower-.12,z,timber);
+    // Upper timber panels stand back from the lower colonnade, preserving the veranda.
+    box(w*.70,upper,d*.44,x,y+lower+1.05+upper/2,z,son);
+    for(let xx=x-w*.31;xx<=x+w*.32;xx+=1.35){
+      box(.90,upper*.64,.12,xx,y+lower+1.05+upper*.50,z+d*.225,dark);
+      box(.05,upper*.64,.14,xx,y+lower+1.05+upper*.50,z+d*.23,gold);
+      box(1.02,.22,.16,xx,y+lower+1.15+upper,z+d*.23,gold);
+    }
+    roof(x,y+lower+.10,z,w,d,1.7,central?tile:green);
+    rail(x,y+lower+1.02,z+d*.26,w*.72,false);
+    roof(x,y+lower+upper+1.27,z,w*.81,d*.70,1.55,central?tile:green);
   }
-
-  const F = PODIUM;                                   /* the hall's floor level */
-
-  /* ---- ground storey: six bays of lit lattice between charred columns --- */
-  const core = new THREE.Mesh(new THREE.BoxGeometry(13.6, 5.0, 8.2), timber);
-  core.position.set(0, F + 2.5, TEMPLE_Z); core.castShadow = true; g.add(core);
-  for (let i = 0; i < 5; i++) {
-    const x = -5.6 + i * 2.8;
-    bay(1.55, 2.5, x, F + 2.6, TEMPLE_Z + 4.16);
-  }
-  for (let i = 0; i < 6; i++) {
-    const c = new THREE.Mesh(new THREE.CylinderGeometry(.30, .34, 5.0, 14), post);
-    c.position.set(-7.0 + i * 2.8, F + 2.5, TEMPLE_Z + 4.24); c.castShadow = true; g.add(c);
-  }
-  const sill = new THREE.Mesh(new THREE.BoxGeometry(14.6, .40, 8.9), post);
-  sill.position.set(0, F + .20, TEMPLE_Z); g.add(sill);
-  brackets(7.0, 4.4, F + 5.15, 1.40);
-
-  /* ---- the pent roof over the ground storey ---------------------------- */
-  const lower = new THREE.Mesh(roofGeo(9.6, 6.4, 3.2, 2.9, .40, .26), tileMat);
-  lower.position.set(0, F + 5.6, TEMPLE_Z); lower.castShadow = true; g.add(lower);
-
-  /* ---- upper storey: railed gallery, dark boards, the temple's name ----- */
-  const up = new THREE.Mesh(new THREE.BoxGeometry(10.0, 3.4, 6.0), timber);
-  up.position.set(0, F + 9.4, TEMPLE_Z); up.castShadow = true; g.add(up);
-  const deck = new THREE.Mesh(new THREE.BoxGeometry(12.4, .26, 8.4), post);
-  deck.position.set(0, F + 7.72, TEMPLE_Z); g.add(deck);
-  [.10, .94].forEach(dy => [4.2, -4.2].forEach(dz => {
-    const r = new THREE.Mesh(new THREE.BoxGeometry(12.4, .17, .17), post);
-    r.position.set(0, F + 7.85 + dy, TEMPLE_Z + dz); g.add(r);
-  }));
-  for (let i = 0; i <= 16; i++) {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(.10, 1.05, .10), post);
-    b.position.set(-6.2 + i * .775, F + 8.42, TEMPLE_Z + 4.2); g.add(b);
-  }
-  for (let i = 0; i < 4; i++)
-    bay(1.0, 1.35, -4.5 + i * 3.0, F + 9.5, TEMPLE_Z + 3.06);
-  /* the plaque */
-  const plq = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.30, .16), gold);
-  plq.position.set(0, F + 9.7, TEMPLE_Z + 3.12); g.add(plq);
-  const plqIn = new THREE.Mesh(new THREE.BoxGeometry(1.52, .98, .18), timber);
-  plqIn.position.set(0, F + 9.7, TEMPLE_Z + 3.16); g.add(plqIn);
-  brackets(5.2, 3.3, F + 11.2, 1.30);
-
-  /* ---- the main roof: the silhouette the whole page hangs on ----------- */
-  const upper = new THREE.Mesh(roofGeo(10.8, 7.2, 3.6, 5.2, .48, .26), tileMat);
-  upper.position.set(0, F + 11.7, TEMPLE_Z); upper.castShadow = true; g.add(upper);
-  const ridge = new THREE.Mesh(new THREE.BoxGeometry(7.6, .60, 1.05), tileMat);
-  ridge.position.set(0, F + 17.10, TEMPLE_Z); g.add(ridge);
-  [-1, 1].forEach(s => {
-    const oni = new THREE.Mesh(new THREE.ConeGeometry(.46, 1.15, 4), tileMat);
-    oni.position.set(s * 3.9, F + 17.6, TEMPLE_Z); oni.rotation.y = Math.PI / 4; g.add(oni);
+  const F=PODIUM;
+  // Balustrades follow the U, leaving the central facade and its three portals legible.
+  rail(0,F+.30,-34.62,33,false);
+  [-1,1].forEach(s=>{
+    rail(s*23.5,F+.30,-22.75,13,false);
+    rail(s*16.85,F+.30,-28.6,12,true);
+    rail(s*30.1,F+.30,-35.0,24,true);
+    // Open galleries connect the main pavilion to the two projecting wing pavilions.
+    for(let zz=-42;zz<=-31;zz+=2.75){[-1,1].forEach(q=>column(s*22.8+q*3.2,F+.3,zz,3.15,.17));}
+    roof(s*20.7,F+3.65,-39.0,12,10.8,1.65,green);
+    pavilion(s*23.3,-29.0,13.5,12.8,false);
   });
-  WORLD.templeTop = F + 18.2;
-
-  /* ---- the two flanking wings, lit the same way ------------------------ */
-  [-1, 1].forEach(s => {
-    const w = new THREE.Mesh(new THREE.BoxGeometry(7.6, 3.4, 5.2), timber);
-    w.position.set(s * 10.6, F + 1.7, TEMPLE_Z + 1.4); w.castShadow = true; g.add(w);
-    for (let i = 0; i < 3; i++)
-      bay(1.3, 1.6, s * 10.6 + (i - 1) * 2.4, F + 1.8, TEMPLE_Z + 4.06);
-    const r = new THREE.Mesh(roofGeo(5.0, 4.0, 1.4, 1.9, .32, .26), tileMat);
-    r.position.set(s * 10.6, F + 3.4, TEMPLE_Z + 1.4); r.castShadow = true; g.add(r);
-  });
-
-  scene.add(g); WORLD.temple = g;
-
-  /* the glow the hall pushes out over its own steps */
-  const spill = new THREE.Mesh(new THREE.PlaneGeometry(30, 16),
-    new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(255,150,66,.80)', 'rgba(240,96,26,.24)')),
-      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .30 }));
-  spill.position.set(0, F + 3.0, TEMPLE_Z + 5.6); spill.renderOrder = 2;
-  scene.add(spill); WORLD.hallHalo = spill;
-
-  /* the band of mist that separates the hall from the trees behind it — the
-     one thing that stops the whole background reading as a single flat cut-out */
-  const mist = new THREE.Mesh(new THREE.PlaneGeometry(64, 20),
-    new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(150,178,190,.62)', 'rgba(104,138,154,.20)')),
-      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .17 }));
-  mist.position.set(0, F - 1.4, TEMPLE_Z + 10); mist.renderOrder = 2; scene.add(mist);
+  pavilion(0,TEMPLE_Z,32,13.8,true);
+  roof(0,F+3.7,-49.5,29,8.0,1.65,green);
+  // A quiet central name plaque, physical inset rather than a glowing rectangle.
+  box(2.5,.63,.14,0,F+5.0,-37.75,gold);box(2.2,.42,.16,0,F+5.0,-37.65,son);
+  buckets.forEach((geos,mat)=>{const mesh=new THREE.Mesh(mergeGeos(geos),mat);mesh.name='ngo-mon-'+(mat===tile?'yellow-glazed-roofs':mat===green?'green-glazed-roofs':'crafted-detail');mesh.castShadow=mesh.receiveShadow=true;g.add(mesh);});
+  WORLD.templeTop=F+9.5;WORLD.temple=g;scene.add(g);
 }
 
 /* --------------------------------------------------- the vermilion moon
@@ -2736,122 +2694,43 @@ function placeMoon() {
   WORLD.moonHalo.position.x = x;
 }
 
-function buildTorii() {
-  /* the weathering costs the gate a lot of its chroma, so the tint puts it
-     back: red lifted well past green and blue rather than a flat brightening,
-     or the vermilion comes out of the grade as brick */
-  const lac = surface(lib('lacquer', () => texLacquer()), [2, 2],
-    { color: hdr(1.72, 1.02, .94), roughness: .92, metalness: .05, normal: .75 });
-  const gold = new THREE.MeshStandardMaterial({ color: 0x7a5d2a, roughness: .50, metalness: .60 });
-  const g = new THREE.Group();
-  const BASE = .78, H = 8.2, SPAN = 3.55;
-
-  [-1, 1].forEach(s => {
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(.30, .38, H, 26), lac);
-    col.position.set(s * SPAN, BASE + H / 2, 0); col.castShadow = true; g.add(col);
-    const foot = new THREE.Mesh(new THREE.CylinderGeometry(.46, .50, .52, 26), gold);
-    foot.position.set(s * SPAN, BASE + .26, 0); foot.castShadow = true; g.add(foot);
-    const collar = new THREE.Mesh(new THREE.CylinderGeometry(.345, .345, .26, 26), gold);
-    collar.position.set(s * SPAN, BASE + H - 1.42, 0); g.add(collar);
-    /* the ornate bracket where the beams cross the column */
-    const br = new THREE.Mesh(new THREE.BoxGeometry(.86, .30, .86), gold);
-    br.position.set(s * SPAN, BASE + H - .72, 0); g.add(br);
-    const br2 = new THREE.Mesh(new THREE.BoxGeometry(.60, .52, .60), gold);
-    br2.position.set(s * SPAN, BASE + H - .34, 0); g.add(br2);
-    [-1, 1].forEach(d => {
-      const wing = new THREE.Mesh(new THREE.BoxGeometry(.24, .70, .18), gold);
-      wing.position.set(s * SPAN + d * .40, BASE + H - .62, .30); g.add(wing);
-      const wing2 = wing.clone(); wing2.position.z = -.30; g.add(wing2);
-    });
+/* A framed Phuong Mon passage on the existing approach anchor. */
+function buildHuePassage() {
+  const g=new THREE.Group();g.name='hue-phuong-mon';
+  const bronze=new THREE.MeshStandardMaterial({color:0x7c6949,roughness:.58,metalness:.62});
+  const gold=new THREE.MeshStandardMaterial({color:0xc69a54,roughness:.62,metalness:.35});
+  const enamel=new THREE.MeshStandardMaterial({color:0x668181,roughness:.7});
+  const stone=surface(lib('granite',()=>texStone(17)),[1,1],{color:0xa89c85,roughness:.9,normal:.6});
+  function box(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;g.add(m);}
+  [-1,1].forEach(sign=>{
+    const x=sign*3.55;
+    box(.9,.45,.9,x,.225,0,stone);
+    const post=new THREE.Mesh(new THREE.CylinderGeometry(.27,.34,6.65,16),bronze);post.position.set(x,3.65,0);post.castShadow=true;g.add(post);
+    [1,2.8,5.2,6.8].forEach(y=>{const band=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.15,16),gold);band.position.set(x,y,0);g.add(band);});
+    const cap=new THREE.Mesh(new THREE.SphereGeometry(.33,12,10),gold);cap.scale.y=1.35;cap.position.set(x,7.45,0);g.add(cap);
+    // A winding bronze relief follows each column, rather than a lantern box.
+    const pts=[];for(let i=0;i<=60;i++){const t=i/60;pts.push(new THREE.Vector3(x+Math.sin(t*Math.PI*5)*.35,1.1+t*5.2,Math.cos(t*Math.PI*5)*.35));}
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,.055,5,false),gold));
   });
-
-  /* nuki — the straight beam that pierces the columns */
-  const nuki = new THREE.Mesh(new THREE.BoxGeometry(9.4, .52, .46), lac);
-  nuki.position.set(0, BASE + H - 2.15, 0); nuki.castShadow = true; g.add(nuki);
-
-  /* gakuzuka — the little strut at the centre */
-  const gak = new THREE.Mesh(new THREE.BoxGeometry(.46, 1.22, .40), lac);
-  gak.position.set(0, BASE + H + .10, 0); g.add(gak);
-  const gakG = new THREE.Mesh(new THREE.BoxGeometry(.60, .18, .50), gold);
-  gakG.position.set(0, BASE + H + .68, 0); g.add(gakG);
-
-  /* shimaki + kasagi — the two crowning beams, swept upward at the ends */
-  function beamPath(half, rise, power) {
-    const p = [];
-    for (let i = 0; i <= 26; i++) {
-      const u = i / 26 * 2 - 1;
-      p.push(new THREE.Vector3(u * half, Math.pow(Math.abs(u), power) * rise, 0));
-    }
-    return p;
-  }
-  const shimaki = new THREE.Mesh(sweepPoly(beamPath(5.05, .40, 2.6),
-    [[-.30, -.19], [.30, -.19], [.32, .06], [.28, .21], [-.28, .21], [-.32, .06]]), lac);
-  shimaki.position.set(0, BASE + H - .52, 0); shimaki.castShadow = true; g.add(shimaki);
-
-  const kasagi = new THREE.Mesh(sweepPoly(beamPath(5.85, .62, 2.4),
-    [[-.42, -.24], [.42, -.24], [.46, .04], [.30, .28], [-.30, .28], [-.46, .04]]), lac);
-  kasagi.position.set(0, BASE + H + .96, 0); kasagi.castShadow = true; g.add(kasagi);
-  /* a black lacquer cap along the top of the kasagi */
-  const cap = new THREE.Mesh(sweepPoly(beamPath(5.95, .62, 2.4),
-    [[-.48, .22], [.48, .22], [.48, .34], [-.48, .34]]),
-    new THREE.MeshStandardMaterial({ color: 0x120c0c, roughness: .42, metalness: .14 }));
-  cap.position.set(0, BASE + H + .96, 0); g.add(cap);
-
-  /* the gate stands at the foot of the flight, not over the court — small
-     enough that the hall keeps the top of the frame to itself */
-  /* The lowest thing on the gate is the foot of each column, and it starts
-     at BASE — so anchoring the group at y=0 left the whole torii hanging
-     BASE*scale above the court. Drop it by exactly that and the feet land. */
-  const GS = .72;
-  g.position.set(0, -BASE * GS, -8.6); g.scale.setScalar(GS);
-  scene.add(g); WORLD.torii = g;
+  box(7.3,1.1,.34,0,6.35,0,bronze);
+  box(7.6,.16,.5,0,7,0,gold);
+  box(7.6,.16,.5,0,5.75,0,gold);
+  for(let x=-2.7;x<=2.7;x+=1.35){box(1.16,.76,.38,x,6.35,.03,enamel);box(.78,.4,.4,x,6.35,.05,gold);}
+  const GS=.72;g.scale.setScalar(GS);g.position.set(0,0,-64);
+  WORLD.passage=g;scene.add(g);
 }
 
-function buildLantern(x, z, s, y) {
-  const stone = lib('lanternStone', () => surface(lib('granite', () => texStone(17)), [1.5, 1.5],
-    { color: 0x9aa5a5, metalness: 0, normal: 1.45 }));
-  const dark  = lib('lanternDark', () => surface(postWood(), [.9, .9],
-    { color: 0xd8c2b6, metalness: .1, normal: .7 }));
-  const g = new THREE.Group();
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(.44, .52, .26, 20), stone);
-  base.position.y = .13; base.castShadow = true; g.add(base);
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(.15, .18, 1.02, 16), stone);
-  post.position.y = .77; post.castShadow = true; g.add(post);
-  const shelf = new THREE.Mesh(new THREE.CylinderGeometry(.42, .34, .13, 20), stone);
-  shelf.position.y = 1.34; shelf.castShadow = true; g.add(shelf);
-
-  const box = new THREE.Mesh(new THREE.BoxGeometry(.50, .50, .50), dark);
-  box.position.y = 1.66; box.castShadow = true; g.add(box);
-  const paneMat = new THREE.MeshBasicMaterial({ color: hdr(2.3, .30, .085), fog: false, toneMapped: false });
-  [[0, 0, .256, 0], [0, 0, -.256, Math.PI], [.256, 0, 0, Math.PI / 2], [-.256, 0, 0, -Math.PI / 2]].forEach(p => {
-    const pane = new THREE.Mesh(new THREE.PlaneGeometry(.34, .34), paneMat);
-    pane.position.set(p[0], 1.66, p[2]); pane.rotation.y = p[3]; g.add(pane);
-  });
-  WORLD.lanternPane = WORLD.lanternPane || paneMat;
-
-  const roof = new THREE.Mesh(new THREE.CylinderGeometry(.10, .62, .34, 4, 1), stone);
-  roof.position.y = 2.06; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof);
-  const brim = new THREE.Mesh(new THREE.CylinderGeometry(.66, .70, .07, 4, 1), stone);
-  brim.position.y = 1.93; brim.rotation.y = Math.PI / 4; g.add(brim);
-  const knob = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 10), stone);
-  knob.position.y = 2.28; g.add(knob);
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(.055, .16, 10), stone);
-  tip.position.y = 2.4; g.add(tip);
-
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4),
-    new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(255,120,60,.9)', 'rgba(255,60,24,.28)')),
-      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .5 }));
-  glow.position.y = 1.66; glow.renderOrder = 2; g.add(glow);
-  glow.userData.billboard = true;
-
-  const lt = new THREE.PointLight(0xff5a24, 2.6, 9, 2);
-  lt.position.set(0, 1.66, 0); g.add(lt);
-  WORLD.lanternLights = WORLD.lanternLights || [];
-  WORLD.lanternLights.push(lt); WORLD.lanternGlows = WORLD.lanternGlows || []; WORLD.lanternGlows.push(glow);
-
-  g.position.set(x, y || 0, z); g.scale.setScalar(s || 1);
-  scene.add(g);
-  return g;
+function buildBronzeColumn(x,z,s,y) {
+  const g=new THREE.Group();g.name='hue-bronze-column';
+  const bronze=new THREE.MeshStandardMaterial({color:0x746446,roughness:.62,metalness:.55});
+  const stone=surface(lib('granite',()=>texStone(17)),[1,1],{color:0xb2a48e,roughness:.9,normal:.6});
+  const base=new THREE.Mesh(new THREE.BoxGeometry(.8,.24,.8),stone);base.position.y=.12;g.add(base);
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.18,.24,2.2,16),bronze);shaft.position.y=1.34;shaft.castShadow=true;g.add(shaft);
+  [ .4,2.25,2.5 ].forEach(h=>{const band=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.12,16),bronze);band.position.y=h;g.add(band);});
+  const finial=new THREE.Mesh(new THREE.SphereGeometry(.22,12,8),bronze);finial.position.y=2.74;finial.scale.y=1.4;g.add(finial);
+  const pts=[];for(let i=0;i<=32;i++){const t=i/32;pts.push(new THREE.Vector3(Math.sin(t*Math.PI*4)*.25,.5+t*1.65,Math.cos(t*Math.PI*4)*.25));}
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),32,.045,5,false),bronze));
+  g.position.set(x,y||0,z);g.scale.setScalar(s||1);scene.add(g);return g;
 }
 
 function buildMaple(seed, x, z, scale) {
@@ -2895,8 +2774,8 @@ function buildMaple(seed, x, z, scale) {
 
   const leafGeo = new THREE.PlaneGeometry(.36, .36);
   const leafMat = new THREE.MeshStandardMaterial({
-    map: tx(texLeaf()), color: 0x2b0406, alphaTest: .42, side: THREE.DoubleSide,
-    roughness: .86, metalness: 0, emissive: 0x080000, emissiveIntensity: .12
+    map: tx(texLeaf()), color: 0x414a2d, alphaTest: .42, side: THREE.DoubleSide,
+    roughness: .86, metalness: 0, emissive: 0x171a0d, emissiveIntensity: .08
   });
   const per = LOW ? 5 : 9;
   const inst = new THREE.InstancedMesh(leafGeo, leafMat, tips.length * per);
@@ -2990,18 +2869,9 @@ function buildForeground() {
   /* the plane widths are sized against the frustum at their own depth: a
      26-unit sheet two metres from the lens only shows its middle tenth */
   const layers = [
-    /* name        canvas                                                                     x     y     z     w     h   sway */
-    ['grassFar',  texGrassCutout(101, { crest: .30, peak: .46, wide: .42, blades: 11000, len: 34, warm: .70, crest2: .46, crest3: .40 }),
-                  -3.4,  2.85, -0.4, 24, 12, .040],
-    ['rockLeft',  texRockCutout(404, { blobs: [[.24, .78, .48, .38], [.58, .94, .46, .30], [.84, 1.06, .42, .28]] }),
-                  -7.2,  2.55,  1.8, 17, 11.3, .010],
-    ['grassMid',  texGrassCutout(202, { crest: .60, peak: .55, wide: .40, blades: 13000, len: 40, warm: .95, crest2: -.44, crest3: .34 }),
-                   3.9,  2.86,  3.6, 15,  7.5, .062],
-    ['grassNear', texGrassCutout(303, { crest: .42, peak: .62, wide: .48, blades: 16000, len: 50, warm: .85, crest2: .42, crest3: .44 }),
-                  -1.9,  2.92,  5.6, 12,  6, .092],
-    ['bough',     texBranchCutout(505), 4.6, 2.95, 6.4, 13, 8.7, .045],
-    ['rockNear',  texRockCutout(606, { blobs: [[.18, .86, .54, .44], [.54, 1.02, .50, .36], [.86, .92, .40, .32]] }),
-                  -6.6,  1.70,  6.0, 9, 6, .008]
+    ['grassLeft',texGrassCutout(101,{crest:.22,peak:.30,wide:.42,blades:1600,len:15,warm:.65}),-32,.65,-18,10,2,.025],
+    ['grassRight',texGrassCutout(202,{crest:.26,peak:.32,wide:.40,blades:1600,len:15,warm:.65}),32,.65,-18,10,2,.03],
+    ['bough',texBranchCutout(505),39,6,-30,12,8,.025]
   ];
   WORLD.fg = [];
   layers.forEach(L => {
@@ -3016,72 +2886,50 @@ function buildForeground() {
 }
 
 /* --------------------------------------------------- the giant wordmark */
-const WORD_Z = 3.0;
+const WORD_Z = -10.0;
 function buildWordmark() {
-  /* The word is set to the frame width, so a short word is a *taller* word.
-     Four letters at the old tracking put a 400-pixel cap height across the
-     scene; the letters are spaced out instead, which keeps the type edge to
-     edge while the caps come back down to the height of the headline block. */
-  const SZ = 320, TRACK = .40, PAD = 26;
-  const m = cvs(4, 4).getContext('2d');
-  m.font = '600 ' + SZ + 'px Wordmark, sans-serif';
-  m.textBaseline = 'alphabetic'; m.textAlign = 'left';
-  const word = 'KAGE', gl = [];
-  let pen = 0, ascMax = 0, descMax = 0, xMin = 1e9, xMax = -1e9;
-  for (const ch of word) {
-    const t = m.measureText(ch);
-    const g = { ch: ch, adv: t.width, asc: t.actualBoundingBoxAscent, desc: t.actualBoundingBoxDescent,
-                l: t.actualBoundingBoxLeft, r: t.actualBoundingBoxRight, pen: pen };
-    gl.push(g);
-    ascMax = Math.max(ascMax, g.asc); descMax = Math.max(descMax, g.desc);
-    xMin = Math.min(xMin, pen - g.l); xMax = Math.max(xMax, pen + g.r);
-    pen += t.width + TRACK * SZ;
-  }
-  const group = new THREE.Group();
-  WORD.glyphs = [];
-  gl.forEach((g, i) => {
-    const cw = Math.ceil(g.l + g.r) + PAD * 2, chh = Math.ceil(g.asc + g.desc) + PAD * 2;
-    const c = cvs(cw, chh), x = c.getContext('2d');
-    x.font = '600 ' + SZ + 'px Wordmark, sans-serif';
-    x.textBaseline = 'alphabetic'; x.textAlign = 'left';
-    /* the vertical wash is baked per glyph so the whole word shares one ramp */
-    const gy0 = PAD + g.asc - ascMax, gy1 = PAD + g.asc + descMax * .4;
-    const grad = x.createLinearGradient(0, gy0, 0, gy1);
-    grad.addColorStop(0, 'rgb(226,236,229)');
-    grad.addColorStop(.52, 'rgb(198,214,203)');
-    grad.addColorStop(1, 'rgb(150,170,157)');
-    x.fillStyle = grad;
-    x.fillText(g.ch, PAD + g.l, PAD + g.asc);
-
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(cw, chh),
-      new THREE.MeshBasicMaterial({ map: tx(c, { aniso: 16 }), transparent: true,
-        depthWrite: false, side: THREE.DoubleSide, fog: true, opacity: 1 }));
-    mesh.position.set(g.pen + (g.r - g.l) / 2, (g.asc - g.desc) / 2 + (PAD - PAD) , 0);
-    mesh.position.y = (g.asc - g.desc) / 2;
-    mesh.renderOrder = 12;
-    mesh.frustumCulled = false;
-    mesh.userData.baseY = mesh.position.y;
-    group.add(mesh);
-    WORD.glyphs.push(mesh);
+  const text=window.HueI18n.t('brand.word');
+  if(WORD.group){scene.remove(WORD.group);WORD.glyphs.forEach(mesh=>{mesh.geometry.dispose();mesh.material.map.dispose();mesh.material.dispose();});}
+  const group=new THREE.Group(),measure=cvs(4,4).getContext('2d'),PAD=26;
+  const rawLines=text.split(/\r?\n/).filter(line=>line.trim());
+  const lines=[],glyphs=[];let cursor=0,maxWidth=0;
+  const segment=typeof Intl.Segmenter==='function'?new Intl.Segmenter(window.HueI18n.language,{granularity:'grapheme'}):null;
+  rawLines.forEach((line,lineIndex)=>{
+    const size=rawLines.length>1&&lineIndex===0?150:320,track=size*.085;
+    const font='600 '+size+'px HueSans, HueChinese, sans-serif';measure.font=font;measure.textBaseline='alphabetic';
+    const chars=segment?Array.from(segment.segment(line),s=>s.segment):Array.from(line);
+    let pen=0,asc=0,desc=0,min=Infinity,max=-Infinity;const items=[];
+    chars.forEach(ch=>{const t=measure.measureText(ch),a=t.actualBoundingBoxAscent||0,d=t.actualBoundingBoxDescent||0,l=t.actualBoundingBoxLeft||0,r=t.actualBoundingBoxRight||0;items.push({ch,pen,a,d,l,r});if(ch.trim()){asc=Math.max(asc,a);desc=Math.max(desc,d);min=Math.min(min,pen-l);max=Math.max(max,pen+r);}pen+=t.width+track;});
+    const width=max-min,center=(min+max)/2,baseline=-cursor-asc;
+    items.forEach(item=>{if(!item.ch.trim())return;const g={...item,font,size,lineIndex,baseline,center,lineAsc:asc,lineDesc:desc};glyphs.push(g);});
+    lines.push({text:line,size,width,asc,desc,baseline});maxWidth=Math.max(maxWidth,width);cursor+=asc+desc+(lineIndex<rawLines.length-1?52:0);
   });
-  group.position.z = WORD_Z;
-  scene.add(group);
-  WORD.group = group;
-  WORD.ink = { xMin: xMin, xMax: xMax, cx: (xMin + xMax) / 2, w: xMax - xMin, asc: ascMax };
+  WORD.glyphs=[];
+  glyphs.forEach(g=>{
+    const width=Math.ceil(g.l+g.r)+PAD*2,height=Math.ceil(g.a+g.d)+PAD*2;
+    const c=cvs(width,height),ctx=c.getContext('2d');ctx.font=g.font;ctx.textBaseline='alphabetic';ctx.textAlign='left';
+    const gradient=ctx.createLinearGradient(0,PAD+g.a-g.lineAsc,0,PAD+g.a+g.lineDesc*.4);
+    gradient.addColorStop(0,'rgb(226,236,229)');gradient.addColorStop(.52,'rgb(198,214,203)');gradient.addColorStop(1,'rgb(150,170,157)');ctx.fillStyle=gradient;ctx.fillText(g.ch,PAD+g.l,PAD+g.a);
+    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,height),new THREE.MeshBasicMaterial({map:tx(c,{aniso:16}),transparent:true,depthWrite:false,depthTest:true,side:THREE.DoubleSide,fog:true,opacity:1}));
+    mesh.position.set(g.pen+(g.r-g.l)/2-g.center,g.baseline+(g.a-g.d)/2,0);mesh.userData.baseY=mesh.position.y;mesh.userData.lineIndex=g.lineIndex;mesh.userData.glyph=g.ch;mesh.layers.set(2);mesh.renderOrder=12;mesh.frustumCulled=false;group.add(mesh);WORD.glyphs.push(mesh);
+  });
+  WORD.group=group;WORD.ink={cx:0,w:maxWidth,asc:cursor,h:cursor,lines};scene.add(group);
+  // The same line hierarchy is used when WebGL is unavailable; no separate copy.
+  const fallback=document.querySelector('.word-fb');fallback.replaceChildren();rawLines.forEach((line,i)=>{const el=document.createElement('span');el.textContent=line;el.className=rawLines.length>1&&i===0?'word-fb-kicker':'word-fb-main';fallback.appendChild(el);});
 }
 const WORD = { glyphs: [], group: null, ink: null, reveal: 0 };
 
 /* --------------------------------------------------------- atmospherics */
 function buildAtmosphere() {
   /* drifting haze slabs */
-  const hazeTex = tx(texGlow('rgba(160,205,210,.55)', 'rgba(110,165,175,.18)'));
+  const hazeTex = tx(texGlow('rgba(192,173,183,.55)', 'rgba(133,153,160,.18)'));
   WORLD.haze = [];
   const rnd = mulberry32(66);
-  for (let i = 0; i < (LOW ? 4 : 6); i++) {
+  for (let i = 0; i < (LOW ? 2 : 3); i++) {
     const s = 12 + rnd() * 15;
     const h = new THREE.Mesh(new THREE.PlaneGeometry(s, s * .55),
       new THREE.MeshBasicMaterial({ map: hazeTex, transparent: true, blending: THREE.AdditiveBlending,
-        depthWrite: false, fog: false, opacity: .05 + rnd() * .07 }));
+        depthWrite: false, fog: false, opacity: .018 + rnd() * .025 }));
     h.position.set((rnd() - .5) * 44, 1.5 + rnd() * 10, -38 + rnd() * 40);
     h.renderOrder = 4;
     h.userData = { sp: .06 + rnd() * .12, ph: rnd() * TAU, x0: h.position.x };
@@ -3089,7 +2937,7 @@ function buildAtmosphere() {
   }
 
   /* embers around the lantern and the disc */
-  const N = LOW ? 220 : 460;
+  const N = LOW ? 24 : 42;
   const pos = new Float32Array(N * 3), seed = new Float32Array(N);
   for (let i = 0; i < N; i++) {
     pos[i * 3] = (rnd() - .5) * 30; pos[i * 3 + 1] = rnd() * 11; pos[i * 3 + 2] = -26 + rnd() * 36;
@@ -3122,7 +2970,7 @@ function buildAtmosphere() {
 
   /* rain in the slot of open sky */
   if (!LOW) {
-    const D = 900, rp = new Float32Array(D * 2 * 3), rt = new Float32Array(D * 2), rs = new Float32Array(D * 2), rl = new Float32Array(D * 2);
+    const D = 90, rp = new Float32Array(D * 2 * 3), rt = new Float32Array(D * 2), rs = new Float32Array(D * 2), rl = new Float32Array(D * 2);
     for (let i = 0; i < D; i++) {
       const x = (rnd() - .5) * 40, z = -30 + rnd() * 34, y = rnd() * 17, sp = 7 + rnd() * 9, ln = .30 + rnd() * .55;
       for (let k = 0; k < 2; k++) {
@@ -3146,7 +2994,7 @@ function buildAtmosphere() {
         ' p.y = y + aTop*aLen;\n' +
         ' vA = smoothstep(0.0,3.0,y)*smoothstep(17.0,11.0,y);\n' +
         ' gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }',
-      fragmentShader: 'varying float vA;\nvoid main(){ gl_FragColor = vec4(0.55,0.74,0.82, vA*0.024); }'
+      fragmentShader: 'varying float vA;\nvoid main(){ gl_FragColor = vec4(0.55,0.74,0.82, vA*0.010); }'
     }));
     rain.frustumCulled = false; rain.renderOrder = 6;
     scene.add(rain); WORLD.rain = rain;
@@ -3160,7 +3008,7 @@ function buildAtmosphere() {
   rx2.fillStyle = rg2; rx2.fillRect(0, 0, 256, 256);
   const ringTex = tx(ringC);
   WORLD.ripples = [];
-  for (let i = 0; i < (LOW ? 6 : 13); i++) {
+  for (let i = 0; i < 0; i++) {
     const r = new THREE.Mesh(new THREE.PlaneGeometry(1, 1),
       new THREE.MeshBasicMaterial({ map: ringTex, transparent: true, blending: THREE.AdditiveBlending,
         depthWrite: false, fog: true, opacity: 0 }));
@@ -3187,15 +3035,14 @@ function buildAtmosphere() {
    walked out from under its weather. */
 const LEAF_AHEAD = 11, LEAF_SPREAD = 12, LEAF_R = 30;
 function buildLeafFall() {
-  const N = LOW ? 110 : 260;
+  const N = LOW ? 14 : 28;
   const mat = new THREE.MeshStandardMaterial({
     map: tx(texLeaf()), alphaTest: .42, side: THREE.DoubleSide,
-    color: 0x40080a, roughness: .84, metalness: 0,
-    /* green and blue driven to nothing: the composite tone-maps at the end,
-       and an emissive red with any green in it comes back out of that pink */
-    emissive: 0x780200, emissiveIntensity: .72
+    color: 0x927047, roughness: .84, metalness: 0,
+    /* Copper leaves catch the late sun without the old red emission. */
+    emissive: 0x302314, emissiveIntensity: .12
   });
-  const inst = new THREE.InstancedMesh(new THREE.PlaneGeometry(.40, .40), mat, N);
+  const inst = new THREE.InstancedMesh(new THREE.PlaneGeometry(.20, .20), mat, N);
   inst.frustumCulled = false; inst.renderOrder = 5;
   inst.castShadow = inst.receiveShadow = false;
   const rnd = mulberry32(404), list = [];
@@ -3276,7 +3123,7 @@ function buildWisps() {
      no rotated lookup. They are also small — a few pixels of core inside a
      faint halo — which is what lets the count go up without the additive fill
      that a screenful of big sprites costs. */
-  const N = LOW ? 90 : 190;
+  const N = LOW ? 24 : 48;
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
   g.setAttribute('aA', new THREE.BufferAttribute(new Float32Array(N), 1));
@@ -3296,7 +3143,7 @@ function buildWisps() {
       'uniform sampler2D uTex; varying float vA;\n' +
       'void main(){ if (vA <= 0.0) discard;\n' +
       ' vec4 t = texture2D(uTex, gl_PointCoord);\n' +
-      ' gl_FragColor = vec4(t.rgb, t.a * vA); }'
+      ' gl_FragColor = vec4(t.rgb, t.a * vA * 0.35); }'
   }));
   pts.frustumCulled = false; pts.renderOrder = 9;
   pts.layers.set(1);                    /* near the lens: never in the mirror */
@@ -3875,49 +3722,33 @@ function buildCardCloth() {
 }
 
 function buildLights() {
-  scene.add(new THREE.HemisphereLight(0x53838f, 0x060a08, .13));
+  scene.add(new THREE.HemisphereLight(0xd4c6ce, 0x566575, .72));
 
-  const key = new THREE.DirectionalLight(0xb6dbe4, 1.22);
-  key.position.set(2.6, 21, 2.5);
-  key.target.position.set(0, 2.2, -12.5); scene.add(key.target);
+  const key = new THREE.DirectionalLight(0xffd3a0, 2.1);
+  key.position.set(-37, 28, -3);
+  key.target.position.set(0, 5, -40); scene.add(key.target);
   if (WANT_SHADOW) {
     key.castShadow = true;
     const S = LOW ? 1024 : 2048;
     key.shadow.mapSize.set(S, S);
     const c = key.shadow.camera;
-    c.left = -26; c.right = 26; c.top = 34; c.bottom = -16; c.near = 3; c.far = 78;
+    c.left = -48; c.right = 48; c.top = 40; c.bottom = -35; c.near = 1; c.far = 150;
     key.shadow.bias = -0.0012; key.shadow.normalBias = .035; key.shadow.radius = 2.2;
   }
   scene.add(key); WORLD.key = key;
 
-  /* moonlight: no shadow, no fill, purely a rim down the right-hand slope of
-     every roof — without it the hall is a flat black cut-out against the sky */
-  const moonKey = new THREE.DirectionalLight(0xff6a42, .52);
-  moonKey.position.set(26, 30, -60);
-  moonKey.target.position.set(0, 8, -40); scene.add(moonKey.target);
-  scene.add(moonKey);
+  /* A mauve sky rim separates the roofs from the dusk horizon. */
+  const skyRim = new THREE.DirectionalLight(0xc5d0e0, .65);
+  skyRim.position.set(26, 30, -60);
+  skyRim.target.position.set(0, 8, -40); scene.add(skyRim.target);
+  scene.add(skyRim);
 
-  /* The hall's own lamps. They light the podium and the top of the flight and
-     nothing else — a range that reaches the roof turns the whole building into
-     a paper lantern and the silhouette disappears. */
-  const hallL = new THREE.PointLight(0xff8a26, 2.3, 15, 2);
-  hallL.position.set(0, PODIUM + 1.2, TEMPLE_Z + 8.6); scene.add(hallL); WORLD.hallLight = hallL;
-  [-1, 1].forEach(s => {
-    const w = new THREE.PointLight(0xff8420, 2.2, 11, 2);
-    w.position.set(s * 11.4, PODIUM + 1.2, TEMPLE_Z + 5.6); scene.add(w);
-  });
-
-  /* the moon throws almost nothing, but a trace of red high on the right
-     keeps it attached to the scene instead of floating on top of it */
-  const moonL = new THREE.PointLight(0xff3a1c, 3.0, 46, 2);
-  moonL.position.set(11.0, 17.0, -24.0); scene.add(moonL); WORLD.moonLight = moonL;
-
-  const fill = new THREE.PointLight(0x86c6d2, 0.95, 30, 2);
+  const fill = new THREE.PointLight(0x8ca9ae, 1.15, 30, 2);
   fill.position.set(-1, 13.5, -16.0); scene.add(fill);
 
   /* the flight is the spine of the composition — without a lamp of its own it
      falls into the same black as the ground and the eye has nothing to climb */
-  const stairL = new THREE.PointLight(0xffa049, 4.2, 17, 2);
+  const stairL = new THREE.PointLight(0xffc693, 1.2, 17, 2);
   stairL.position.set(0, 7.6, -26.0); scene.add(stairL);
 }
 /* ====================================================== 6 · planar mirror */
@@ -3970,8 +3801,8 @@ function initPost() {
   POST.comp = new THREE.ShaderMaterial({
     uniforms: {
       tS: { value: null }, tB: { value: null }, uRes: { value: new THREE.Vector2(w, h) },
-      uT: { value: 0 }, uBloom: { value: .34 }, uCA: { value: 1 }, uGrain: { value: .020 },
-      uVig: { value: 1 }, uExp: { value: .62 }, uFade: { value: 1 }, uSat: { value: 1.05 }
+      uT: { value: 0 }, uBloom: { value: .15 }, uCA: { value: 1 }, uGrain: { value: .007 },
+      uVig: { value: .25 }, uExp: { value: .88 }, uFade: { value: 1 }, uSat: { value: 1.05 }
     },
     vertexShader: QUAD_VS,
     fragmentShader:
@@ -3991,8 +3822,8 @@ function initPost() {
       ' c = aces(c);\n' +
       ' float l = dot(c, vec3(0.2126,0.7152,0.0722));\n' +
       ' c = mix(vec3(l), c, uSat);\n' +
-      ' c = mix(c, c*vec3(0.74,1.03,1.11), smoothstep(0.55,0.0,l)*0.80);\n' +    /* teal shadows */
-      ' c = mix(c, c*vec3(1.035,0.995,0.968), smoothstep(0.50,1.0,l)*0.26);\n' + /* warm highs   */
+      ' c = mix(c, c*vec3(0.88,1.01,1.06), smoothstep(0.55,0.0,l)*0.80);\n' +    /* teal shadows */
+      ' c = mix(c, c*vec3(1.065,0.995,0.94), smoothstep(0.50,1.0,l)*0.26);\n' + /* warm highs   */
       ' float v = smoothstep(1.22, 0.26, length(d*vec2(1.0,0.94))*1.42);\n' +
       ' c *= mix(1.0, v, uVig);\n' +
       ' float g = fract(sin(dot(vUv*uRes + uT*137.0, vec2(12.9898,78.233)))*43758.5453);\n' +
@@ -4032,12 +3863,12 @@ function renderPost() {
 
 /* ================================================= 8 · the camera rig */
 const CAM = [
-  { p: [  0.0, 4.05, 13.6 ], t: [  0.0, 6.60, -18.0 ], fov: 36 },  /* 0 hero        */
-  { p: [ -5.6, 2.35, 11.6 ], t: [  1.2, 5.60, -14.0 ], fov: 48 },  /* 1 the sanmon  */
-  { p: [  1.2, 3.60,  2.2 ], t: [ -0.6, 7.50, -22.0 ], fov: 40 },  /* 2 gardens     */
-  { p: [  5.2, 2.10, -3.4 ], t: [ -2.6, 7.00, -20.0 ], fov: 46 },  /* 3 craft       */
-  { p: [  0.0, 7.60, -16.0 ], t: [  0.0, 13.0, -40.0 ], fov: 42 }, /* 4 afterlight  */
-  { p: [  0.0, 10.5, -20.0 ], t: [  0.0, 3.00, -34.0 ], fov: 46 }  /* 5 footer      */
+  { p:[0,5.4,36], t:[0,8.0,-37], fov:40 },
+  { p:[-12,5.2,22], t:[1.2,6.4,-36], fov:45 },
+  { p:[8,6.2,7], t:[-1.0,7,-38], fov:44 },
+  { p:[14,4.3,-6], t:[-3,7,-37], fov:47 },
+  { p:[-4,7.2,-10], t:[0,8.0,-38], fov:48 },
+  { p:[0,9.3,-17], t:[0,4.8,-38], fov:52 }
 ];
 const RIG = { prog: 0, smooth: 0, mx: 0, my: 0, tmx: 0, tmy: 0, intro: 0, focus: -1, focusAmt: 0 };
 let curveP, curveT, tmpCam;
@@ -4045,7 +3876,7 @@ let curveP, curveT, tmpCam;
 function buildRig() {
   curveP = new THREE.CatmullRomCurve3(CAM.map(c => new THREE.Vector3(c.p[0], c.p[1], c.p[2])), false, 'catmullrom', .42);
   curveT = new THREE.CatmullRomCurve3(CAM.map(c => new THREE.Vector3(c.t[0], c.t[1], c.t[2])), false, 'catmullrom', .42);
-  tmpCam = new THREE.PerspectiveCamera(CAM[0].fov, vpW() / vpH(), .35, 220);
+  tmpCam = new THREE.PerspectiveCamera(CAM[0].fov, vpW() / vpH(), .35, 900);
   camera.layers.enable(1); camera.layers.enable(2);
 }
 const _p = new THREE.Vector3(), _t = new THREE.Vector3(), _d = new THREE.Vector3();
@@ -4053,13 +3884,14 @@ const _p = new THREE.Vector3(), _t = new THREE.Vector3(), _d = new THREE.Vector3
    numbers crop the gate in half, so the rig steps back along its own view
    axis and opens up a little instead of letting the sides fall away. */
 function aspectFix() { return clamp((1.62 - vpW() / vpH()) / 1.05, 0, 1); }
-function fitAspect(p, t, fov) {
-  const nf = aspectFix();
-  if (nf <= 0) return fov;
-  _d.subVectors(p, t).normalize();
-  p.addScaledVector(_d, nf * 8.2);
-  p.y += nf * 1.1;
-  return fov * (1 + nf * .40);
+function fitAspect(p,t,fov,progress=RIG.smooth) {
+  const nf=aspectFix();if(nf<=0)return fov;
+  const widened=fov*(1+nf*.24),aspect=vpW()/vpH();
+  const halfWidth=lerp(33,18,smooth(0,1.3,progress));
+  const needed=halfWidth/(Math.tan(widened*Math.PI/360)*aspect)+12;
+  const distance=p.distanceTo(t);_d.subVectors(p,t).normalize();p.copy(t).addScaledVector(_d,Math.max(distance,needed));
+  p.y=Math.max(3,p.y); // A wide mobile fit must never put an upward-looking eye below the court.
+  return widened;
 }
 function applyCamera() {
   const N = CAM.length - 1;
@@ -4087,6 +3919,7 @@ function applyCamera() {
 /* ============================================== 9 · scroll ↔ chapters */
 const SECS = [].slice.call(document.querySelectorAll('[data-cam]'));
 let anchors = [], maxScroll = 1, activeSec = 0;
+let languagePin = null;
 function measure() {
   maxScroll = Math.max(1, document.documentElement.scrollHeight - vpH());
   anchors = SECS.map((el, i) => {
@@ -4095,13 +3928,45 @@ function measure() {
     return clamp(el.offsetTop + el.offsetHeight * .5 - vpH() * .5, 0, maxScroll);
   });
   for (let i = 1; i < anchors.length; i++) anchors[i] = Math.max(anchors[i], anchors[i - 1] + 1);
+  if (languagePin) languagePin.base = rawProgressFor(languagePin.y);
 }
-function progressFor(y) {
+function rawProgressFor(y) {
   if (y <= anchors[0]) return 0;
   for (let i = 0; i < anchors.length - 1; i++)
     if (y <= anchors[i + 1]) return i + (y - anchors[i]) / (anchors[i + 1] - anchors[i]);
   return anchors.length - 1;
 }
+
+function progressFor(y) {
+  const p = rawProgressFor(y), pin = languagePin, end = SECS.length - 1;
+  if (!pin) return p;
+  // Same camera path and endpoints; no jump when translated copy changes height.
+  if (y <= pin.y) return pin.base > .0001 ? p * pin.progress / pin.base : p;
+  return end - pin.base > .0001 ? pin.progress + (p - pin.base) * (end - pin.progress) / (end - pin.base) : p;
+}
+
+window.HueExperience = {
+  refreshLayout() {
+    // Form status/textarea resizing changes chapter height, never the scene itself.
+    const state = this.capture();
+    measure();
+    languagePin = { y: state.y, progress: state.progress, base: rawProgressFor(state.y) };
+  },
+  capture() { return { y: scrollY, progress: progressFor(scrollY), smooth: RIG.smooth }; },
+  translate(state) {
+    splitHeadingWords();
+    const burger = document.querySelector('.nav-burger');
+    burger.setAttribute('aria-label', window.HueI18n.t(nav.classList.contains('menu-open') ? 'menu.close' : 'menu.open'));
+    if (scene && WORD.group) { buildWordmark(); layoutWord(); }
+    measure();
+    if (state) {
+      languagePin = { y: state.y, progress: state.progress, base: rawProgressFor(state.y) };
+      scrollTo(0, state.y);
+      RIG.prog = state.progress; RIG.smooth = state.smooth;
+    }
+    CARDS.forEach(C => { C.dirty = true; });
+  }
+};
 
 /* ============================================ 10 · the wordmark layout */
 function layoutWord() {
@@ -4109,33 +3974,22 @@ function layoutWord() {
   const c = CAM[0];
   const hp = new THREE.Vector3(c.p[0], c.p[1], c.p[2]);
   const ht = new THREE.Vector3(c.t[0], c.t[1], c.t[2]);
-  tmpCam.fov = fitAspect(hp, ht, c.fov);
+  tmpCam.fov = fitAspect(hp, ht, c.fov, 0);
   tmpCam.aspect = vpW() / vpH();
   tmpCam.position.copy(hp);
   tmpCam.lookAt(ht);
   tmpCam.updateProjectionMatrix(); tmpCam.updateMatrixWorld(true);
+  const wordZ=hp.z-(vpW()/vpH()<1.05?12:14);
   const hit = (nx, ny) => {
     const v = new THREE.Vector3(nx, ny, .5).unproject(tmpCam).sub(tmpCam.position).normalize();
-    return tmpCam.position.clone().addScaledVector(v, (WORD_Z - tmpCam.position.z) / v.z);
+    return tmpCam.position.clone().addScaledVector(v, (wordZ - tmpCam.position.z) / v.z);
   };
-  const L = hit(-1, 0), R = hit(1, 0);
-  /* Judge the frame by its shape, not its width. What forces the word up and
-     in is a *tall* frame, and a 768-wide tablet held upright is as tall as a
-     phone — on a width test it took the desktop baseline and sat below the
-     fold with only the top of the G showing. */
-  const narrow = vpW() / vpH() < 1.05;
-  /* Four wide-tracked letters reach the frame edge exactly; pushing past it,
-     as the six-letter word could afford to, decapitates the K and the E. The
-     narrow branch is held a little inside the edge because a phone frame has
-     no gutter to lose the tracking that trails the final letter into. */
-  const fill = narrow ? .96 : 1.00;
-  const s = (R.x - L.x) * fill / WORD.ink.w;
-  /* on a tall frame the mounds sit near mid-height, so the baseline has to
-     ride above them or the whole word disappears into the grass */
-  const base = hit(0, narrow ? -.16 : -.585);
-  WORD.group.scale.setScalar(s);
-  WORD.group.position.set(-WORD.ink.cx * s, base.y, WORD_Z);
-  WORD.rise = WORD.ink.asc * s * 1.25;
+  const L=hit(-1,0),R=hit(1,0),narrow=vpW()/vpH()<1.05;
+  const top=hit(0,narrow?-.16:-.40),bottom=hit(0,narrow?-.44:-.80);
+  const scale=Math.min((R.x-L.x)*(narrow?.72:.48)/WORD.ink.w,(top.y-bottom.y)/WORD.ink.h);
+  WORD.group.scale.setScalar(scale);WORD.group.position.set(0,top.y,wordZ);
+  WORD.rise=WORD.ink.h*scale*1.15;
+
 }
 
 /* =================================================== 11 · page wiring */
@@ -4180,8 +4034,8 @@ function splitHeadingWords() {
       target.classList.add('word-reveal');
       target.setAttribute('aria-label', phrase);
       target.textContent = '';
-      phrase.split(' ').forEach((word, i) => {
-        if (i) target.appendChild(document.createTextNode(' '));
+      (document.documentElement.lang.startsWith('zh') ? Array.from(phrase) : phrase.split(' ')).forEach((word, i) => {
+        if (i && !document.documentElement.lang.startsWith('zh')) target.appendChild(document.createTextNode(' '));
         const mask = document.createElement('span');
         const inner = document.createElement('span');
         mask.className = 'word-mask'; mask.setAttribute('aria-hidden', 'true');
@@ -4224,7 +4078,12 @@ function wireForegroundStages() {
   };
   const park = stage => {
     const home = homes.get(stage);
-    if (home && stage.parentNode !== home) home.insertBefore(stage, home.firstChild);
+    if (home && stage.parentNode !== home) {
+      const previousHeight = document.documentElement.scrollHeight;
+      home.insertBefore(stage, home.firstChild);
+      // Returning an existing cut-out can change document overflow after its fade.
+      if (document.documentElement.scrollHeight !== previousHeight) window.HueExperience.refreshLayout();
+    }
   };
 
   const retire = stage => {
@@ -4329,11 +4188,12 @@ function wireHeroExit() {
 function wireNav() {
   let last = 0;
   const rail = $('#rail');
-  const names = ['The Hidden Gate', 'The Sanmon', 'Still Gardens', 'Sacred Craft', 'Afterlight', 'Colophon'];
+  const names = SECS.map((_, i) => window.HueI18n.t('rail.' + i));
   SECS.forEach((s, i) => {
     const b = document.createElement('button');
     b.innerHTML = '<i></i>'; b.title = names[i] || '';
-    b.setAttribute('aria-label', names[i] || 'section');
+    b.dataset.i18nTitle = b.dataset.i18nAriaLabel = 'rail.' + i;
+    b.setAttribute('aria-label', names[i] || window.HueI18n.t('rail.label'));
     b.addEventListener('click', () => scrollTo({ top: anchors[i], behavior: REDUCE ? 'auto' : 'smooth' }));
     rail.appendChild(b);
   });
@@ -4344,6 +4204,7 @@ function wireNav() {
     nav.classList.remove('menu-open');
     burger.classList.remove('active');
     burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', window.HueI18n.t('menu.open'));
     document.documentElement.classList.remove('nav-open');
   };
   const setMenu = open => {
@@ -4353,10 +4214,12 @@ function wireNav() {
     nav.classList.toggle('menu-open', open);
     burger.classList.toggle('active', open);
     burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', window.HueI18n.t(open ? 'menu.close' : 'menu.open'));
     document.documentElement.classList.toggle('nav-open', open);
   };
   burger.setAttribute('aria-controls', 'navlinks');
   burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', window.HueI18n.t('menu.open'));
   burger.addEventListener('click', () => {
     if (vpW() > 820) return;
     setMenu(!nav.classList.contains('menu-open'));
@@ -4447,7 +4310,7 @@ function buildCards() {
   ];
   $$('[data-view]').forEach(el => {
     const d = defs[+el.dataset.view]; if (!d) return;
-    const c = new THREE.PerspectiveCamera(d.fov, 4 / 5, .3, 200);
+    const c = new THREE.PerspectiveCamera(d.fov, 4 / 5, .3, 900);
     c.position.set(d.p[0], d.p[1], d.p[2]);
     c.lookAt(d.t[0], d.t[1], d.t[2]);
     c.layers.set(0);
@@ -4630,12 +4493,13 @@ function updateWorld(dt) {
 
   /* the type rises from behind the grass, then dissolves as you close on it */
   if (WORD.group) {
-    const near = smooth(0.02, 0.92, RIG.smooth);
+    const near = smooth(0.02, 0.72, RIG.smooth);
+    const courtFade = smooth(3,10,camera.position.z-WORD.group.position.z);
     WORD.glyphs.forEach((g, i) => {
       const st = clamp((WORD.reveal - i * .075) / .62, 0, 1);
       const e = easeOut(st);
       g.position.y = g.userData.baseY - (1 - e) * (WORD.ink.asc * 1.15);
-      g.material.opacity = e * (1 - near * .96);
+      g.material.opacity = e * (1 - near) * courtFade;
       g.visible = g.material.opacity > .004;
     });
   }
@@ -4701,33 +4565,17 @@ function queue() { TIMER ? setTimeout(() => frame(performance.now()), 16) : requ
 
 /* ======================================================== 14 · booting */
 const JOBS = [
-  ['Reading the type', () => document.fonts && document.fonts.load('600 320px Wordmark')],
+  ['Loading local type', () => window.HueI18n.fontsReady],
   ['Pouring the ground', () => { initGL(); WORLD.uT = { value: 0 }; buildRig(); buildLights(); }],
   ['Cutting the approach', () => buildShell()],
   ['Raising the hall', () => buildTemple()],
-  ['Hanging the moon', () => buildMoon()],
-  ['Setting the gate', () => buildTorii()],
+  ['Setting the gate', () => buildHuePassage()],
   ['Placing the stones', () => {
-    buildRocks();
-    buildLantern(7.4, -7.0, 1.15); buildLantern(-7.6, -5.2, 1.0);
-    /* The pairs flanking the flight were given flat heights — 2 and PODIUM —
-       and the flight does not reach either at those depths, so both pairs hung
-       in the air. Solve the step under each one from the same constants the
-       treads and cheeks are built from, and they stand on the rail instead of
-       beside it. */
-    const stepAt   = z => Math.max(0, (STAIR_Z0 - z) / STAIR_RUN - .5);
-    const cheekTop = z => (stepAt(z) + 1) * (PODIUM / STEPS) + .45;
-    const cheekX   = z => (STAIR_W + (STEPS - stepAt(z)) * .052) / 2 + .45;
-    [-14.4, -23.5].forEach((z, i) => {
-      const sc = i ? .95 : .90;
-      buildLantern( cheekX(z), z, sc, cheekTop(z));
-      buildLantern(-cheekX(z), z, sc, cheekTop(z));
-    });
+    buildBronzeColumn(32,-25,.65);buildBronzeColumn(-32,-25,.65);
   }],
   ['Growing the maples', () => {
-    buildMaple(71, 12.6, -13.0, 1.05); buildMaple(72, -11.8, -9.4, .95);
-    buildMaple(73, 9.2, -19.0, .82);   buildMaple(74, -14.5, -17.5, 1.0);
-    buildMaple(75, 16.5, -6.0, .88);
+    buildMaple(71,37,-31,.85);buildMaple(72,-37,-29,.8);
+    buildMaple(73,40,-45,.9);buildMaple(74,-40,-46,.9);
   }],
   ['Painting the near grass', () => buildForeground()],
   ['Cutting the word', () => buildWordmark()],
@@ -4764,7 +4612,7 @@ function boot() {
     let r;
     try { r = j[1](); }
     catch (err) {
-      console.error('[kage] job "' + j[0] + '" failed', err);
+      console.error('[hue] job "' + j[0] + '" failed', err);
       if (i <= 1) return fallback(err);          /* no renderer, no scene */
     }
     (r && r.then) ? r.then(done, done) : done();
@@ -4778,7 +4626,7 @@ function fallback(err) {
   document.body.classList.remove('is-locked');
   preEl.classList.add('done');
   $$('[data-rv], .mask-line').forEach(e => e.classList.add('rv-in'));
-  window.__kage = window.__secret = { fallback: true, error: String(err && err.message || err) };
+  window.__hue = { fallback: true, error: String(err && err.message || err) };
 }
 
 function start() {
@@ -4810,7 +4658,7 @@ function start() {
   running = true; tPrev = performance.now();
   INTRO.t0 = shot !== null ? 0 : (REDUCE ? performance.now() - 4000 : performance.now());
   queue();
-  window.__kage = window.__secret = { RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST, renderer: renderer, scene: scene, camera: camera, anchors: () => anchors };
+  window.__hue = { RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST, renderer: renderer, scene: scene, camera: camera, anchors: () => anchors };
 }
 
 if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);

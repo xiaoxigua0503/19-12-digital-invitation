@@ -3,3 +3,22 @@
 .env.*
 .claude/
 *.log
+
+# Deployment output and local credentials
+/dist/
+.dev.vars
+/.wrangler/
+
+# Local secrets and generated files
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+captures/
+checkpoints/
+Hue_Chieu_Ta_14_Slots/
+*.zip
+*.log
+.dev.vars
+.wrangler/

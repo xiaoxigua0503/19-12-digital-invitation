@@ -25,15 +25,21 @@ The portable implementation brief in [PROMPT.md](PROMPT.md) describes the scene 
 
 ## Run locally
 
-From the repository root, run:
-
 ```bash
-python3 -m http.server 4173 --bind 127.0.0.1
+npm run dev
 ```
 
-Then visit [http://127.0.0.1:4173/](http://127.0.0.1:4173/).
+Open [http://localhost:4186/](http://localhost:4186/). The development server serves
+this repository directly, disables browser caching, and reloads the page when
+HTML, translations, styles, scripts, fonts or images are saved. No dependency
+installation or build step is required; use Node.js 20 or later.
 
-There is no build step, environment variable, analytics script, or runtime network dependency. Python is used only to serve the static files locally; any equivalent static server will work.
+**Edit translated copy in [secret-pathways-assets/i18n.js](secret-pathways-assets/i18n.js)**,
+inside `dictionary.vi`, `dictionary.en`, or `dictionary.zh`. Text marked with
+`data-i18n` in [index.html](index.html) is fallback text that JavaScript replaces.
+
+See [DEVELOPMENT.md](DEVELOPMENT.md) for source paths, translation keys, live
+reload, and instructions for inspecting the process serving port 4186.
 
 ## Project structure
 
@@ -68,3 +74,7 @@ Other single-file experiments in the same vein — no build step, no framework, 
 ## License
 
 No license is currently granted for reuse or redistribution of the original Kage code or artwork. The third-party Three.js runtime remains covered by its included MIT license notice.
+
+### RSVP and optional music
+
+See [RSVP_SETUP.md](RSVP_SETUP.md) for the Google Apps Script code, Sheet/email setup, same-origin proxy, VI/EN/中文 messages and optional music. Registration is closed until configured; no music is included. Run `npm test` for mocked checks and `npm run build` to prepare static assets for Cloudflare Pages. No deployment is performed by either command.

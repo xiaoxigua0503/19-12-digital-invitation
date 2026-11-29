@@ -1,0 +1,23 @@
+/* RSVP extends the existing closing column; scene and animation rules stay in index.html. */
+body[data-layout-closing="b"] .fin .rsvp-content{grid-column:1;grid-row:2;min-width:0;width:100%;max-width:620px;text-align:left}
+body[data-layout-closing="b"] .fin>h2{grid-row:1/4}
+.rsvp-form{margin-top:28px;position:relative;min-width:0;color:var(--bone,#eee5d8)}
+.rsvp-form h3{font:inherit;font-size:22px;margin:0 0 8px}
+body[data-layout-closing="b"] .fin .rsvp-intro{font-size:13px;line-height:1.65;margin:0 0 20px;max-width:none;opacity:.75}
+.rsvp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.rsvp-field{min-width:0}.rsvp-wide{grid-column:1/-1}
+.rsvp-field label{display:block;font-size:13px;line-height:1.55;margin-bottom:6px}
+.rsvp-field small{font-size:10px;opacity:.6;white-space:nowrap}
+.rsvp-field input,.rsvp-field textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid #ddc7a850;border-radius:2px;background:#201b16ed;color:#fff4e6;padding:10px 12px;font:inherit;font-size:15px;line-height:1.5;outline-offset:3px;touch-action:manipulation}
+.rsvp-field textarea{resize:vertical;min-height:76px;max-height:260px}
+.rsvp-field input:focus,.rsvp-field textarea:focus{outline:1px solid #dcc5a1;border-color:#dcc5a1}
+.rsvp-field [aria-invalid=true]{border-color:#efb4a0}
+.rsvp-hint,.rsvp-error{display:block;font-size:11px;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}.rsvp-hint{opacity:.65}.rsvp-error{color:#ffd5c7}.rsvp-error:empty{display:none}
+.rsvp-submit{margin-top:18px;border:1px solid #ddc7a880;border-radius:2px;padding:11px 20px;max-width:100%;background:#d1b89118;color:inherit;font:inherit;font-size:13px;line-height:1.5;cursor:pointer}
+.rsvp-submit:disabled{opacity:.55;cursor:default}
+body[data-layout-closing="b"] .fin .rsvp-status{font-size:13px;line-height:1.65;margin:12px 0 0;max-width:none;overflow-wrap:anywhere;min-height:1.65em}
+.music-control[hidden]{display:none!important}.music-control{position:fixed;bottom:22px;right:24px;z-index:110;max-width:min(300px,calc(100vw - 48px));text-align:right}
+#music-toggle{display:inline-flex;gap:8px;align-items:center;padding:9px 12px;border:1px solid #d9c39b70;border-radius:20px;background:#211c18dd;color:#f4e7d5;font:inherit;font-size:11px;line-height:1.5;cursor:pointer}
+#music-status{display:block;font-size:11px;background:#211c18e8;color:#f4e7d5;line-height:1.5;margin-top:5px}#music-status:empty{display:none}
+@media(max-width:820px){body[data-layout-closing="b"] .fin .rsvp-content{max-width:540px;text-align:left}body[data-layout-closing="b"] .fin .rsvp-content>.body-lg{margin-top:26px;margin-bottom:0}.rsvp-form{margin-top:28px}.music-control{right:16px;bottom:16px;max-width:calc(100vw - 32px)}}
+@media(max-width:440px){.rsvp-fields{grid-template-columns:minmax(0,1fr);gap:12px}.rsvp-field input,.rsvp-field textarea{font-size:16px}}
