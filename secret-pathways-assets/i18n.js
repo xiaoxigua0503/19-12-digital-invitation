@@ -1,6 +1,6 @@
 /*
  * Chạm Việt — Lời mời văn hóa Việt Nam
- * Điền thông tin trong [ ... ] trước khi công bố.
+ * Ngôn ngữ: Tiếng Việt / English / 中文.
  * RSVP và nhạc: rsvp.js; cấu hình công khai: site-config.js.
  */
 (() => {
@@ -9,6 +9,7 @@
   const dictionary = {
     vi: {
       "logo.alt": "Logo Hội Lưu học sinh Việt Nam tại Đại học Trùng Khánh",
+
       "rsvp.title": "Xác nhận tham dự",
       "rsvp.intro": "Để lại thông tin để ban tổ chức đón tiếp bạn chu đáo.",
       "rsvp.name": "Họ và tên",
@@ -17,7 +18,7 @@
       "rsvp.email": "Email",
       "rsvp.question": "Bạn có điều gì muốn hỏi ban tổ chức?",
       "rsvp.required": "Bắt buộc",
-      "rsvp.optional": "Tùy chọn",
+      "rsvp.optional": "",
       "rsvp.phoneHint": "Có thể nhập mã quốc gia, ví dụ +84 912 345 678.",
       "rsvp.submit": "Gửi đăng ký",
       "rsvp.sending": "Đang gửi…",
@@ -36,6 +37,7 @@
       "rsvp.phoneError": "Vui lòng kiểm tra số điện thoại; có thể dùng dấu + và mã quốc gia.",
       "rsvp.lengthError": "Thông tin vượt quá độ dài cho phép.",
       "rsvp.validation": "Vui lòng kiểm tra các trường được đánh dấu.",
+
       "music.play": "Bật nhạc nền",
       "music.pause": "Tắt nhạc nền",
       "music.loading": "Đang tải nhạc…",
@@ -63,13 +65,13 @@
       "nav.lessons": "Cuộc hẹn",
       "nav.eternity": "Hẹn gặp",
 
-      "hero.chapter": "Trân trọng kính mời — Lễ hội văn hóa Việt Nam",
+      "hero.chapter": "Hội lưu học sinh Việt Nam — Trân trọng kính mời",
       "hero.line1": "Một nét Việt.",
       "hero.line2": "Một lời mời.",
       "hero.line3": "Một cuộc gặp.",
       "hero.intro": "Mượn một chiều Huế để ngỏ lời. Mời bạn đến gần hơn với những thanh âm, hương vị và câu chuyện làm nên sắc màu Việt Nam.",
       "hero.scroll": "Cuộn để mở lời mời",
-      "hero.side": "Hẹn giữa Chạm Việt",
+      "hero.side": "Chiều cố đô Hẹn vàng son",
 
       "chip.0.title": "Ngỏ lời",
       "chip.0.body": "Từ một nét vàng son, gửi bạn một lời chào.",
@@ -84,14 +86,14 @@
       "chip.3.body": "Khép trang lời mời, mở đầu những điều đáng nhớ.",
 
       "preview.label": "Khám phá lời mời trong sắc chiều Cố đô Huế",
-      "preview.title": "Nét Huế mở lời",
+      "preview.title": "Huế mộng mơ",
       "preview.caption": "Một chiều vàng son, một cuộc hẹn mới",
 
       "gate.chapter": "01 — Gửi bạn một lời mời",
       "gate.note": "Ngỏ lời",
       "gate.heading": "Mượn nét Huế. Gửi lời thương mến.",
-      "gate.lead": "Có những lời chào bắt đầu bằng một cảnh sắc. Một mái ngói giữ nắng, một hàng cột son, một bóng nước ôm màu trời cũ. Từ nét đẹp ấy của Huế, chúng tôi gửi đến bạn lời mời gặp gỡ cùng văn hóa Việt Nam.",
-      "gate.body": "[TÊN BAN TỔ CHỨC] trân trọng mời bạn đến với Chạm Việt tại [ĐỊA ĐIỂM TỔ CHỨC]. Dù Việt Nam là quê hương thân thuộc hay một miền văn hóa bạn đang muốn tìm hiểu, mong cuộc hẹn này sẽ mang chúng ta đến gần nhau hơn.",
+      "gate.lead": "Có lời chào bắt đầu từ một cảnh sắc: mái ngói giữ nắng, cột son giữ bóng, mặt nước giữ màu trời xưa. Huế lặng lẽ đẹp như thế. Và từ nét lặng ấy, chúng tôi ngỏ lời mời bạn bước vào một cuộc gặp với văn hóa Việt Nam.",
+      "gate.body": "Hội Lưu học sinh Việt Nam trân trọng mời bạn đến với Chạm Việt — một cuộc hẹn nhỏ với văn hóa Việt Nam. Ai xa quê thì tìm về những điều thân thuộc, ai mới đến thì mở ra những điều mới mẻ. Đường đi khác nhau, chỉ mong điểm đến là một: chúng ta, gần nhau hơn.",
       "gate.cta": "Mở tiếp lời mời",
 
       "stat.0": "Chặng mở lời",
@@ -99,7 +101,7 @@
       "stat.2": "Cuộc hẹn cùng nhau",
       "stat.3": "Điều để nhớ",
 
-      "pathways.chapter": "02 — Những sắc màu muốn sẻ chia",
+      "pathways.chapter": "02 — Những sắc màu mang theo từ quê nhà ",
       "pathways.note": "Cùng khám phá",
 
       "card.0.title": "Thanh âm Việt",
@@ -108,52 +110,52 @@
 
       "card.1.title": "Hương vị quê nhà",
       "card.1.note": "Cảm nhận",
-      "card.1.caption": "Trong một hương vị, có những câu chuyện để sẻ chia",
+      "card.1.caption": "Một hương vị thoảng qua, một miền quê hiện về",
 
       "card.2.title": "Những cuộc gặp",
       "card.2.note": "Kết nối",
       "card.2.caption": "Từ một lời chào, thành một điều đáng nhớ",
 
-      "lessons.chapter": "03 — Dành nhau một cuộc hẹn",
-      "lessons.note": "Thông tin tham dự",
-      "lessons.heading": "Một ngày gặp gỡ. Nhiều điều ở lại.",
-      "lessons.intro": "Cảnh sắc mở đầu lời mời; sự hiện diện của bạn làm nên cuộc hẹn. Xin lưu lại những thông tin dưới đây để chúng ta gặp nhau đúng lúc, đúng nơi.",
+      "lessons.chapter": "03 — Một ngày tôn vinh hồn Việt",
+      "lessons.note": "24/11 · Ngày Văn hóa Việt Nam",
+      "lessons.heading": "Nếp xưa còn đó. Hồn Việt tiếp lời.",
+      "lessons.intro": "Ngày 24 tháng 11 hằng năm là Ngày Văn hóa Việt Nam, gắn với dấu mốc Hội nghị Văn hóa toàn quốc đầu tiên năm 1946. Đây là dịp tôn vinh những giá trị làm nên bản sắc dân tộc, để di sản được gìn giữ, tiếp nối và lan tỏa trong đời sống hôm nay. Tiếp nối tinh thần ấy, Chạm Việt mời bạn gặp một Việt Nam gần gũi qua tiếng hát, hương vị và những câu chuyện được sẻ chia — để giữa Trùng Khánh, một nét quê nhà vẫn ngân vang.",
 
-      "note.0.title": "Người gửi lời mời",
-      "note.0.note": "Ban tổ chức",
-      "note.0.body": "[TÊN BAN TỔ CHỨC]. Chúng tôi cùng chuẩn bị một không gian để văn hóa Việt Nam được kể, được cảm nhận và được sẻ chia.",
-      "note.0.pause": "Trân trọng đón bạn",
+      "note.0.title": "Từ những người con đất Việt",
+      "note.0.note": "Hội Lưu học sinh Việt Nam tại Đại học Trùng Khánh",
+      "note.0.body": "Mang theo tiếng Việt và tình quê đến Trùng Khánh, chúng tôi gửi một lời mời gặp gỡ. Qua Chạm Việt, mong bạn cảm nhận một phần quê hương chúng tôi — trong câu hát, hương vị và sự nồng hậu của những người bạn Việt Nam.",
+      "note.0.pause": "Có bạn, cuộc gặp thêm trọn vẹn",
 
       "note.1.title": "Hẹn vào ngày ấy",
-      "note.1.note": "Thời gian",
-      "note.1.body": "[NGÀY THÁNG NĂM] · [GIỜ BẮT ĐẦU–KẾT THÚC] · [MÚI GIỜ]. Đón khách từ [GIỜ CHECK-IN].",
-      "note.1.pause": "Dành một khoảng thời gian cho nhau",
+      "note.1.note": "19.12.2026 · 12:00–16:00 · Giờ Trung Quốc (UTC+8)",
+      "note.1.body": "Một buổi trưa tháng Mười Hai, mình hẹn nhau giữa những ngày đông Trùng Khánh. Đến nghe một câu hát, nếm một hương vị quen, cùng sẻ chia chút ấm áp từ phương Nam.",
+      "note.1.pause": "Dành nhau một chiều, giữ lại một niềm vui",
 
       "note.2.title": "Nơi mình gặp nhau",
-      "note.2.note": "Địa điểm",
-      "note.2.body": "[TÊN ĐỊA ĐIỂM] · [ĐỊA CHỈ ĐẦY ĐỦ]. Mong từ nhiều lối đến, chúng ta sẽ gặp nhau ở cùng một cuộc hẹn.",
-      "note.2.pause": "Hẹn bạn tại đây",
+      "note.2.note": "Phòng 406 · Học viện Chủ nghĩa Mác · Khu A · Đại học Trùng Khánh",
+      "note.2.body": "Giữa Trùng Khánh, chúng mình dành một góc nhỏ cho sắc màu Việt Nam. Mong từ nhiều lối đến, bạn sẽ tìm thấy nơi đây một câu chuyện mới, một người bạn mới và chút thân tình để mang về.",
+      "note.2.pause": "Khác những lối đi, chung một điểm hẹn",
 
       "note.3.title": "Những điều đang chờ",
-      "note.3.note": "Chương trình",
-      "note.3.body": "[ĐIỀN CÁC HOẠT ĐỘNG VÀ KHUNG GIỜ ĐÃ XÁC NHẬN]. Mỗi phần của ngày hội là một lời mời cùng khám phá và cùng tham gia.",
-      "note.3.pause": "Cùng tạo nên ngày hội",
+      "note.3.note": "Gặp gỡ · Khám phá · Sẻ chia",
+      "note.3.body": "Văn hóa sống trong lời ca, trong hương vị, trong những điều bình dị được trao truyền. Chạm Việt mời bạn cùng lắng nghe, khám phá và góp câu chuyện của mình vào cuộc gặp. Khám phá lịch trình bên dưới và chọn những trải nghiệm bạn mong chờ.",
+      "note.3.pause": "Bạn đến, câu chuyện thêm một người kể",
 
-      "note.4.title": "Gửi một lời hồi đáp",
-      "note.4.note": "Đăng ký tham dự",
-      "note.4.body": "Xác nhận tại [LINK RSVP / CÁCH ĐĂNG KÝ] trước [HẠN ĐĂNG KÝ]. [THÔNG TIN VÉ]. Liên hệ hỗ trợ: [EMAIL / WECHAT].",
-      "note.4.pause": "Để chúng tôi chuẩn bị đón bạn",
+      "note.4.title": "Một lời hồi đáp, một chỗ hẹn dành bạn",
+      "note.4.note": "Vui lòng đăng ký trước khi tham dự",
+      "note.4.body": "Để tham dự Chạm Việt, bạn cần hoàn tất biểu mẫu đăng ký tại mục “Hẹn gặp” bên dưới. Mỗi lời xác nhận giúp chúng tôi chuẩn bị chu đáo hơn cho cuộc gặp. Gửi đăng ký và đợi email xác nhận nhé — chúng mình mong được đón bạn!",
+      "note.4.pause": "Đừng chỉ lưu lời mời, nhớ gửi lời hồi đáp",
 
-      "closing.chapter": "04 — Lời mời còn mở",
-      "closing.heading": "Bạn đến chứ?",
-      "closing.body": "Chiều Huế có thể khép lại trên màn hình, nhưng cuộc hẹn của chúng ta chỉ vừa mở ra. Mong được gặp bạn giữa những câu chuyện Việt, để khi ra về, mỗi người mang theo một kỷ niệm của riêng mình.",
+      "closing.chapter": "04 — Hẹn gặp tại Chạm Việt",
+      "closing.heading": "Kính mời",
+      "closing.body": "Qua những mái ngói chiều Huế, lời mời đã đến bên bạn. Giờ chỉ mong được gặp nhau ngoài màn hình — cùng nghe, cùng kể, cùng giữ lại một kỷ niệm Việt Nam giữa Trùng Khánh. Hãy hoàn tất đăng ký bên dưới để chúng tôi chuẩn bị đón bạn nhé.",
       "closing.cta": "Đọc lại lời mời",
 
-      "footer.intro": "Mượn nét vàng son của Huế để ngỏ lời; mượn văn hóa Việt để nối những cuộc gặp. Chạm Việt trân trọng chờ đón bạn.",
+      "footer.intro": "Từ một chiều vàng son đất Huế, gửi bạn lời mời đến với Chạm Việt. Mong giữa Trùng Khánh, chúng ta có một ngày gần nhau hơn — qua câu hát, hương quê và những chuyện kể về Việt Nam.",
 
-      "footer.chapters": "Lời mời",
-      "footer.details": "Sắc màu sẻ chia",
-      "footer.return": "Hẹn gặp bạn",
+      "footer.chapters": "Theo lời mời",
+      "footer.details": "Chạm vào nét Việt",
+      "footer.return": "Hẹn cùng bạn",
 
       "footer.chapter.0": "Gửi bạn một lời mời",
       "footer.chapter.1": "Những sắc màu Việt",
@@ -169,9 +171,9 @@
       "footer.return.1": "Thời gian và địa điểm",
       "footer.return.2": "Lời hẹn cuối trang",
 
-      "footer.copyright": "© [NĂM] Chạm Việt · [BAN TỔ CHỨC]",
-      "footer.motto": "Một nét Việt. Một cuộc gặp.",
-      "footer.location": "[ĐỊA ĐIỂM TỔ CHỨC THỰC TẾ]",
+      "footer.copyright": "© 2026 Chạm Việt · Hội Lưu học sinh Việt Nam tại Đại học Trùng Khánh",
+      "footer.motto": "Một nét Việt. Một lời mời. Một cuộc gặp",
+      "footer.location": "Đại học Trùng Khánh",
 
       "rail.label": "Điều hướng lời mời",
       "rail.0": "Mở lời mời",
@@ -188,47 +190,49 @@
 
     en: {
       "logo.alt": "Logo of the Vietnamese Students Association at Chongqing University",
-      "rsvp.title": "Join us",
-      "rsvp.intro": "Share your details so our team can prepare a warm welcome.",
+
+      "rsvp.title": "Confirm your attendance",
+      "rsvp.intro": "Please leave your details so we can prepare a warm welcome for you.",
       "rsvp.name": "Full name",
       "rsvp.wechat": "WeChat ID",
       "rsvp.phone": "Phone number",
       "rsvp.email": "Email",
       "rsvp.question": "Is there anything you would like to ask the organizers?",
       "rsvp.required": "Required",
-      "rsvp.optional": "Optional",
-      "rsvp.phoneHint": "Country codes are welcome, e.g. +84 912 345 678.",
-      "rsvp.submit": "Confirm attendance",
+      "rsvp.optional": "",
+      "rsvp.phoneHint": "You may include a country code, for example +84 912 345 678.",
+      "rsvp.submit": "Submit registration",
       "rsvp.sending": "Sending…",
       "rsvp.not_open": "Registration is not open yet. Please check back later.",
-      "rsvp.registered": "Your registration is confirmed. We look forward to seeing you!",
-      "rsvp.mailDelayed": "Your registration has been saved. Your confirmation email is pending; you do not need to register again.",
+      "rsvp.registered": "We have received your registration. See you at the event!",
+      "rsvp.mailDelayed": "Your registration has been saved. Your confirmation email is awaiting processing; you do not need to register again.",
       "rsvp.test": "Registration saved in test mode. No confirmation email was sent.",
       "rsvp.already_registered": "This email is already registered. There is no need to submit again. Please contact the organizers if you need help.",
       "rsvp.invalid_request": "Please check the details you entered.",
-      "rsvp.request_conflict": "This request ID was used for different details. Please reload before submitting new details.",
-      "rsvp.busy": "The service is busy. Please try again; your details have been kept.",
-      "rsvp.unconfirmed": "We have not received confirmation that your registration was saved. Please retry; duplicate registrations will be checked.",
-      "rsvp.server_error": "We could not confirm your registration. Please try again later; your details have been kept.",
+      "rsvp.request_conflict": "This submission ID has already been used for different details. Please reload the page before submitting new information.",
+      "rsvp.busy": "The system is busy. Please try again; the details you entered have been kept.",
+      "rsvp.unconfirmed": "We have not yet received confirmation that your registration was saved. Please submit again; the system will check to prevent duplicate registrations.",
+      "rsvp.server_error": "We cannot confirm your registration at the moment. Please try again later; the details you entered have been kept.",
       "rsvp.nameError": "Please enter your full name (up to 120 characters).",
       "rsvp.emailError": "Please enter a valid email address.",
-      "rsvp.phoneError": "Please check your phone number; a + and country code are supported.",
+      "rsvp.phoneError": "Please check your phone number. You may include a + sign and country code.",
       "rsvp.lengthError": "This entry exceeds the allowed length.",
       "rsvp.validation": "Please check the highlighted fields.",
+
       "music.play": "Play background music",
-      "music.pause": "Pause background music",
+      "music.pause": "Turn off background music",
       "music.loading": "Loading music…",
       "music.error": "Music could not be played. You can try again.",
 
       "meta.title": "Chạm Việt — Vietnamese Cultural Festival",
-      "meta.description": "Inspired by the beauty of Huế, Chạm Việt invites you to discover Vietnamese culture through shared stories, encounters and moments.",
+      "meta.description": "From the golden splendour of Huế, an invitation to discover Vietnamese culture. Chạm Việt warmly invites you to meet, explore and share.",
 
       "brand.name": "CHẠM VIỆT",
-      "brand.tagline": "A VIETNAMESE CULTURAL INVITATION",
-      "brand.word": "VIỆT",
+      "brand.tagline": "VIETNAMESE CULTURAL FESTIVAL",
+      "brand.word": "Imperial City\nHuế",
 
-      "pre.title": "A glimpse of Vietnam, an invitation",
-      "pre.loading": "Opening a shared moment",
+      "pre.title": "A touch of Vietnam, an invitation",
+      "pre.loading": "Gently opening an invitation",
 
       "nav.label": "Explore the invitation",
       "menu.open": "Open invitation menu",
@@ -237,125 +241,125 @@
       "language.label": "Language",
       "language.changed": "Switched to English",
 
-      "nav.gate": "Welcome",
-      "nav.pathways": "Discover",
+      "nav.gate": "An invitation",
+      "nav.pathways": "Chạm Việt",
       "nav.lessons": "Our gathering",
       "nav.eternity": "See you there",
 
-      "hero.chapter": "You are warmly invited — Vietnamese Cultural Festival",
-      "hero.line1": "A glimpse of Vietnam.",
+      "hero.chapter": "The Vietnamese Students Association warmly invites you",
+      "hero.line1": "A touch of Vietnam.",
       "hero.line2": "An invitation.",
       "hero.line3": "A moment together.",
-      "hero.intro": "Let an evening in Huế open our invitation. Come closer to the sounds, flavours and stories that give Vietnamese culture its many colours.",
+      "hero.intro": "Let an afternoon in Huế set the scene for our invitation. Come closer to the sounds, flavours and stories that bring Vietnam to life.",
       "hero.scroll": "Scroll to open the invitation",
-      "hero.side": "Meet at Chạm Việt",
+      "hero.side": "An imperial dusk. A golden rendezvous.",
 
-      "chip.0.title": "A warm welcome",
-      "chip.0.body": "From the glow of old rooftops, a greeting reaches you.",
+      "chip.0.title": "An invitation",
+      "chip.0.body": "From a glimpse of golden splendour, a greeting just for you.",
 
-      "chip.1.title": "Discover Vietnam",
-      "chip.1.body": "Hear a melody, savour a flavour, discover a story.",
+      "chip.1.title": "Experience Chạm Việt",
+      "chip.1.body": "Listen to a melody, remember a flavour, discover a story.",
 
-      "chip.2.title": "Make time to meet",
-      "chip.2.body": "A moment for new encounters and closer connections.",
+      "chip.2.title": "Make time for one another",
+      "chip.2.body": "A little time to meet and grow closer.",
 
       "chip.3.title": "See you there",
-      "chip.3.body": "Where this invitation ends, new memories can begin.",
+      "chip.3.body": "Close the invitation and let new memories begin.",
 
-      "preview.label": "Explore the invitation through imagery inspired by Huế",
-      "preview.title": "An opening from Huế",
-      "preview.caption": "An ancient glow, a new encounter",
+      "preview.label": "Explore the invitation in the evening glow of the imperial city of Huế",
+      "preview.title": "Dreamlike Huế",
+      "preview.caption": "A golden afternoon, a new encounter",
 
       "gate.chapter": "01 — An invitation for you",
       "gate.note": "Welcome",
-      "gate.heading": "Inspired by Huế. Offered with warmth.",
-      "gate.lead": "Some greetings begin with a place: a tiled roof holding the last light, vermilion columns, water reflecting an evening sky. From the beauty of Huế, we offer you an invitation to encounter Vietnamese culture.",
-      "gate.body": "[ORGANISER] warmly invites you to Chạm Việt at [EVENT VENUE]. Whether Vietnam feels like home or is a culture you are just beginning to discover, we hope this gathering will bring us a little closer.",
-      "gate.cta": "Discover the invitation",
+      "gate.heading": "The beauty of Huế. An invitation from the heart.",
+      "gate.lead": "Sometimes a greeting begins with a scene: tiled roofs holding the sunlight, vermilion columns holding shadows, water holding the colours of an age-old sky. Such is the quiet beauty of Huế. From that stillness, we invite you to an encounter with Vietnamese culture.",
+      "gate.body": "The Vietnamese Students Association warmly invites you to Chạm Việt — an intimate gathering to discover Vietnamese culture. For those far from home, a return to the familiar; for those discovering Vietnam, something new to explore. Wherever our paths begin, we hope they lead us to the same place: a little closer to one another.",
+      "gate.cta": "Continue the invitation",
 
-      "stat.0": "Invitation chapters",
+      "stat.0": "Chapters of welcome",
       "stat.1": "Colours to discover",
-      "stat.2": "Shared gathering",
-      "stat.3": "Memories to make",
+      "stat.2": "Gathering together",
+      "stat.3": "Things to remember",
 
-      "pathways.chapter": "02 — Colours we wish to share",
+      "pathways.chapter": "02 — Colours brought from home",
       "pathways.note": "Discover together",
 
       "card.0.title": "Sounds of Vietnam",
       "card.0.note": "Listen",
-      "card.0.caption": "A melody begins; a culture opens its doors",
+      "card.0.caption": "A melody rises, a world of culture unfolds",
 
       "card.1.title": "A taste of home",
-      "card.1.note": "Savour",
-      "card.1.caption": "Within every flavour, a story waiting to be shared",
+      "card.1.note": "Experience",
+      "card.1.caption": "A hint of flavour brings a place called home to mind",
 
-      "card.2.title": "New encounters",
+      "card.2.title": "Encounters",
       "card.2.note": "Connect",
-      "card.2.caption": "A simple hello can become a lasting memory",
+      "card.2.caption": "A simple hello becomes something to remember",
 
-      "lessons.chapter": "03 — Make time to come together",
-      "lessons.note": "Attendance details",
-      "lessons.heading": "One gathering. Much to take with you.",
-      "lessons.intro": "The scenery opens our invitation; your presence brings it to life. Keep the details below so we can meet at the right time and place.",
+      "lessons.chapter": "03 — A day to celebrate the spirit of Vietnam",
+      "lessons.note": "24 November · Vietnam Culture Day",
+      "lessons.heading": "Traditions endure. The spirit of Vietnam lives on.",
+      "lessons.intro": "Observed each year on 24 November, Vietnam Culture Day recalls the first National Cultural Conference in 1946. It is an occasion to celebrate the values that shape our national identity, keeping our heritage alive and passing it on through everyday life. In that spirit, Chạm Việt invites you to discover a Vietnam that feels close — through songs, flavours and shared stories — so that here in Chongqing, a little of home continues to resonate.",
 
-      "note.0.title": "From your hosts",
-      "note.0.note": "The organiser",
-      "note.0.body": "[ORGANISER]. Together, we are preparing a space where Vietnamese culture can be shared through stories and experience.",
-      "note.0.pause": "We look forward to welcoming you",
+      "note.0.title": "From the hearts of Vietnam",
+      "note.0.note": "Vietnamese Students Association at Chongqing University",
+      "note.0.body": "We have brought our language and our love of home to Chongqing, and now we invite you to come together. Through Chạm Việt, we hope you will discover a little of our homeland — in its songs, its flavours and the warmth of your Vietnamese friends.",
+      "note.0.pause": "Your presence makes our gathering complete",
 
-      "note.1.title": "Save this moment",
-      "note.1.note": "Date and time",
-      "note.1.body": "[DATE] · [START–END TIME] · [TIME ZONE]. Check-in opens at [CHECK-IN TIME].",
-      "note.1.pause": "Make a little time for one another",
+      "note.1.title": "Save the date",
+      "note.1.note": "19 December 2026 · 12:00–16:00 · China Standard Time (UTC+8)",
+      "note.1.body": "On a December afternoon, let us meet amid the winter days of Chongqing. Come for a song, a familiar flavour and a little warmth from the south to share.",
+      "note.1.pause": "An afternoon together, a happy memory to keep",
 
       "note.2.title": "Where we will meet",
-      "note.2.note": "The venue",
-      "note.2.body": "[VENUE] · [FULL ADDRESS]. From different starting points, we hope to find ourselves at the same gathering.",
-      "note.2.pause": "We will meet you here",
+      "note.2.note": "Room 406 · School of Marxism · Campus A · Chongqing University",
+      "note.2.body": "Here in Chongqing, we are making a little space for the colours of Vietnam. Wherever you come from, we hope you will find a new story, a new friend and a little warmth to take home.",
+      "note.2.pause": "Different paths, one meeting place",
 
-      "note.3.title": "What awaits",
-      "note.3.note": "The programme",
-      "note.3.body": "[ADD CONFIRMED ACTIVITIES AND TIMES]. Each part of the day is an invitation to discover and take part together.",
-      "note.3.pause": "Help bring the gathering to life",
+      "note.3.title": "What awaits you",
+      "note.3.note": "Meet · Explore · Share",
+      "note.3.body": "Culture lives in songs, in flavours and in the everyday things passed from one generation to the next. Chạm Việt invites you to listen, explore and bring your own story to our gathering. Explore the programme below and discover what you look forward to most.",
+      "note.3.pause": "With you, our story gains another voice",
 
-      "note.4.title": "Send us your reply",
-      "note.4.note": "Registration",
-      "note.4.body": "Please confirm at [RSVP LINK / REGISTRATION METHOD] by [DEADLINE]. [ADMISSION DETAILS]. For assistance: [EMAIL / WECHAT].",
-      "note.4.pause": "So we can prepare to welcome you",
+      "note.4.title": "Your reply, a place for you",
+      "note.4.note": "Registration is required before attending",
+      "note.4.body": "To attend Chạm Việt, please complete the registration form in the “See you there” section below. Each confirmation helps us prepare a more thoughtful welcome. Submit your registration and look out for your confirmation email — we look forward to seeing you!",
+      "note.4.pause": "Keep the invitation — and remember to reply",
 
-      "closing.chapter": "04 — The invitation remains open",
-      "closing.heading": "Will you join us?",
-      "closing.body": "The evening in Huế may fade from your screen, but our gathering is only beginning. We hope to meet you among the stories of Vietnam, and that each of us will leave with a memory of our own.",
-      "closing.cta": "Revisit the invitation",
+      "closing.chapter": "04 — See you at Chạm Việt",
+      "closing.heading": "You are warmly invited",
+      "closing.body": "Across the rooftops of Huế in the afternoon light, our invitation has found its way to you. Now we hope to meet beyond the screen — to listen, share stories and make a memory of Vietnam here in Chongqing. Please complete the registration below so we can prepare to welcome you.",
+      "closing.cta": "Read the invitation again",
 
-      "footer.intro": "The beauty of Huế opens our invitation; Vietnamese culture brings us together. Chạm Việt looks forward to welcoming you.",
+      "footer.intro": "From a golden afternoon in Huế, we send you an invitation to Chạm Việt. Here in Chongqing, may we spend a day growing closer — through songs, the flavours of home and stories of Vietnam.",
 
-      "footer.chapters": "The invitation",
-      "footer.details": "Colours to share",
-      "footer.return": "See you there",
+      "footer.chapters": "Follow the invitation",
+      "footer.details": "A touch of Vietnam",
+      "footer.return": "Until we meet",
 
       "footer.chapter.0": "An invitation for you",
       "footer.chapter.1": "Colours of Vietnam",
       "footer.chapter.2": "Gathering details",
-      "footer.chapter.3": "An open invitation",
+      "footer.chapter.3": "The invitation remains open",
 
-      "footer.detail.0": "An opening from Huế",
+      "footer.detail.0": "Huế opens the invitation",
       "footer.detail.1": "Sounds of Vietnam",
       "footer.detail.2": "A taste of home",
-      "footer.detail.3": "New encounters",
+      "footer.detail.3": "Encounters",
 
-      "footer.return.0": "The beginning",
+      "footer.return.0": "Opening words",
       "footer.return.1": "Time and venue",
-      "footer.return.2": "Our closing invitation",
+      "footer.return.2": "A closing invitation",
 
-      "footer.copyright": "© [YEAR] Chạm Việt · [ORGANISER]",
-      "footer.motto": "A glimpse of Vietnam. A moment together.",
-      "footer.location": "[ACTUAL EVENT VENUE]",
+      "footer.copyright": "© 2026 Chạm Việt · Vietnamese Students Association at Chongqing University",
+      "footer.motto": "A touch of Vietnam. An invitation. A moment together.",
+      "footer.location": "Chongqing University",
 
       "rail.label": "Invitation navigation",
       "rail.0": "Open the invitation",
-      "rail.1": "01 — Welcome",
-      "rail.2": "02 — Discover Vietnam",
+      "rail.1": "01 — An invitation",
+      "rail.2": "02 — Colours of Vietnam",
       "rail.3": "03 — Our gathering",
       "rail.4": "04 — See you there",
       "rail.5": "Closing words",
@@ -367,46 +371,48 @@
 
     zh: {
       "logo.alt": "重庆大学越南留学生会会徽",
+
       "rsvp.title": "确认出席",
-      "rsvp.intro": "请留下您的信息，方便主办团队为您的到来做好准备。",
+      "rsvp.intro": "请留下您的信息，以便主办方为您的到来做好周到的准备。",
       "rsvp.name": "姓名",
       "rsvp.wechat": "微信号",
       "rsvp.phone": "电话号码",
       "rsvp.email": "电子邮箱",
       "rsvp.question": "您有什么问题想咨询主办方？",
       "rsvp.required": "必填",
-      "rsvp.optional": "选填",
-      "rsvp.phoneHint": "支持国际区号，例如 +84 912 345 678。",
+      "rsvp.optional": "",
+      "rsvp.phoneHint": "可填写国际区号，例如 +84 912 345 678。",
       "rsvp.submit": "提交报名",
       "rsvp.sending": "正在提交…",
       "rsvp.not_open": "报名尚未开放，请稍后再来。",
-      "rsvp.registered": "您的报名已确认。期待与您相见！",
-      "rsvp.mailDelayed": "您的报名已保存。确认邮件正在处理中，无需再次报名。",
+      "rsvp.registered": "您的报名已收到，期待在活动现场与您相见！",
+      "rsvp.mailDelayed": "您的报名已保存，确认邮件尚待处理，无需再次报名。",
       "rsvp.test": "报名已在测试模式下保存，未发送确认邮件。",
       "rsvp.already_registered": "此邮箱已经报名，无需再次提交。如需帮助，请联系主办方。",
       "rsvp.invalid_request": "请检查您填写的信息。",
-      "rsvp.request_conflict": "此请求编号已用于其他信息。提交新信息前，请先刷新页面。",
+      "rsvp.request_conflict": "此提交编号已用于其他报名信息。如需提交新信息，请先刷新页面。",
       "rsvp.busy": "系统繁忙，请重试。您填写的信息已保留。",
-      "rsvp.unconfirmed": "尚未收到报名已保存的确认，请重试。系统会检查并避免重复报名。",
+      "rsvp.unconfirmed": "尚未收到报名保存成功的确认。请再次提交，系统会检查并避免重复报名。",
       "rsvp.server_error": "暂时无法确认报名，请稍后重试。您填写的信息已保留。",
       "rsvp.nameError": "请填写姓名（最多120个字符）。",
       "rsvp.emailError": "请填写有效的电子邮箱地址。",
       "rsvp.phoneError": "请检查电话号码，支持加号和国际区号。",
       "rsvp.lengthError": "填写的内容超出允许长度。",
       "rsvp.validation": "请检查标出的项目。",
+
       "music.play": "播放背景音乐",
-      "music.pause": "暂停背景音乐",
+      "music.pause": "关闭背景音乐",
       "music.loading": "音乐加载中…",
       "music.error": "暂时无法播放音乐，您可以重试。",
 
-      "meta.title": "Chạm Việt — 一封邀请，一场相聚",
-      "meta.description": "借顺化古都之美开启邀请，Chạm Việt 邀您走近越南文化，在故事与相遇中分享美好时光。",
+      "meta.title": "Chạm Việt — 越南文化节",
+      "meta.description": "借顺化古都的灿然风华，开启一场越南文化之约。Chạm Việt 诚邀您一同相聚、探索与分享。",
 
-      "brand.name": "Chạm Việt",
-      "brand.tagline": "一场越南文化之约",
-      "brand.word": "越南",
+      "brand.name": "CHẠM VIỆT",
+      "brand.tagline": "越南文化节",
+      "brand.word": "古都\n顺化",
 
-      "pre.title": "一抹越南风情，一封诚挚邀请",
+      "pre.title": "一抹越南风情，一份诚挚邀请",
       "pre.loading": "轻启一场相约",
 
       "nav.label": "探索邀请函",
@@ -416,127 +422,127 @@
       "language.label": "语言",
       "language.changed": "已切换为中文",
 
-      "nav.gate": "诚邀",
-      "nav.pathways": "越南风情",
-      "nav.lessons": "相约",
-      "nav.eternity": "期待见面",
+      "nav.gate": "诚挚相邀",
+      "nav.pathways": "Chạm Việt",
+      "nav.lessons": "相聚之约",
+      "nav.eternity": "期待相见",
 
-      "hero.chapter": "诚挚邀请 — 越南文化节",
-      "hero.line1": "一抹越南风情，",
-      "hero.line2": "一封诚挚邀请，",
+      "hero.chapter": "越南留学生会 — 诚挚邀请",
+      "hero.line1": "一抹越南风情。",
+      "hero.line2": "一份诚挚邀请。",
       "hero.line3": "一场温暖相聚。",
-      "hero.intro": "借顺化的一城暮色，向您轻轻问候。邀您走近越南的声韵、风味与故事，共赏文化的多彩面貌。",
+      "hero.intro": "借顺化的一城暮色，向您发出邀请。愿您走近那些声韵、风味与故事，感受越南文化的缤纷色彩。",
       "hero.scroll": "向下滚动，开启邀请",
-      "hero.side": "相约 Chạm Việt",
+      "hero.side": "古都暮色，风华之约",
 
-      "chip.0.title": "诚挚问候",
-      "chip.0.body": "从古都檐角的一缕金光，送出一声问候。",
+      "chip.0.title": "诚挚相邀",
+      "chip.0.body": "借一抹古都风华，向您送上一声问候。",
 
-      "chip.1.title": "走近越南",
-      "chip.1.body": "听一段旋律，品一缕滋味，遇见一个故事。",
+      "chip.1.title": "走近 Chạm Việt",
+      "chip.1.body": "听一段旋律，记住一种滋味，开启一个故事。",
 
-      "chip.2.title": "为相聚留步",
-      "chip.2.body": "留一点时间，认识新朋友，让彼此更亲近。",
+      "chip.2.title": "为彼此留一场相聚",
+      "chip.2.body": "留一段时光相见，让彼此更近一些。",
 
-      "chip.3.title": "期待见面",
-      "chip.3.body": "邀请函的末尾，是新回忆的开篇。",
+      "chip.3.title": "期待相见",
+      "chip.3.body": "合上邀请的篇章，开启值得珍藏的回忆。",
 
-      "preview.label": "在顺化暮色的视觉意象中探索邀请",
-      "preview.title": "借古都之美开篇",
-      "preview.caption": "一城旧日光华，一场新的相遇",
+      "preview.label": "在古都顺化的暮色中，读一份诚挚邀请",
+      "preview.title": "诗意顺化",
+      "preview.caption": "一城暮色映风华，一场新约待相逢",
 
       "gate.chapter": "01 — 给您的一封邀请",
-      "gate.note": "诚邀",
-      "gate.heading": "借顺化之美，寄一份诚意。",
-      "gate.lead": "有些问候，从一处风景开始：屋檐留住夕阳，朱柱映着暮色，水面收起旧城的天光。借顺化的这份美，我们向您发出一场越南文化之约。",
-      "gate.body": "[主办方名称]诚邀您于[活动地点]参加 Chạm Việt。无论越南是您熟悉的故乡，还是正想了解的一方文化，愿这次相聚，让我们离彼此更近一些。",
-      "gate.cta": "继续开启邀请",
+      "gate.note": "诚挚相邀",
+      "gate.heading": "借顺化之美，寄一份深情。",
+      "gate.lead": "有些问候，从一处风景开始：瓦顶留住余晖，朱柱留住光影，水面映着古都的天色。顺化的美，就这样静静流淌。我们也从这份静美中，邀您走进一场与越南文化的相遇。",
+      "gate.body": "越南留学生会诚邀您来到 Chạm Việt，赴一场与越南文化的小小约会。远离家乡的人，可以重温熟悉的点滴；初次走近越南的人，可以发现未曾见过的精彩。虽从不同的地方出发，只愿最终抵达同一处：让我们离彼此更近一些。",
+      "gate.cta": "继续读这份邀请",
 
-      "stat.0": "邀请篇章",
-      "stat.1": "文化主题",
+      "stat.0": "邀约篇章",
+      "stat.1": "待寻的文化色彩",
       "stat.2": "共同的相约",
-      "stat.3": "值得珍藏的回忆",
+      "stat.3": "值得铭记的点滴",
 
-      "pathways.chapter": "02 — 想与您分享的越南风情",
+      "pathways.chapter": "02 — 从家乡带来的文化色彩",
       "pathways.note": "一起探索",
 
       "card.0.title": "越南之声",
       "card.0.note": "聆听",
-      "card.0.caption": "一段旋律响起，一方文化徐徐展开",
+      "card.0.caption": "一曲旋律响起，一方文化徐徐展开",
 
       "card.1.title": "家乡风味",
-      "card.1.note": "品味",
-      "card.1.caption": "一缕滋味里，藏着值得分享的故事",
+      "card.1.note": "感受",
+      "card.1.caption": "一缕熟悉的滋味，唤起一方故乡",
 
-      "card.2.title": "相遇与交流",
-      "card.2.note": "连接",
-      "card.2.caption": "从一声问候，走向一段难忘的回忆",
+      "card.2.title": "相遇时光",
+      "card.2.note": "相知",
+      "card.2.caption": "从一声问候，成为一段难忘的回忆",
 
-      "lessons.chapter": "03 — 为彼此留一场相聚",
-      "lessons.note": "参与信息",
-      "lessons.heading": "一日相聚，回忆悠长。",
-      "lessons.intro": "风景为邀请开篇，您的到来让相约成真。请记下以下信息，让我们在约定的时间与地点相见。",
+      "lessons.chapter": "03 — 致敬越南文化的一天",
+      "lessons.note": "11月24日 · 越南文化日",
+      "lessons.heading": "旧俗流传，文脉续写。",
+      "lessons.intro": "每年11月24日是越南文化日，这一日期承载着1946年首届全国文化会议召开的历史记忆。这一天，我们致敬塑造民族认同的文化价值，让文化遗产在当代生活中得到守护、传承与传播。怀着同样的心意，Chạm Việt 邀您在歌声、风味与彼此分享的故事中，走近一个亲切可感的越南——让一缕乡音，也在重庆回响。",
 
-      "note.0.title": "谁在寄出邀请",
-      "note.0.note": "主办方",
-      "note.0.body": "[主办方名称]。我们共同准备一个空间，让越南文化在讲述、感受与分享中与您相遇。",
-      "note.0.pause": "诚挚欢迎您的到来",
+      "note.0.title": "来自越南学子的心意",
+      "note.0.note": "重庆大学越南留学生会",
+      "note.0.body": "带着越南的语言与对故乡的眷恋来到重庆，我们向您发出一份相聚的邀请。愿通过 Chạm Việt，您能在歌声、风味以及越南朋友的热情中，感受到我们家乡的一份美好。",
+      "note.0.pause": "有您在，相聚更圆满",
 
       "note.1.title": "把这一天留给相聚",
-      "note.1.note": "活动时间",
-      "note.1.body": "[活动日期] · [开始–结束时间] · [时区]。签到时间：[签到时间]。",
-      "note.1.pause": "为彼此留一点时间",
+      "note.1.note": "2026年12月19日 · 12:00–16:00 · 北京时间（UTC+8）",
+      "note.1.body": "十二月的一个午后，我们相约在重庆的冬日里。来听一曲歌，品一口熟悉的滋味，一同分享来自南方的暖意。",
+      "note.1.pause": "共度一个午后，留下一份欢喜",
 
-      "note.2.title": "我们在哪里见面",
-      "note.2.note": "活动地点",
-      "note.2.body": "[场地名称] · [详细地址]。愿我们从不同的来处，走向同一场温暖的相聚。",
-      "note.2.pause": "在这里等您",
+      "note.2.title": "我们相见的地方",
+      "note.2.note": "重庆大学A区 · 马克思主义学院 · 406室",
+      "note.2.body": "在重庆，我们为越南的文化色彩留出一个小小的空间。无论您从哪里来，愿您都能在这里遇见一个新故事、结识一位新朋友，再带着一份温暖离开。",
+      "note.2.pause": "来路不同，相约于此",
 
-      "note.3.title": "有哪些安排在等您",
-      "note.3.note": "活动安排",
-      "note.3.body": "[填写已确认的活动与时间]。愿每一段安排，都成为一起探索、一起参与的契机。",
-      "note.3.pause": "一起让相聚更加精彩",
+      "note.3.title": "等您来发现",
+      "note.3.note": "相聚 · 探索 · 分享",
+      "note.3.body": "文化，藏在歌声里、风味里，也藏在代代相传的日常点滴里。Chạm Việt 邀您一同聆听、探索，也把您的故事带到这场相聚中。查看下方活动安排，发现您最期待的体验。",
+      "note.3.pause": "您的到来，让故事多一个讲述者",
 
-      "note.4.title": "寄回您的回应",
-      "note.4.note": "报名参与",
-      "note.4.body": "请于[报名截止日期]前通过[RSVP链接 / 报名方式]确认参加。[票务说明]。如需帮助，请联系[邮箱 / 微信]。",
-      "note.4.pause": "让我们为迎接您做好准备",
+      "note.4.title": "一份回音，为您留一场相约",
+      "note.4.note": "参加活动须提前报名",
+      "note.4.body": "参加 Chạm Việt，请务必填写下方“期待相见”栏目中的报名表。每一份确认，都让我们能为相聚准备得更周到。提交报名后，请留意确认邮件——我们期待您的到来！",
+      "note.4.pause": "收藏邀请，也别忘了回复",
 
-      "closing.chapter": "04 — 邀请仍为您敞开",
-      "closing.heading": "一起赴约？",
-      "closing.body": "屏幕上的顺化暮色或许渐渐收起，我们的相聚却刚刚开始。期待在越南的故事里与您相见，让每个人离开时，都带走一段属于自己的回忆。",
-      "closing.cta": "重温这份邀请",
+      "closing.chapter": "04 — 相约 Chạm Việt",
+      "closing.heading": "诚挚邀请",
+      "closing.body": "越过顺化暮色中的重重屋瓦，这份邀请已来到您身边。此刻，更盼着在屏幕之外与您相见——一起聆听、讲述，在重庆留下一段关于越南的回忆。请填写下方报名表，让我们为迎接您做好准备。",
+      "closing.cta": "重读这份邀请",
 
-      "footer.intro": "借顺化的朱红与金色寄出邀请，以越南文化连接彼此。Chạm Việt，诚挚期待您的到来。",
+      "footer.intro": "从顺化风华流转的一个午后，向您寄出 Chạm Việt 的邀请。愿在重庆，我们能因歌声、家乡的风味与越南的故事，共度一日，让彼此更近一些。",
 
-      "footer.chapters": "这份邀请",
-      "footer.details": "分享越南风情",
-      "footer.return": "期待见面",
+      "footer.chapters": "循着邀请",
+      "footer.details": "触摸越南风情",
+      "footer.return": "与您相约",
 
       "footer.chapter.0": "给您的一封邀请",
-      "footer.chapter.1": "越南文化之美",
-      "footer.chapter.2": "相约信息",
+      "footer.chapter.1": "越南的文化色彩",
+      "footer.chapter.2": "相聚信息",
       "footer.chapter.3": "邀请仍为您敞开",
 
-      "footer.detail.0": "借古都之美开篇",
+      "footer.detail.0": "借顺化之美开篇",
       "footer.detail.1": "越南之声",
       "footer.detail.2": "家乡风味",
-      "footer.detail.3": "相遇与交流",
+      "footer.detail.3": "相遇时光",
 
-      "footer.return.0": "开篇问候",
+      "footer.return.0": "开篇寄语",
       "footer.return.1": "时间与地点",
       "footer.return.2": "篇末之约",
 
-      "footer.copyright": "© [年份] Chạm Việt · [主办方]",
-      "footer.motto": "一抹越南风情，一场温暖相聚。",
-      "footer.location": "[实际活动地点]",
+      "footer.copyright": "© 2026 Chạm Việt · 重庆大学越南留学生会",
+      "footer.motto": "一抹越南风情。一份诚挚邀请。一场温暖相聚。",
+      "footer.location": "重庆大学",
 
       "rail.label": "邀请函导航",
       "rail.0": "开启邀请",
-      "rail.1": "01 — 诚挚邀请",
+      "rail.1": "01 — 诚挚相邀",
       "rail.2": "02 — 越南风情",
-      "rail.3": "03 — 相约信息",
-      "rail.4": "04 — 期待见面",
+      "rail.3": "03 — 相聚之约",
+      "rail.4": "04 — 期待相见",
       "rail.5": "篇末寄语",
 
       "language.native.vi": "Tiếng Việt",
@@ -545,11 +551,14 @@
     }
   };
 
+  for (const lang of Object.keys(dictionary)) Object.assign(dictionary[lang], window.HueProgrammeData.dictionary[lang]);
+
   const storageKey = 'hue.language';
   let language = 'vi';
 
   try {
     const saved = localStorage.getItem(storageKey);
+
     if (Object.hasOwn(dictionary, saved)) {
       language = saved;
     }
@@ -575,11 +584,20 @@
     document.querySelectorAll('[data-i18n]').forEach(el => {
       if (el.classList.contains('word-fb')) {
         el.replaceChildren();
-        const lines = t(el.dataset.i18n).split(/\r?\n/).filter(line => line.trim());
+
+        const lines = t(el.dataset.i18n)
+          .split(/\r?\n/)
+          .filter(line => line.trim());
+
         lines.forEach((line, index) => {
           const span = document.createElement('span');
+
           span.textContent = line;
-          span.className = lines.length > 1 && index === 0 ? 'word-fb-kicker' : 'word-fb-main';
+          span.className =
+            lines.length > 1 && index === 0
+              ? 'word-fb-kicker'
+              : 'word-fb-main';
+
           el.appendChild(span);
         });
       } else {
@@ -634,22 +652,8 @@
 
     const state = window.HueExperience?.capture();
     const currentRevision = ++revision;
-    const minimumHeight = scrollY + innerHeight;
-
     language = next;
     paint();
-
-    if (document.documentElement.scrollHeight < minimumHeight) {
-      const footer = document.querySelector('.foot');
-
-      if (footer) {
-        footer.style.minHeight = (
-          footer.offsetHeight
-          + minimumHeight
-          - document.documentElement.scrollHeight
-        ) + 'px';
-      }
-    }
 
     try {
       localStorage.setItem(storageKey, language);
@@ -683,6 +687,7 @@
     setLanguage,
     fontsReady,
     dictionary,
+
     get language() {
       return language;
     }

@@ -4,8 +4,25 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title data-i18n="meta.title">Huế — Một chiều trong hoàng thành</title>
-<meta content="Qua Ngọ Môn, dọc cầu Trung Đạo và bên hồ Thái Dịch: một cuộc dạo bước khám phá Cố đô Huế trong ánh chiều tà." data-i18n-content="meta.description" name="description"/>
+<title data-i18n="meta.title">Chạm Việt — Ngày lễ văn hóa Việt Nam</title>
+<meta content="Từ nét vàng son của Huế, mở một cuộc hẹn với văn hóa Việt Nam. Chạm Việt trân trọng mời bạn cùng gặp gỡ, khám phá và sẻ chia." data-i18n-content="meta.description" name="description"/>
+<link rel="canonical" href="https://chamviet.34.143.202.145.sslip.io/"/>
+<meta property="og:title" content="Chạm Việt — Ngày lễ văn hóa Việt Nam"/>
+<meta property="og:description" content="Từ nét vàng son của Huế, mở một cuộc hẹn với văn hóa Việt Nam. Chạm Việt trân trọng mời bạn cùng gặp gỡ, khám phá và sẻ chia."/>
+<meta property="og:image" content="https://chamviet.34.143.202.145.sslip.io/assets/social/cham-viet-hue-20261130-v1.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Chạm Việt — Ngày lễ văn hóa Việt Nam, Ngọ Môn Huế trong ánh chiều tà và logo Hội Lưu học sinh Việt Nam tại Đại học Trùng Khánh."/>
+<meta property="og:url" content="https://chamviet.34.143.202.145.sslip.io/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Chạm Việt"/>
+<meta property="og:locale" content="vi_VN"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Chạm Việt — Ngày lễ văn hóa Việt Nam"/>
+<meta name="twitter:description" content="Từ nét vàng son của Huế, mở một cuộc hẹn với văn hóa Việt Nam. Chạm Việt trân trọng mời bạn cùng gặp gỡ, khám phá và sẻ chia."/>
+<meta name="twitter:image" content="https://chamviet.34.143.202.145.sslip.io/assets/social/cham-viet-hue-20261130-v1.jpg"/>
+<meta name="twitter:image:alt" content="Chạm Việt — Ngày lễ văn hóa Việt Nam, Ngọ Môn Huế trong ánh chiều tà và logo hội."/>
 <link rel="icon" type="image/png" sizes="32x32" href="secret-pathways-assets/icons/association-32.png?v=79622199c0"/>
 <link rel="icon" type="image/png" sizes="16x16" href="secret-pathways-assets/icons/association-16.png?v=79622199c0"/>
 <link rel="shortcut icon" href="secret-pathways-assets/icons/association.ico?v=79622199c0"/>
@@ -895,8 +912,48 @@ html[lang="zh-CN"] .word-mask{vertical-align:top}
 .les h3{max-width:100%;line-height:1.35}
 .les h3 em{display:block;margin:6px 0 0;font-size:.62em;letter-spacing:.1em}
 .fin h2{line-height:1.22}
+
+/* Reading bounds must survive the different Latin/CJK font metrics. */
+.display{line-height:1.22;text-wrap:balance}
+.word-mask{padding:.08em .035em;margin:-.08em -.035em;white-space:nowrap}
+.body-lg,.body,.chip p{color:#c5cec7;text-shadow:0 1px 3px #050709,0 0 12px rgba(3,6,8,.9)}
+.body-lg,.body,.les p,.foot-brand p{text-wrap:pretty}
+.nav-link .alt{letter-spacing:inherit}
+.hero-top .eyebrow .dot{flex-shrink:0}
+.hero-top .eyebrow [data-i18n]{min-width:0}
+body[data-layout-hero="b"] .hero-side .v{
+  font-size:clamp(18px,2vw,28px);line-height:1.4;letter-spacing:.08em;
+  white-space:nowrap;max-height:none;overflow-wrap:normal;
+  color:rgba(223,231,224,.8);text-shadow:0 1px 6px rgba(3,6,8,.8);
+}
+body[data-layout-hero="b"] .peek{bottom:84px}
+.peek-cap{flex-direction:column;gap:5px}
+body[data-layout-hero="b"] .peek-cap b.locale-note{width:100%;font-size:20px;line-height:1.35}
+.peek-cap i{width:100%;font-size:10px;line-height:1.6;letter-spacing:.06em;overflow-wrap:normal;word-break:normal;color:var(--bone-dim)}
+/* Keep the moving foreground above the scene, below every reading surface. */
+#fg-sky{z-index:9}
+.sec>.fg,.foot>.fg{overflow:clip}
+body[data-layout-closing="b"] .fin h2{width:max-content;max-width:100%;overflow:visible}
+.fin h2 .word-mask{overflow:visible;vertical-align:baseline}
+html[lang="en"] body[data-layout-closing="b"] .fin h2{font-size:clamp(40px,4.3vw,62px)}
+html[lang="zh-CN"] .fin h2 .word-mask{inline-size:1.22em}
+body[data-layout-footer="b"] .foot-base{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.foot{padding-bottom:92px}
+.card-meta{gap:14px;font-size:11px;line-height:1.6;color:var(--bone-dim);text-shadow:0 1px 3px #050709}
+.card-meta>span:first-child{min-width:0}
+.card-meta>span:last-child{flex-shrink:0;white-space:nowrap}
+html[lang="en"] .cur-head h2{max-width:none;font-size:clamp(30px,3vw,44px)}
+@media(max-width:820px){
+  body[data-layout-hero="b"] .hero-side .v{font-size:18px;max-height:none}
+  body[data-layout-hero="b"] .hero-foot{padding-bottom:84px}
+  .chip p{color:#c5cec7}
+  .chip b{color:#d4ddd5}
+  html[lang="en"] body[data-layout-closing="b"] .fin h2{font-size:38px}
+  html[lang="zh-CN"] .fin h2 .word-mask{inline-size:auto}
+}
 </style>
 <link href="secret-pathways-assets/rsvp.css" rel="stylesheet"/>
+<link href="secret-pathways-assets/programme.css" rel="stylesheet"/>
 </head>
 <body data-layout-closing="b" data-layout-curriculum="b" data-layout-footer="b" data-layout-gallery="b" data-layout-hero="b" data-layout-story="b">
 <canvas aria-hidden="true" id="gl"></canvas>
@@ -1095,6 +1152,7 @@ html[lang="zh-CN"] .word-mask{vertical-align:top}
 <span class="k">04</span>
 <h3><span data-i18n="note.3.title">Vườn cung</span><em class="locale-note" data-i18n="note.3.note">Hương sứ</em></h3>
 <p data-i18n="note.3.body">Một tán sứ, một cụm lá long não, một khoảng bóng mát bên lối dạo.</p>
+<button type="button" class="programme-trigger" id="programme-open" aria-haspopup="dialog" aria-controls="programme-dialog"><span data-i18n="programme.open">Xem chi tiết hoạt động</span><span aria-hidden="true">↗</span></button>
 <span class="t" data-i18n="note.3.pause">Dừng chân</span><i class="bar"></i>
 </div>
 <div class="les" data-cursor="" data-les="4">
@@ -1209,8 +1267,12 @@ html[lang="zh-CN"] .word-mask{vertical-align:top}
 <!-- Text source: secret-pathways-assets/i18n.js (vi / en / zh).
      data-i18n HTML is a fallback; the dictionary replaces it on page load. -->
 <script src="secret-pathways-assets/site-config.js"></script>
+<script src="secret-pathways-assets/programme-data.js"></script>
 <script src="secret-pathways-assets/i18n.js"></script>
+<script src="secret-pathways-assets/programme.js"></script>
 <script src="secret-pathways-assets/rsvp.js"></script><script src="secret-pathways-assets/three.min.js"></script>
+<script src="secret-pathways-assets/vendor/RGBELoader.js"></script>
+<script src="secret-pathways-assets/hue-courtyard.js"></script>
 <script>
 /* =====================================================================
    HUE — an afternoon exploring the Imperial City.
@@ -1660,7 +1722,7 @@ function texLacquer() {
   const rnd = mulberry32(5);
   x.drawImage(wood.map, 0, 0);
   hx.fillStyle = '#808080'; hx.fillRect(0, 0, W, H);
-  rx.fillStyle = '#8c8c8c'; rx.fillRect(0, 0, W, H);   /* lacquer half-holds a sheen */
+  rx.fillStyle = '#d8d8d8'; rx.fillRect(0, 0, W, H);   /* lacquer half-holds a sheen */
 
   /* the coat */
   x.globalAlpha = .90; x.fillStyle = '#a4472c'; x.fillRect(0, 0, W, H);
@@ -1722,7 +1784,7 @@ function texLacquer() {
     g.addColorStop(1, 'rgba(0,0,0,0)');
     x.fillStyle = g; x.fillRect(sx, top, w, len);
   }
-  rx.globalAlpha = .6; rx.globalCompositeOperation = 'multiply';
+  rx.globalAlpha = .25; rx.globalCompositeOperation = 'multiply';
   rx.drawImage(fbmCanvas(W, H, 401, 4, 6, 1.2), 0, 0);
   rx.globalAlpha = 1; rx.globalCompositeOperation = 'source-over';
   return { map: c, normal: normalFromHeight(h, 2.2), rough: r };
@@ -1759,33 +1821,6 @@ function texLeaf() {
   x.globalCompositeOperation = 'destination-out';
   const rnd = mulberry32(3);
   for (let i = 0; i < 40; i++) { x.beginPath(); x.arc(rnd() * S, rnd() * S, rnd() * 3, 0, TAU); x.fill(); }
-  return c;
-}
-
-/* Late Hue dusk: mauve above, copper at the horizon, blue-grey in shade.
-   The existing cloud texture and depth cues keep their original motion. */
-function texSky() {
-  const W = 512, H = 512, c = cvs(W, H), x = c.getContext('2d');
-  const g = x.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, 'rgb(91,85,107)');    g.addColorStop(.34, 'rgb(131,108,126)');
-  g.addColorStop(.66, 'rgb(183,143,145)'); g.addColorStop(.88, 'rgb(223,157,126)');
-  g.addColorStop(1, 'rgb(109,113,117)');
-  x.fillStyle = g; x.fillRect(0, 0, W, H);
-  /* cloud, and a low warm bloom off the valley behind the ridge */
-  x.globalAlpha = .34; x.globalCompositeOperation = 'overlay';
-  x.drawImage(fbmCanvas(W, H, 313, 5, 3, .9), 0, 0);
-  x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
-  const wg = x.createRadialGradient(W * .68, H * .95, 4, W * .68, H * .95, W * .44);
-  wg.addColorStop(0, 'rgba(237,175,117,.30)'); wg.addColorStop(.5, 'rgba(197,125,106,.12)');
-  wg.addColorStop(1, 'rgba(0,0,0,0)');
-  x.fillStyle = wg; x.fillRect(0, 0, W, H);
-  /* The original stellar flecks recede into the brighter dusk. */
-  const rnd = mulberry32(881);
-  for (let i = 0; i < 420; i++) {
-    const sx = rnd() * W, sy = rnd() * H * .78, r = .5 + rnd() * rnd() * 1.7;
-    x.fillStyle = 'rgba(232,220,219,' + (.015 + rnd() * .04) * (1 - sy / H) + ')';
-    x.beginPath(); x.arc(sx, sy, r, 0, TAU); x.fill();
-  }
   return c;
 }
 
@@ -2273,10 +2308,12 @@ const DPR_CAP      = qn('dpr', LOW ? 1.4 : 1.8);
 /* the renderer trades resolution for frame rate on its own — the scene is
    fill-bound (five big alpha-blended veils plus a bloom chain), so pixels
    are the only knob worth turning on unknown hardware */
-const PERF = { scale: 1, acc: 0, n: 0, locked: qs('adapt', '1') === '0' };
+const PERF = { scale: 1, floor: LOW ? .70 : .75, acc: 0, n: 0, locked: qs('adapt', '1') === '0' };
 
 function initGL() {
   if (qs('nogl', '0') !== '0' || !window.THREE) throw new Error('webgl disabled');
+  // Hex/CSS colours and albedo maps enter as sRGB; all lighting and render targets stay linear.
+  THREE.ColorManagement.legacyMode = false;
   renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !WANT_POST, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, DPR_CAP));
   /* updateStyle stays on: the stylesheet sizes the canvas at 100% of the
@@ -2288,7 +2325,7 @@ function initGL() {
   renderer.toneMapping = WANT_POST ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.setClearColor(0x05070a, 1);
-  if (WANT_SHADOW) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
+  if (WANT_SHADOW) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap; }
   maxAniso = renderer.capabilities.getMaxAnisotropy();
   scene = new THREE.Scene();
     /* Density puts the hall back in the air; the colour is what decides how
@@ -2297,7 +2334,7 @@ function initGL() {
      moved the hall by 0.18 of a luminance unit, the fog colour moves it
      properly. And it reaches by distance, so the foreground does not
      follow it down. */
-  scene.fog = new THREE.FogExp2(0x8d8790, 0.0028);
+  scene.fog = new THREE.FogExp2(0x777280, 0.0015);
   scene.background = new THREE.Color(0x655366);
   camera = new THREE.PerspectiveCamera(36, vpW() / vpH(), .35, 900);
   scene.add(camera);
@@ -2491,38 +2528,45 @@ function texNgoStone() {
   const W=1024,H=512,map=cvs(W,H),ctx=map.getContext('2d'),height=cvs(W,H),hx=height.getContext('2d'),rough=cvs(W,H),rx=rough.getContext('2d'),rnd=mulberry32(917);
   ctx.fillStyle='#5a5b55';ctx.fillRect(0,0,W,H);hx.fillStyle='#6c6c6c';hx.fillRect(0,0,W,H);
   for(let row=0;row<8;row++)for(let col=-1;col<9;col++){
-    const x=col*128+(row%2)*64,y=row*64,t=.97+rnd()*.06;
-    ctx.fillStyle=hex(109*t,111*t,108*t);ctx.fillRect(x+1.2,y+1.4,125.6,61.2);
+    const x=col*128+(row%2)*64,y=row*64,t=.84+rnd()*.27;
+    ctx.fillStyle=hex(132*t,126*t,113*t);ctx.fillRect(x+1.2,y+1.4,125.6,61.2);
     hx.fillStyle='#9b9b9b';hx.fillRect(x+2,y+2,124,60);
     ctx.fillStyle='rgba(221,206,174,.12)';ctx.fillRect(x+2,y+2,123,1.4);
     for(let i=0;i<35;i++){ctx.fillStyle=rnd()>.5?'rgba(39,48,44,.12)':'rgba(204,191,161,.12)';ctx.fillRect(x+rnd()*126,y+rnd()*62,1+rnd()*5,1+rnd()*3);}
   }
   ctx.globalCompositeOperation='multiply';ctx.globalAlpha=.20;ctx.drawImage(fbmCanvas(W,H,918,5,9,.5),0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   for(let i=0;i<90;i++){const x=rnd()*W,y=rnd()*H,len=10+rnd()*120;ctx.fillStyle='rgba(54,66,53,.10)';ctx.fillRect(x,y,1+rnd()*4,len);}
-  rx.fillStyle='#e8e8e8';rx.fillRect(0,0,W,H);
+  rx.fillStyle='#e2e2e2';rx.fillRect(0,0,W,H);
   return{map,normal:normalFromHeight(height,1.1),rough};
 }
 function texNgoPaving() {
   const W=1024,H=1024,map=cvs(W,H),ctx=map.getContext('2d'),height=cvs(W,H),hx=height.getContext('2d'),rough=cvs(W,H),rx=rough.getContext('2d'),rnd=mulberry32(136);
   ctx.fillStyle='#6e6a60';ctx.fillRect(0,0,W,H);hx.fillStyle='#777777';hx.fillRect(0,0,W,H);
   for(let row=0;row<8;row++)for(let col=-1;col<9;col++){
-    const x=col*128+(row%2)*64,y=row*128,t=.96+rnd()*.08;
+    const x=col*128+(row%2)*64,y=row*128,t=.985+rnd()*.03;
     ctx.fillStyle=hex(137*t,131*t,117*t);ctx.fillRect(x+1,y+1,126,126);hx.fillStyle='#8e8e8e';hx.fillRect(x+1,y+1,126,126);
   }
   ctx.globalAlpha=.13;ctx.globalCompositeOperation='multiply';ctx.drawImage(fbmCanvas(W,H,137,5,13,.35),0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
-  rx.fillStyle='#f2f2f2';rx.fillRect(0,0,W,H);
+  rx.fillStyle='#ededed';rx.fillRect(0,0,W,H);
+  for(let i=0;i<12000;i++){const x=rnd()*W,y=rnd()*H;ctx.fillStyle=rnd()>.5?'rgba(43,49,43,.06)':'rgba(220,205,178,.08)';ctx.fillRect(x,y,.5+rnd()*2,.5+rnd());rx.fillStyle=rnd()>.5?'#d7d7d7':'#f3f3f3';rx.fillRect(x,y,2,2);}
   return{map,normal:normalFromHeight(height,.8),rough};
 }
 
 function buildShell() {
   const stoneSet = lib('citadelStone', () => texNgoStone());
-  const wallMat = surface(stoneSet, [4, 1.1], { color: 0xaab1b3, roughness: .94, normal: .55 });
+  const wallMat = surface(stoneSet, [1, 1], { color: 0xbcb29e, roughness: .92, normal: .45 });
   const floorSet = lib('courtPaving',()=>texNgoPaving());
-  const floorMat = surface(floorSet, [30, 30], { color: 0x626d76, roughness: .88, metalness: .01, normal: .22 });
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(320, 360), floorMat);
-  floor.rotation.x = -Math.PI / 2; floor.position.set(0, -.025, -20); floor.receiveShadow = true; scene.add(floor);
+  const floorMat = surface(floorSet, [30, 30], { color: 0x828a8d, roughness: .88, metalness: .01, normal: .22 });
+  const floor = new THREE.Mesh(window.HueCourtyard.groundGeometry(THREE), floorMat);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, -.025, 0); floor.receiveShadow = true; scene.add(floor);
   WORLD.floor = floor; WORLD.floorMat = floorMat;
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(380,48,24), new THREE.MeshBasicMaterial({ map: tx(texSky()), side:THREE.BackSide, depthWrite: false, fog: false, toneMapped: false }));
+  WORLD.courtStone=stoneSet;
+  window.HueCourtyard.ageStoneMaterial(wallMat,{baseY:0,topY:PODIUM});
+  floorMat.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 courtPosition;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n courtPosition=(modelMatrix*vec4(position,1.)).xyz;');
+    shader.fragmentShader='varying vec3 courtPosition;\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n float courtRow=floor((160.-courtPosition.z)*.6666667); vec2 courtCell=vec2(floor((courtPosition.x+160.)*.75-mod(courtRow,2.)*.5),courtRow); float courtStone=fract(sin(dot(courtCell,vec2(127.1,311.7)))*43758.5453); diffuseColor.rgb*=.955+.07*courtStone+.025*sin(courtPosition.x*.12+sin(courtPosition.z*.16));');
+  };
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(380,48,24), window.HueCourtyard.skyMaterial(THREE));
   sky.position.set(0, 15, -35); scene.add(sky); WORLD.sky = sky;
   const pieces = [];
   const box = (w,h,d,x,y,z) => pieces.push(new THREE.BoxGeometry(w,h,d).translate(x,y,z));
@@ -2543,30 +2587,30 @@ function buildShell() {
     box(30,4.5,1.6,s*43,2.25,-47);
   });
   box(34,.30,12.4,0,PODIUM+.10,-41);
-  const podium = new THREE.Mesh(mergeGeos(pieces),wallMat);podium.name='ngo-mon-stone-platform';podium.castShadow=podium.receiveShadow=true;scene.add(podium);WORLD.podium=podium;
+  const podium = new THREE.Mesh(window.HueCourtyard.masonryUV(mergeGeos(pieces)),wallMat);podium.name='ngo-mon-stone-platform';podium.castShadow=podium.receiveShadow=true;scene.add(podium);WORLD.podium=podium;
   // Dressed stone jambs emphasise the rectangular portals without false arch graphics.
-  const dressed = surface(stoneSet,[1,.7],{color:0xc2b7a0,roughness:.89,normal:.4});
+  const dressed = surface(stoneSet,[1,1],{color:0xc2b7a0,roughness:.89,normal:.4});
   const dress=[];
   gaps.forEach(o=>{
     [-1,1].forEach(s=>dress.push(new THREE.BoxGeometry(.34,o.h+.34,.36).translate(o.x+s*(o.w/2+.17),(o.h+.34)/2,-34.82)));
     dress.push(new THREE.BoxGeometry(o.w+.68,.30,.40).translate(o.x,o.h+.15,-34.8));
   });
-  const rims=new THREE.Mesh(mergeGeos(dress),dressed);rims.castShadow=rims.receiveShadow=true;scene.add(rims);
+  const rims=new THREE.Mesh(window.HueCourtyard.masonryUV(mergeGeos(dress)),dressed);rims.castShadow=rims.receiveShadow=true;scene.add(rims);
   // Flush, finer slabs trace the imperial axis rather than an invented stair flight.
-  const pathMat=surface(floorSet,[1,13],{color:0x7d8384,roughness:.87,normal:.2});
-  const path=new THREE.Mesh(new THREE.PlaneGeometry(7.2,110),pathMat);path.rotation.x=-Math.PI/2;path.position.set(0,.008,-7);path.receiveShadow=true;scene.add(path);
+  const pathMat=surface(floorSet,[1,13],{color:0x98968f,roughness:.87,normal:.2});
+  const path=new THREE.Mesh(new THREE.PlaneGeometry(12,110),pathMat);path.rotation.x=-Math.PI/2;path.position.set(0,.008,-7);path.receiveShadow=true;scene.add(path);
 }
 
 function buildTemple() {
   const g = new THREE.Group();g.name='ngo-mon-ngu-phung';
-  const stone=surface(lib('citadelStone',()=>texNgoStone()),[1,1],{color:0xc7bda6,roughness:.95,normal:.45});
-  const son=surface(lib('lacquer',()=>texLacquer()),[1,1],{color:0xd08862,roughness:.72,metalness:.01,normal:.3});
+  const stone=surface(lib('citadelStone',()=>texNgoStone()),[1,1],{color:0xc0b49b,roughness:.93,normal:.40});
+  const son=surface(lib('lacquer',()=>texLacquer()),[1,1],{color:0xe3b9a2,roughness:.82,metalness:0,normal:.24});
   const timber=surface(postWood(),[1,1],{color:0x675245,roughness:.88,normal:.4});
-  const gold=new THREE.MeshStandardMaterial({color:0x937847,roughness:.74,metalness:.17});
-  const tile=surface(lib('roof',()=>texRoof()),[1,1],{color:0xd69a30,roughness:.76,metalness:.03,normal:.45});
-  const green=surface(lib('roof',()=>texRoof()),[1,1],{color:0x2c5849,roughness:.8,metalness:.02,normal:.45});
+  const gold=new THREE.MeshStandardMaterial({color:0xb99558,roughness:.60,metalness:.15});
+  const tile=surface(lib('roof',()=>texRoof()),[1,1],{color:0xdcb05d,roughness:.46,metalness:.04,normal:.28});
+  const green=surface(lib('roof',()=>texRoof()),[1,1],{color:0x526b59,roughness:.50,metalness:.03,normal:.28});
   const dark=new THREE.MeshStandardMaterial({color:0x302720,roughness:1});
-  const enamel=new THREE.MeshStandardMaterial({color:0x334d45,roughness:.88});
+  const enamel=new THREE.MeshStandardMaterial({color:0x354c41,roughness:.72});
   const buckets=new Map();
   function put(geo,mat){if(!buckets.has(mat))buckets.set(mat,[]);buckets.get(mat).push(geo);}
   function box(w,h,d,x,y,z,mat){put(new THREE.BoxGeometry(w,h,d).translate(x,y,z),mat);}
@@ -2657,7 +2701,7 @@ function buildTemple() {
   roof(0,F+3.7,-49.5,29,8.0,1.65,green);
   // A quiet central name plaque, physical inset rather than a glowing rectangle.
   box(2.5,.63,.14,0,F+5.0,-37.75,gold);box(2.2,.42,.16,0,F+5.0,-37.65,son);
-  buckets.forEach((geos,mat)=>{const mesh=new THREE.Mesh(mergeGeos(geos),mat);mesh.name='ngo-mon-'+(mat===tile?'yellow-glazed-roofs':mat===green?'green-glazed-roofs':'crafted-detail');mesh.castShadow=mesh.receiveShadow=true;g.add(mesh);});
+  buckets.forEach((geos,mat)=>{const mesh=new THREE.Mesh(mat===stone?window.HueCourtyard.masonryUV(mergeGeos(geos)):mergeGeos(geos),mat);mesh.name='ngo-mon-'+(mat===tile?'yellow-glazed-roofs':mat===green?'green-glazed-roofs':'crafted-detail');mesh.castShadow=mesh.receiveShadow=true;g.add(mesh);});
   WORLD.templeTop=F+9.5;WORLD.temple=g;scene.add(g);
 }
 
@@ -3018,88 +3062,89 @@ function buildAtmosphere() {
   }
 }
 
-/* ====================================================== 6b · the leaf fall
-   The maples shed all the way through the chapter. The fall is anchored to
-   the rig rather than to the court: every leaf keeps a real world position so
-   its drift is honest, but any leaf that ends up further than LEAF_R from the
-   camera in x or z is wrapped back across it. That way the count is what one
-   screenful needs — a hundred and seventy — instead of what filling the whole
-   valley would cost, and the frame is never empty however far the walk goes.
-
-   A falling leaf is read by its tumble, not by its path. Each one turns on
-   two axes at its own rate, so it presents its face, thins to an edge and
-   comes back — which is the whole reason these are instanced quads and not
-   points, since a point sprite cannot turn away from the camera. */
-/* LEAF_AHEAD/LEAF_SPREAD is the disc leaves are recycled into, hung down the
-   camera's own sight line; LEAF_R is only the far backstop for a rig that has
-   walked out from under its weather. */
-const LEAF_AHEAD = 11, LEAF_SPREAD = 12, LEAF_R = 30;
-function buildLeafFall() {
-  const N = LOW ? 14 : 28;
-  const mat = new THREE.MeshStandardMaterial({
-    map: tx(texLeaf()), alphaTest: .42, side: THREE.DoubleSide,
-    color: 0x927047, roughness: .84, metalness: 0,
-    /* Copper leaves catch the late sun without the old red emission. */
-    emissive: 0x302314, emissiveIntensity: .12
-  });
-  const inst = new THREE.InstancedMesh(new THREE.PlaneGeometry(.20, .20), mat, N);
-  inst.frustumCulled = false; inst.renderOrder = 5;
-  inst.castShadow = inst.receiveShadow = false;
-  const rnd = mulberry32(404), list = [];
-  for (let i = 0; i < N; i++) list.push({
-    x: (rnd() - .5) * 2 * LEAF_R, z: (rnd() - .5) * 2 * LEAF_R, y: rnd() * 26,
-    fall: .5 + rnd() * .9,
-    sway: .45 + rnd() * 1.5, swayPh: rnd() * TAU, swayAmp: .30 + rnd() * .95,
-    spin: (rnd() - .5) * 2.6, roll: rnd() * TAU, rollSp: .5 + rnd() * 2.0,
-    tilt: rnd() * TAU, s: .55 + rnd() * .9
-  });
-  scene.add(inst);
-  WORLD.leaves = { mesh: inst, list: list };
-}
-const LEAF_M = new THREE.Matrix4(), LEAF_Q = new THREE.Quaternion();
-const LEAF_E = new THREE.Euler(), LEAF_P = new THREE.Vector3(), LEAF_S = new THREE.Vector3();
-const LEAF_F = new THREE.Vector3();
-function updateLeaves(dt) {
-  const LV = WORLD.leaves; if (!LV) return;
-  const cy = camera.position.y, L = LV.list;
-  /* Respawn ahead of the rig, not around it. A band centred on the camera
-     spends nearly all of itself behind and beside the frustum — of a couple of
-     hundred leaves only a dozen were ever on screen. Recycling them into the
-     cone the camera is actually looking down puts the same count in frame
-     several times over, and costs nothing. */
-  camera.getWorldDirection(LEAF_F);
-  LEAF_F.y = 0;
-  if (LEAF_F.lengthSq() < 1e-6) LEAF_F.set(0, 0, -1); else LEAF_F.normalize();
-  const fx = camera.position.x + LEAF_F.x * LEAF_AHEAD;
-  const fz = camera.position.z + LEAF_F.z * LEAF_AHEAD;
-  const seed = !LV.seeded; LV.seeded = true;
-  for (let i = 0; i < L.length; i++) {
-    const l = L[i];
-    l.y -= l.fall * dt;
-    l.roll += l.rollSp * dt;
-    l.tilt += l.spin * dt;
-    if (seed || l.y < cy - 10) {                /* back to the top of the band */
-      l.y = seed ? cy - 10 + Math.random() * 26 : cy + 16;
-      const a = Math.random() * TAU, r = Math.sqrt(Math.random()) * LEAF_SPREAD;
-      l.x = fx + Math.cos(a) * r;
-      l.z = fz + Math.sin(a) * r;
-    }
-    /* the far wrap is a backstop for a rig that has walked away from its own
-       leaves — it sits well outside the fog, so nothing is seen to jump */
-    const cx = camera.position.x, cz = camera.position.z;
-    if (l.x - cx > LEAF_R) l.x -= 2 * LEAF_R; else if (l.x - cx < -LEAF_R) l.x += 2 * LEAF_R;
-    if (l.z - cz > LEAF_R) l.z -= 2 * LEAF_R; else if (l.z - cz < -LEAF_R) l.z += 2 * LEAF_R;
-    /* the side-slip of a leaf shedding air off one edge, then the other */
-    const sw = Math.sin(clock * l.sway + l.swayPh);
-    LEAF_P.set(l.x + sw * l.swayAmp, l.y,
-               l.z + Math.cos(clock * l.sway * .7 + l.swayPh) * l.swayAmp * .6);
-    LEAF_E.set(l.roll, l.tilt, sw * .55);
-    LEAF_Q.setFromEuler(LEAF_E);
-    LEAF_S.setScalar(l.s);
-    LEAF_M.compose(LEAF_P, LEAF_Q, LEAF_S);
-    LV.mesh.setMatrixAt(i, LEAF_M);
+/* 6b · Sparse purple petals, emitted inside the existing courtyard crowns.
+   One batched replacement for the old camera-wrapped leaf system. */
+let programmeOpen=false;
+document.addEventListener('hue:programme-state',e=>{programmeOpen=!!e.detail.open;});
+function buildPetalFall() {
+  const N=REDUCE?6:(LOW?52:96), rnd=mulberry32(704);
+  // Four alpha silhouettes share one atlas; no external texture or per-frame allocation.
+  const canvas=cvs(512,128),ctx=canvas.getContext('2d');
+  for(let v=0;v<4;v++){
+    ctx.save();ctx.translate(v*128+64,64);ctx.rotate((v-1.5)*.13);
+    ctx.beginPath();ctx.moveTo(-8,48);
+    ctx.bezierCurveTo(-47+v*3,18,-35,-47,5,-47+v*3);
+    ctx.bezierCurveTo(44-v*2,-43,42,15,-8,48);
+    const gradient=ctx.createRadialGradient(-7,23,3,3,-4,61);
+    gradient.addColorStop(0,'#633c75');gradient.addColorStop(.48,'#98639d');gradient.addColorStop(1,'#d3a9cb');
+    ctx.fillStyle=gradient;ctx.fill();ctx.restore();
   }
-  LV.mesh.instanceMatrix.needsUpdate = true;
+  const geom=new THREE.PlaneGeometry(.22,.30,4,5),pos=geom.attributes.position;
+  for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i);pos.setZ(i,.8*x*x+.025*Math.sin(y*12));}
+  geom.computeVertexNormals();
+  const variants=new Float32Array(N),fades=new Float32Array(N);
+  for(let i=0;i<N;i++)variants[i]=i%4;
+  geom.setAttribute('petalVariant',new THREE.InstancedBufferAttribute(variants,1));
+  geom.setAttribute('petalFade',new THREE.InstancedBufferAttribute(fades,1).setUsage(THREE.DynamicDrawUsage));
+  const mat=new THREE.MeshStandardMaterial({map:tx(canvas),alphaTest:.08,transparent:true,depthWrite:false,side:THREE.DoubleSide,color:0xffffff,roughness:.87,metalness:0});
+  mat.onBeforeCompile=shader=>{
+    shader.vertexShader='attribute float petalVariant; attribute float petalFade; varying float vPetalVariant; varying float vPetalFade;\n'+shader.vertexShader;
+    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPetalVariant=petalVariant;vPetalFade=petalFade;');
+    shader.fragmentShader='varying float vPetalVariant; varying float vPetalFade;\n'+shader.fragmentShader;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','vec4 petalTexel=texture2D(map,vec2((vUv.x+vPetalVariant)*.25,vUv.y)); diffuseColor*=petalTexel;diffuseColor.a*=vPetalFade;');
+  };
+  const mesh=new THREE.InstancedMesh(geom,mat,N);mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.frustumCulled=false;mesh.renderOrder=5;mesh.name='courtyard-purple-petals';
+  const roots=WORLD.courtyard.trees,list=[];
+  function spawn(p){
+    const root=roots[Math.floor(rnd()*roots.length)],a=rnd()*TAU,r=Math.sqrt(rnd())*1.9;
+    p.x=root.x+Math.cos(a)*r;p.z=root.z+Math.sin(a)*r-.35;p.y=3.2+rnd()*1.55;
+    p.vx=(rnd()-.5)*.4;p.vz=.35+rnd()*.45;p.vy=-.08-rnd()*.13;
+    p.lofted=rnd()<.18;p.gravity=p.lofted?.0018:.025;p.terminal=p.lofted?-.09:-.30;
+    if(p.lofted){p.vy=-.045-rnd()*.025;p.vz=1+rnd()*.3;}
+    p.age=0;p.life=p.lofted?48+rnd()*12:15+rnd()*13;p.phase=rnd()*TAU;p.freq=.55+rnd()*1.2;p.spin=(rnd()-.5)*1.8;p.roll=rnd()*TAU;p.tilt=rnd()*TAU;p.s=.45+rnd()*.45+(rnd()<.07?.3:0);
+  }
+  for(let i=0;i<N;i++){const p={delay:rnd()*12};spawn(p);list.push(p);}
+  scene.add(mesh);WORLD.petals={mesh,list,rnd,spawn,fades,time:0};
+  if(REDUCE)mesh.visible=false;
+  else for(let warm=0;warm<600;warm++)updatePetals(.05); // Staggered prior emissions, all starting at real crowns.
+  updatePetals(0);
+}
+const PETAL_M=new THREE.Matrix4(),PETAL_Q=new THREE.Quaternion(),PETAL_E=new THREE.Euler(),PETAL_P=new THREE.Vector3(),PETAL_S=new THREE.Vector3();
+function updatePetals(dt){
+  const steps=Math.max(1,Math.ceil(dt/.025));
+  for(let i=0;i<steps;i++)stepPetals(dt/steps);
+}
+function stepPetals(dt){
+  const system=WORLD.petals;if(!system)return;
+  const step=REDUCE?0:dt;system.time+=step;
+  for(let i=0;i<system.list.length;i++){
+    const p=system.list[i];let opacity=0;
+    if(p.delay>0){p.delay-=step;}
+    else{
+      p.age+=step;
+      const gust=Math.sin(system.time*.37+p.phase)+.4*Math.sin(system.time*1.13+p.phase*2.3);
+      const drag=1-Math.exp(-1.2*step);
+      p.vx+=(((p.lofted?-Math.sign(p.x)*.22:.15)+gust*.32)-p.vx)*drag;p.vz+=(((p.lofted?1.22:.6)+.22*Math.sin(system.time*.53+p.phase))-p.vz)*drag;
+      p.vy=Math.max(p.terminal,p.vy-p.gravity*step);
+      p.x+=p.vx*step;p.z+=p.vz*step;p.y+=p.vy*step;
+      p.roll+=p.spin*step;p.tilt+=step*(.25+.18*gust);
+      const pond=WORLD.courtyard.plan,half=pond.size/2;
+      const water=pond.centers.some(x=>Math.abs(p.x-x)<half&&Math.abs(p.z-pond.z)<half);
+      const ground=water?pond.waterY:0;
+      let clearance=Math.min(1,(p.y-ground)/.65);
+      // Fade before crossing a low stone rail; nothing visibly tunnels through it.
+      for(const x of pond.centers){const dx=Math.abs(p.x-x),dz=Math.abs(p.z-pond.z);if((Math.abs(dx-half)<.65&&dz<half+.65)||(Math.abs(dz-half)<.65&&dx<half+.65))clearance=Math.min(clearance,(p.y-1.12)/.65);}
+      const distance=Math.hypot(p.x-camera.position.x,p.y-camera.position.y,p.z-camera.position.z);
+      opacity=Math.max(0,Math.min(1,p.age/1.3,(p.life-p.age)/2,clearance,(distance-1.8)/2));
+      if(p.y<ground+.02||p.age>p.life||clearance<0){system.spawn(p);p.delay=.25+system.rnd()*1.25;opacity=0;}
+    }
+    system.fades[i]=opacity;
+    const flutter=Math.sin(p.age*p.freq+p.phase)*.14+Math.sin(p.age*2.71+p.phase*1.8)*.045;
+    PETAL_P.set(p.x+flutter,p.y,p.z+Math.sin(p.age*.83+p.phase)*.08);
+    PETAL_E.set(p.roll+flutter*3,p.tilt,Math.sin(p.age*p.freq*.77+p.phase)*.7);PETAL_Q.setFromEuler(PETAL_E);PETAL_S.setScalar(p.s);
+    PETAL_M.compose(PETAL_P,PETAL_Q,PETAL_S);system.mesh.setMatrixAt(i,PETAL_M);
+  }
+  system.mesh.instanceMatrix.needsUpdate=true;system.mesh.geometry.attributes.petalFade.needsUpdate=true;
 }
 
 /* ==================================================== 6c · the cursor wisps
@@ -3722,33 +3767,39 @@ function buildCardCloth() {
 }
 
 function buildLights() {
-  scene.add(new THREE.HemisphereLight(0xd4c6ce, 0x566575, .72));
+  scene.add(new THREE.HemisphereLight(0xc1cadd, 0x7d8587, .65));
 
-  const key = new THREE.DirectionalLight(0xffd3a0, 2.1);
-  key.position.set(-37, 28, -3);
-  key.target.position.set(0, 5, -40); scene.add(key.target);
+  const key = new THREE.DirectionalLight(0xffe8c9, 2.6);
+  key.position.set(-45, 27, 8);
+  key.target.position.set(0, 6, -37); scene.add(key.target);
   if (WANT_SHADOW) {
     key.castShadow = true;
     const S = LOW ? 1024 : 2048;
     key.shadow.mapSize.set(S, S);
     const c = key.shadow.camera;
     c.left = -48; c.right = 48; c.top = 40; c.bottom = -35; c.near = 1; c.far = 150;
-    key.shadow.bias = -0.0012; key.shadow.normalBias = .035; key.shadow.radius = 2.2;
+    key.shadow.bias = -0.00018; key.shadow.normalBias = .012; key.shadow.radius = 3.0; key.shadow.blurSamples = 8;
   }
   scene.add(key); WORLD.key = key;
 
   /* A mauve sky rim separates the roofs from the dusk horizon. */
-  const skyRim = new THREE.DirectionalLight(0xc5d0e0, .65);
+  const skyRim = new THREE.DirectionalLight(0xb9c8df, .28);
   skyRim.position.set(26, 30, -60);
   skyRim.target.position.set(0, 8, -40); scene.add(skyRim.target);
   scene.add(skyRim);
 
-  const fill = new THREE.PointLight(0x8ca9ae, 1.15, 30, 2);
+  // Broad open-sky bounce reveals vermilion columns inside the verandas;
+  // its cool colour and lack of a second shadow preserve one sun direction.
+  const courtBounce=new THREE.DirectionalLight(0xc3d1e1,.48);
+  courtBounce.position.set(0,16,38);courtBounce.target.position.set(0,7,-38);
+  scene.add(courtBounce.target);scene.add(courtBounce);
+
+  const fill = new THREE.PointLight(0x8ca9ae, .35, 30, 2);
   fill.position.set(-1, 13.5, -16.0); scene.add(fill);
 
   /* the flight is the spine of the composition — without a lamp of its own it
      falls into the same black as the ground and the eye has nothing to climb */
-  const stairL = new THREE.PointLight(0xffc693, 1.2, 17, 2);
+  const stairL = new THREE.PointLight(0xffc693, .6, 17, 2);
   stairL.position.set(0, 7.6, -26.0); scene.add(stairL);
 }
 /* ====================================================== 6 · planar mirror */
@@ -3802,7 +3853,7 @@ function initPost() {
     uniforms: {
       tS: { value: null }, tB: { value: null }, uRes: { value: new THREE.Vector2(w, h) },
       uT: { value: 0 }, uBloom: { value: .15 }, uCA: { value: 1 }, uGrain: { value: .007 },
-      uVig: { value: .25 }, uExp: { value: .88 }, uFade: { value: 1 }, uSat: { value: 1.05 }
+      uVig: { value: .25 }, uExp: { value: 1.0 }, uFade: { value: 1 }, uSat: { value: 1.0 }
     },
     vertexShader: QUAD_VS,
     fragmentShader:
@@ -3822,14 +3873,14 @@ function initPost() {
       ' c = aces(c);\n' +
       ' float l = dot(c, vec3(0.2126,0.7152,0.0722));\n' +
       ' c = mix(vec3(l), c, uSat);\n' +
-      ' c = mix(c, c*vec3(0.88,1.01,1.06), smoothstep(0.55,0.0,l)*0.80);\n' +    /* teal shadows */
-      ' c = mix(c, c*vec3(1.065,0.995,0.94), smoothstep(0.50,1.0,l)*0.26);\n' + /* warm highs   */
+      ' c = mix(c, c*vec3(0.88,1.01,1.06), smoothstep(0.55,0.0,l)*0.35);\n' +    /* teal shadows */
+      ' c = mix(c, c*vec3(1.065,0.995,0.94), smoothstep(0.50,1.0,l)*0.10);\n' + /* warm highs   */
       ' float v = smoothstep(1.22, 0.26, length(d*vec2(1.0,0.94))*1.42);\n' +
       ' c *= mix(1.0, v, uVig);\n' +
       ' float g = fract(sin(dot(vUv*uRes + uT*137.0, vec2(12.9898,78.233)))*43758.5453);\n' +
       ' c += (g-0.5)*uGrain;\n' +
       ' c *= uFade;\n' +
-      ' vec3 e = pow(max(c,0.0), vec3(1.0/2.2));\n' +
+      ' c = max(c,0.0); vec3 e = mix(c*12.92,1.055*pow(c,vec3(1.0/2.4))-.055,step(vec3(.0031308),c));\n' +
       /* A touch of contrast, applied after the encode rather than before it:
          in linear the same curve mostly crushes the shadows, and this frame is
          nearly all shadow. Pivoted low, at 0.30, so it deepens the night
@@ -3890,7 +3941,7 @@ function fitAspect(p,t,fov,progress=RIG.smooth) {
   const halfWidth=lerp(33,18,smooth(0,1.3,progress));
   const needed=halfWidth/(Math.tan(widened*Math.PI/360)*aspect)+12;
   const distance=p.distanceTo(t);_d.subVectors(p,t).normalize();p.copy(t).addScaledVector(_d,Math.max(distance,needed));
-  p.y=Math.max(3,p.y); // A wide mobile fit must never put an upward-looking eye below the court.
+  p.y=Math.max(3+nf*14*(1-smooth(0,1.8,progress)),p.y); // Lift the portrait approach enough to see the separate basins over their low stone lips.
   return widened;
 }
 function applyCamera() {
@@ -3921,6 +3972,8 @@ const SECS = [].slice.call(document.querySelectorAll('[data-cam]'));
 let anchors = [], maxScroll = 1, activeSec = 0;
 let languagePin = null;
 function measure() {
+  fitHeroSide();
+  WORD.heroHeight = SECS[0].offsetHeight;
   maxScroll = Math.max(1, document.documentElement.scrollHeight - vpH());
   anchors = SECS.map((el, i) => {
     if (i === 0) return 0;
@@ -3952,7 +4005,10 @@ window.HueExperience = {
     measure();
     languagePin = { y: state.y, progress: state.progress, base: rawProgressFor(state.y) };
   },
-  capture() { return { y: scrollY, progress: progressFor(scrollY), smooth: RIG.smooth }; },
+  capture() {
+    const atEnd = Math.abs(scrollY - Math.max(0, document.documentElement.scrollHeight - vpH())) < 3;
+    return { y: scrollY, progress: atEnd ? SECS.length - 1 : progressFor(scrollY), smooth: RIG.smooth, atEnd };
+  },
   translate(state) {
     splitHeadingWords();
     const burger = document.querySelector('.nav-burger');
@@ -3960,13 +4016,26 @@ window.HueExperience = {
     if (scene && WORD.group) { buildWordmark(); layoutWord(); }
     measure();
     if (state) {
-      languagePin = { y: state.y, progress: state.progress, base: rawProgressFor(state.y) };
-      scrollTo(0, state.y);
+      const y = state.atEnd ? maxScroll : Math.min(state.y, maxScroll);
+      languagePin = { y, progress: state.progress, base: rawProgressFor(y) };
+      scrollTo(0, y);
       RIG.prog = state.progress; RIG.smooth = state.smooth;
     }
     CARDS.forEach(C => { C.dirty = true; });
   }
 };
+
+function fitHeroSide() {
+  const side = document.querySelector('.hero-side'), text = side?.querySelector('.v');
+  if (!text) return;
+  text.style.removeProperty('font-size');
+  const base = parseFloat(getComputedStyle(text).fontSize);
+  const peek = document.querySelector('.peek');
+  const end = vpW() > 820 ? peek.offsetTop - 28 : vpH() * .48;
+  const available = Math.max(180, Math.min(vpH() * .52, end - side.offsetTop));
+  const height = text.getBoundingClientRect().height;
+  if (height > available) text.style.fontSize = (base * available / height) + 'px';
+}
 
 /* ============================================ 10 · the wordmark layout */
 function layoutWord() {
@@ -3985,7 +4054,11 @@ function layoutWord() {
     return tmpCam.position.clone().addScaledVector(v, (wordZ - tmpCam.position.z) / v.z);
   };
   const L=hit(-1,0),R=hit(1,0),narrow=vpW()/vpH()<1.05;
-  const top=hit(0,narrow?-.16:-.40),bottom=hit(0,narrow?-.44:-.80);
+  // The translated chapter index may start higher on a narrow screen.
+  // Fit the actual mesh above it rather than letting the last line cover 01/02.
+  const foot=document.querySelector('.hero-foot'),chapters=document.querySelector('.chapters');
+  const bottomPixel=narrow?Math.min(vpH()*.69,foot.offsetTop+chapters.offsetTop-14):vpH()*.90;
+  const top=hit(0,narrow?-.13:-.40),bottom=hit(0,narrow?1-2*bottomPixel/vpH():-.80);
   const scale=Math.min((R.x-L.x)*(narrow?.72:.48)/WORD.ink.w,(top.y-bottom.y)/WORD.ink.h);
   WORD.group.scale.setScalar(scale);WORD.group.position.set(0,top.y,wordZ);
   WORD.rise=WORD.ink.h*scale*1.15;
@@ -4110,6 +4183,7 @@ function wireForegroundStages() {
     const prior = activeStage;
     activeStage = stage;
     retire(prior);
+    requestAnimationFrame(() => window.HueExperience.refreshLayout());
   };
 
   const observer = new IntersectionObserver(entries => {
@@ -4457,8 +4531,9 @@ function resize() {
   measure();
 }
 
-function updateWorld(dt) {
+function updateWorld(dt,petalDt=dt) {
   WORLD.uT.value = clock;
+  if(WORLD.courtyard)WORLD.courtyard.update(clock);
 
   /* the focused chapter warms the lanterns and swells the disc */
   RIG.focusAmt = damp(RIG.focusAmt, RIG.focus >= 0 ? 1 : 0, 5, dt);
@@ -4495,11 +4570,16 @@ function updateWorld(dt) {
   if (WORD.group) {
     const near = smooth(0.02, 0.72, RIG.smooth);
     const courtFade = smooth(3,10,camera.position.z-WORD.group.position.z);
+    // Keep the existing rise/fade, but stop the hero lettering showing through
+    // the next chapter's reading surface as the document moves over the scene.
+    const readingFade = smooth(.60,.90,((WORD.heroHeight || vpH())-scrollY)/vpH());
     WORD.glyphs.forEach((g, i) => {
-      const st = clamp((WORD.reveal - i * .075) / .62, 0, 1);
+      // All translated glyphs must finish within the same 1.2 reveal window.
+      const delay = i * Math.min(.075, .58 / Math.max(1, WORD.glyphs.length - 1));
+      const st = clamp((WORD.reveal - delay) / .62, 0, 1);
       const e = easeOut(st);
       g.position.y = g.userData.baseY - (1 - e) * (WORD.ink.asc * 1.15);
-      g.material.opacity = e * (1 - near) * courtFade;
+      g.material.opacity = e * (1 - near) * courtFade * readingFade;
       g.visible = g.material.opacity > .004;
     });
   }
@@ -4510,7 +4590,7 @@ function updateWorld(dt) {
     m.material.opacity = a;
     m.visible = a > .006;
   });
-  updateLeaves(dt);
+  updatePetals(petalDt);
   updateWisps(dt);
   if (CARDS.length) CARDS.forEach(C => { const u = C.cam.userData; u.push = damp(u.push, u.want, 3.4, dt); });
 }
@@ -4518,6 +4598,7 @@ function updateWorld(dt) {
 let FRAME = 0;
 function render() {
   FRAME++;
+  if(WORLD.courtyard)WORLD.courtyard.renderReflection(camera,FRAME);
   renderer.setRenderTarget(WANT_POST ? POST.scene : null);
   renderer.clear(true, true, false);
   renderer.render(scene, camera);
@@ -4534,14 +4615,16 @@ function frame(now) {
   if (!running) return;
   const raw = (now - tPrev) / 1000 || 0;
   const dt = Math.min(raw, .05);              /* animation never jumps … */
-  tPrev = now; clock += dt;
+  tPrev = now;
+  if (programmeOpen) { queue(); return; } // Keep time suspended; no catch-up on close.
+  clock += dt;
   fadeIn = INTRO.t0 ? sat((now - INTRO.t0) / 700) : 1;
 
   if (!PERF.locked && clock > 2.2) {
     PERF.acc += raw; PERF.n++;      /* … but the governor reads the truth */
     if (PERF.n >= 40 || PERF.acc > .9) {
       const avg = PERF.acc / PERF.n; PERF.acc = 0; PERF.n = 0;
-      if (avg > .0230 && PERF.scale > .55) { PERF.scale = Math.max(.55, PERF.scale * (avg > .05 ? .64 : .85)); resize(); }
+      if (avg > .0230 && PERF.scale > PERF.floor) { PERF.scale = Math.max(PERF.floor, PERF.scale * (avg > .05 ? .64 : .85)); resize(); }
       else if (avg < .0138 && PERF.scale < 1) { PERF.scale = Math.min(1, PERF.scale + .08); resize(); }
     }
   }
@@ -4556,7 +4639,7 @@ function frame(now) {
   }
 
   applyCamera();
-  updateWorld(dt);
+  updateWorld(dt,Math.min(raw,.2)); // Petals keep real elapsed time on slower devices.
   render();
   queue();
 }
@@ -4569,17 +4652,15 @@ const JOBS = [
   ['Pouring the ground', () => { initGL(); WORLD.uT = { value: 0 }; buildRig(); buildLights(); }],
   ['Cutting the approach', () => buildShell()],
   ['Raising the hall', () => buildTemple()],
+  ['Opening the dusk sky',()=>window.HueCourtyard.loadSky({THREE,renderer,sky:WORLD.sky,LOW})],
+  ['Opening the two square ponds',()=>{WORLD.courtyard=window.HueCourtyard.build({THREE,scene,renderer,surface,stoneSet:WORLD.courtStone,cvs,tx,mulberry32,normalFromHeight,LOW,key:WORLD.key});}],
   ['Setting the gate', () => buildHuePassage()],
   ['Placing the stones', () => {
     buildBronzeColumn(32,-25,.65);buildBronzeColumn(-32,-25,.65);
   }],
-  ['Growing the maples', () => {
-    buildMaple(71,37,-31,.85);buildMaple(72,-37,-29,.8);
-    buildMaple(73,40,-45,.9);buildMaple(74,-40,-46,.9);
-  }],
   ['Painting the near grass', () => buildForeground()],
   ['Cutting the word', () => buildWordmark()],
-  ['Raising the mist', () => { buildAtmosphere(); buildLeafFall(); buildWisps(); }],
+  ['Raising the mist', () => { buildAtmosphere(); buildPetalFall(); buildWisps(); }],
   ['Polishing the water', () => {
     initPost(); buildCards(); buildCardCloth();
     WORLD.fg.forEach(m => m.layers.set(1));
@@ -4587,7 +4668,7 @@ const JOBS = [
     if (WORLD.rain) WORLD.rain.layers.set(1);
     /* the fall is all around the rig, including behind it — mirroring it
        would drop leaves into the water that are nowhere near the water */
-    if (WORLD.leaves) WORLD.leaves.mesh.layers.set(1);
+    if (WORLD.petals) WORLD.petals.mesh.layers.set(1);
     WORLD.ripples.forEach(r => r.layers.set(1));
     layoutWord(); measure();
     /* nothing that casts a shadow ever moves, so bake it once */
