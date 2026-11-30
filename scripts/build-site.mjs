@@ -6,6 +6,7 @@ const target = resolve(root, 'dist');
 await rm(target, { recursive: true, force: true });
 await mkdir(target);
 await cp(resolve(root, 'index.html'), resolve(target, 'index.html'));
+await cp(resolve(root, 'robots.txt'), resolve(target, 'robots.txt'));
 await cp(resolve(root, 'secret-pathways-assets'), resolve(target, 'secret-pathways-assets'), { recursive: true });
 try { await cp(resolve(root, 'assets'), resolve(target, 'assets'), { recursive: true }); } catch (e) { if (e.code !== 'ENOENT') throw e; }
 await writeFile(resolve(target, '_routes.json'), JSON.stringify({ version: 1, include: ['/api/rsvp'], exclude: [] }));
