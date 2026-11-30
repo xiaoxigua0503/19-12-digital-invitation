@@ -51,26 +51,43 @@
   function skyMaterial(T) {
     return new T.MeshBasicMaterial({color:0x6c6271,side:T.BackSide,depthWrite:false,fog:false});
   }
-  async function loadSky({THREE:T,renderer,sky,LOW}) {
-    const texture=await new T.RGBELoader().loadAsync('secret-pathways-assets/environment/hue-dusk-sky-'+(LOW?'2k':'4k')+'-v1.hdr');
-    texture.wrapS=T.RepeatWrapping;texture.encoding=T.LinearEncoding;
+  // The same HDR sky, log-encoded losslessly in WebP instead of a 23 MB RGBE file.
+  // Values are scene-linear after decoding; ACES/sRGB still runs once in the final composite.
+  async function skyTexture(T,url,timeout) {
+    const controller=new AbortController();let timer,expired=false;
+    const task=(async()=>{
+      const response=await fetch(url,{signal:controller.signal});
+      if(!response.ok)throw new Error('Sky HTTP '+response.status);
+      const bitmap=await createImageBitmap(await response.blob(),{imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'});
+      if(expired){bitmap.close();throw new Error('Sky decode expired');}
+      const texture=new T.Texture(bitmap);texture.flipY=false;texture.encoding=T.LinearEncoding;texture.wrapS=T.RepeatWrapping;texture.needsUpdate=true;return texture;
+    })();
+    try{return await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;controller.abort();reject(new Error('Sky timeout'));},timeout);})]);}
+    finally{clearTimeout(timer);}
+  }
+  function setSky(T,sky,texture){
     const old=sky.material;
     sky.material=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,toneMapped:true,
-      uniforms:{skyMap:{value:texture},skyExposure:{value:.11},skyYaw:{value:.44}},
+      uniforms:{skyMap:{value:texture},skyYaw:{value:.44}},
       vertexShader:'varying vec3 skyDirection;void main(){skyDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:`precision highp float;uniform sampler2D skyMap;uniform float skyExposure,skyYaw;varying vec3 skyDirection;
+      fragmentShader:`precision highp float;uniform sampler2D skyMap;uniform float skyYaw;varying vec3 skyDirection;
       void main(){vec3 d=normalize(skyDirection);vec2 uv=vec2(fract(atan(d.z,d.x)/6.28318530718+.5+skyYaw),asin(clamp(d.y,-1.,1.))/3.14159265359+.5);
-      vec3 photo=texture2D(skyMap,uv).rgb*skyExposure;
-      // Only the sky hemisphere is used. The original photographed ground and
-      // distant skyline are hidden below a low, haze-softened sky horizon.
+      vec3 photo=exp2(texture2D(skyMap,uv).rgb*3.)-1.;
       vec3 horizon=vec3(.31,.155,.105);float haze=smoothstep(.02,.16,d.y);
       gl_FragColor=vec4(mix(horizon,photo,haze),1.);
       #include <tonemapping_fragment>
       #include <encodings_fragment>
       }`});
+    if(old.uniforms?.skyMap){const previous=old.uniforms.skyMap.value;previous.image?.close?.();previous.dispose();}
     old.dispose();sky.userData.source='The Sky Is On Fire — Greg Zaal / Poly Haven, CC0';
-    // Keep the linear HDR source; the final composite owns the single tone map.
-    return texture;
+  }
+  async function loadSky({THREE:T,sky}) {
+    try{const texture=await skyTexture(T,'secret-pathways-assets/environment/hue-dusk-log-1k-v1.webp',4500);setSky(T,sky,texture);sky.userData.quality='1k';return texture;}
+    catch(error){sky.userData.quality='fallback';console.warn('[hue] Initial sky unavailable; keeping the usable scene fallback.',error.name);return null;}
+  }
+  async function upgradeSky({THREE:T,sky,LOW}) {
+    try{const quality=LOW?'2k':'4k',texture=await skyTexture(T,'secret-pathways-assets/environment/hue-dusk-log-'+quality+'-v1.webp',12000);setSky(T,sky,texture);sky.userData.quality=quality;}
+    catch(error){console.warn('[hue] Sky detail unavailable; keeping the initial sky.',error.name);}
   }
 
   function build({THREE:T,scene,renderer,surface,stoneSet,cvs,tx,mulberry32,normalFromHeight,LOW,key}) {
@@ -303,5 +320,5 @@
     return {group,ponds:poolBoxes,trees:treeRoots,reflection,reflectionCamera:mirror,stats,waters,renderReflection,update(time){uniforms.time.value=time;materialClocks.forEach(u=>u.value=time);},plan};
 
   }
-  window.HueCourtyard={plan,groundGeometry,masonryUV,skyMaterial,loadSky,ageStoneMaterial,build};
+  window.HueCourtyard={plan,groundGeometry,masonryUV,skyMaterial,loadSky,upgradeSky,ageStoneMaterial,build};
 })();

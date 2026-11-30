@@ -17,3 +17,18 @@
 Source: https://github.com/mrdoob/three.js/blob/r149/examples/jsm/loaders/RGBELoader.js
 
 All other courtyard geometry, bark/leaf/blossom cutout canvases and stone weathering are procedural project code; no external tree or railing model is used.
+
+## Log-HDR WebP derivatives (first-load optimization)
+
+`hue-dusk-log-{1k,2k,4k}-v1.webp` derives from the same CC0 4K HDR above. It stores
+`log2(1 + linearRGB × 0.11) / 3` in RGB8, with lossless WebP compression. The sky
+shader decodes `exp2(rgb × 3) - 1` **without sRGB texture decoding**. Exposure,
+orientation, azimuth, the sky dome and linear pond reflections remain the same;
+this is not a flat replacement of the scene. RGB8 quantization introduces a
+small precision difference from the original half-float HDR.
+
+Reproduce with `node scripts/encode-sky.mjs` (Python/Pillow required). Initial
+1K sky: 118,890 bytes; deferred 2K mobile: 384,100 bytes; deferred 4K desktop:
+1,286,608 bytes. The original HDR and RGBELoader stay available as source inputs;
+they are no longer fetched by the website. Sky fetch/decode is bounded, and a
+failed detail upgrade retains the initial sky rather than blocking the loader.

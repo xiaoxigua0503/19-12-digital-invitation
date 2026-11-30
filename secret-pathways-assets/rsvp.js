@@ -132,6 +132,7 @@
   if (config.musicAutoplay === true) {
     document.addEventListener('pointerdown', retryAutoplay);
     document.addEventListener('keydown', retryAutoplay);
-    startMusic(true);
+    if(window.HueStartup?.ready)startMusic(true);
+    else document.addEventListener('hue:visual-ready',()=>startMusic(true),{once:true});
   }
 })();

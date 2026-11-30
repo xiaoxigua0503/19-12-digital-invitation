@@ -1,13 +1,13 @@
 /* Edit times here once; translated copy is merged into the existing HueI18n dictionary. */
 window.HueProgrammeData = (() => {
   const groups = [
-    { id:'warmup', items:[['welcome','12:00','12:40']] },
-    { id:'ceremony', items:[['opening','12:40','12:50'],['address','12:50','13:00'],['guests','13:00','13:10'],['recognition','13:10','13:20']] },
-    { id:'celebration', items:[['folk','13:20','13:30'],['journey','13:30','13:55'],['song','13:55','14:05'],['whisper','14:05','14:30'],['dance','14:30','14:40'],['printing','14:40','15:45'],['closing','15:45','16:00']] }
+    { id:'warmup', items:[['welcome','13:30','13:35']] },
+    { id:'ceremony', items:[['opening','13:35','13:40'],['address','13:40','13:45'],['guests','13:45','14:00'],['recognition','14:00','14:15']] },
+    { id:'celebration', items:[['folk','14:15','14:35'],['journey','14:35','15:05'],['song','15:05','15:20'],['whisper','15:20','15:50'],['dance','15:50','16:00'],['printing','16:00','16:25'],['closing','16:25','16:30']] }
   ];
   const copy = {
     vi: {
-      title:'Chương trình Chạm Việt', date:'19.12.2026 · 12:00–16:00 · Giờ Trung Quốc (UTC+8)',
+      title:'Chương trình Chạm Việt', date:'19.12.2026 · 13:30–16:30 · Giờ Trung Quốc (UTC+8)',
       note:'Lịch trình dự kiến; thời lượng có thể được điều chỉnh theo thực tế.',
       open:'Xem chi tiết hoạt động', close:'Đóng chương trình', register:'Đăng ký tham dự', languages:'Ngôn ngữ chương trình',
       warmup:'Khởi động — Chạm những sắc màu Việt', ceremony:'Phần lễ — Mở lời gặp gỡ', celebration:'Phần hội — Cùng chơi, cùng cảm nhận',
@@ -25,7 +25,7 @@ window.HueProgrammeData = (() => {
       closing:['Guitar bế mạc “Một vòng Việt Nam”','Khép lại chương trình bằng tiết mục guitar, mang theo dư âm của một cuộc gặp.']
     },
     en: {
-      title:'Chạm Việt Programme', date:'19 December 2026 · 12:00–16:00 · China Standard Time (UTC+8)',
+      title:'Chạm Việt Programme', date:'19 December 2026 · 13:30–16:30 · China Standard Time (UTC+8)',
       note:'Provisional programme; timings may be adjusted on the day.',
       open:'Explore the programme', close:'Close programme', register:'Register to attend', languages:'Programme language',
       warmup:'Warm-up — A first touch of Vietnam', ceremony:'Opening ceremony — Coming together', celebration:'Cultural celebration — Play, discover and share',
@@ -43,7 +43,7 @@ window.HueProgrammeData = (() => {
       closing:['Closing guitar performance: “Một vòng Việt Nam”','A guitar performance to close the programme and leave a lasting memory of our time together.']
     },
     zh: {
-      title:'Chạm Việt 活动安排', date:'2026年12月19日 · 12:00–16:00 · 北京时间（UTC+8）',
+      title:'Chạm Việt 活动安排', date:'2026年12月19日 · 13:30–16:30 · 北京时间（UTC+8）',
       note:'以下为暂定日程，具体时间可能根据现场情况调整。',
       open:'查看活动详情', close:'关闭活动安排', register:'报名参加', languages:'活动安排语言',
       warmup:'暖场体验 — 初识越南风情', ceremony:'开幕仪式 — 相聚启幕', celebration:'文化联欢 — 共玩、共赏、共体验',

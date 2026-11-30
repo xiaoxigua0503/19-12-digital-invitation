@@ -127,7 +127,7 @@
       "note.0.pause": "Có bạn, cuộc gặp thêm trọn vẹn",
 
       "note.1.title": "Hẹn vào ngày ấy",
-      "note.1.note": "19.12.2026 · 12:00–16:00 · Giờ Trung Quốc (UTC+8)",
+      "note.1.note": "19.12.2026 · 13:30–16:30 · Giờ Trung Quốc (UTC+8)",
       "note.1.body": "Một buổi trưa tháng Mười Hai, mình hẹn nhau giữa những ngày đông Trùng Khánh. Đến nghe một câu hát, nếm một hương vị quen, cùng sẻ chia chút ấm áp từ phương Nam.",
       "note.1.pause": "Dành nhau một chiều, giữ lại một niềm vui",
 
@@ -308,7 +308,7 @@
       "note.0.pause": "Your presence makes our gathering complete",
 
       "note.1.title": "Save the date",
-      "note.1.note": "19 December 2026 · 12:00–16:00 · China Standard Time (UTC+8)",
+      "note.1.note": "19 December 2026 · 13:30–16:30 · China Standard Time (UTC+8)",
       "note.1.body": "On a December afternoon, let us meet amid the winter days of Chongqing. Come for a song, a familiar flavour and a little warmth from the south to share.",
       "note.1.pause": "An afternoon together, a happy memory to keep",
 
@@ -489,7 +489,7 @@
       "note.0.pause": "有您在，相聚更圆满",
 
       "note.1.title": "把这一天留给相聚",
-      "note.1.note": "2026年12月19日 · 12:00–16:00 · 北京时间（UTC+8）",
+      "note.1.note": "2026年12月19日 · 13:30–16:30 · 北京时间（UTC+8）",
       "note.1.body": "十二月的一个午后，我们相约在重庆的冬日里。来听一曲歌，品一口熟悉的滋味，一同分享来自南方的暖意。",
       "note.1.pause": "共度一个午后，留下一份欢喜",
 
@@ -626,24 +626,15 @@
     });
   }
 
-  const fontsReady = Promise.all([
-    document.fonts.load(
-      '400 16px HueSans',
-      Object.values(dictionary.vi).join(' ')
-    ),
-    document.fonts.load(
-      '600 320px HueSans',
-      dictionary.vi['brand.word']
-    ),
-    document.fonts.load(
-      '400 16px HueChinese',
-      Object.values(dictionary.zh).join(' ')
-    ),
-    document.fonts.load(
-      '700 320px HueChinese',
-      dictionary.zh['brand.word']
-    )
-  ]);
+  // The hero word needs one weight in the selected language, not every dictionary.
+  const initialWordFont=document.fonts.load(language==='zh'?'700 320px HueChinese':'600 320px HueSans',dictionary[language]['brand.word']);
+  const fontsReady=new Promise(resolve=>{
+    const timer=setTimeout(resolve,2000);
+    initialWordFont.then(()=>{clearTimeout(timer);resolve();},()=>{clearTimeout(timer);resolve();});
+  });
+  document.fonts.addEventListener('loadingdone',()=>{
+    if(window.HueExperience)window.HueExperience.translate(window.HueExperience.capture());
+  });
 
   function setLanguage(next) {
     if (!Object.hasOwn(dictionary, next) || next === language) {

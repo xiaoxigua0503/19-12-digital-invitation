@@ -28,6 +28,7 @@
 <link rel="shortcut icon" href="secret-pathways-assets/icons/association.ico?v=79622199c0"/>
 <link rel="apple-touch-icon" sizes="180x180" href="secret-pathways-assets/icons/association-180.png?v=79622199c0"/>
 <link href="secret-pathways-assets/fonts.css" rel="stylesheet"/>
+<link rel="preload" as="script" href="secret-pathways-assets/three.min.js"/>
 <style>
 /* ============================================================= tokens */
 :root{
@@ -307,17 +308,17 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .card:nth-child(1) .card-fr{
   background:
     linear-gradient(180deg,rgba(3,6,9,.04) 36%,rgba(3,6,9,.72) 100%),
-    url('secret-pathways-assets/generated/kage-approach.webp') center / cover no-repeat;
+    var(--card-image,none) center / cover no-repeat;
 }
 .card:nth-child(2) .card-fr{
   background:
     linear-gradient(180deg,rgba(3,6,9,.06) 36%,rgba(3,6,9,.74) 100%),
-    url('secret-pathways-assets/generated/kage-lantern-court.webp') center / cover no-repeat;
+    var(--card-image,none) center / cover no-repeat;
 }
 .card:nth-child(3) .card-fr{
   background:
     linear-gradient(180deg,rgba(3,6,9,.05) 36%,rgba(3,6,9,.74) 100%),
-    url('secret-pathways-assets/generated/kage-moonwater.webp') center / cover no-repeat;
+    var(--card-image,none) center / cover no-repeat;
 }
 .card-fr::after{ content:''; position:absolute; inset:0;
   background:linear-gradient(transparent 46%, rgba(4,6,9,.80)); pointer-events:none; }
@@ -1034,13 +1035,13 @@ html[lang="en"] .cur-head h2{max-width:none;font-size:clamp(30px,3vw,44px)}
 <!-- foreground: the wall arrives first, the pine at the edge, the grass last -->
 <div aria-hidden="true" class="fg" data-fg="gate">
 <span class="fg-el fg-wall" data-fg-in="left">
-<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/temple-wall.webp" width="2172"/>
+<img alt="" decoding="async" height="724" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/temple-wall.webp" width="2172"/>
 </span>
 <span class="fg-el fg-pine" data-fg-in="right">
-<img alt="" decoding="async" height="1536" loading="lazy" src="secret-pathways-assets/foreground/png/pine-tree.webp" width="1024"/>
+<img alt="" decoding="async" height="1536" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/pine-tree.webp" width="1024"/>
 </span>
 <span class="fg-el fg-grass" data-fg-in="up">
-<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/tall-grass.webp" width="1774"/>
+<img alt="" decoding="async" height="887" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/tall-grass.webp" width="1774"/>
 </span>
 </div>
 <div class="sec-head" data-rv="fade">
@@ -1069,16 +1070,16 @@ html[lang="en"] .cur-head h2{max-width:none;font-size:clamp(30px,3vw,44px)}
 <!-- foreground: the garden frames the mosaic from the sides and the two lower corners -->
 <div aria-hidden="true" class="fg" data-fg="pathways">
 <span class="fg-el fg-sakura fg-el--sway" data-fg-in="left">
-<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/sakura-branch.webp" width="1774"/>
+<img alt="" decoding="async" height="887" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/sakura-branch.webp" width="1774"/>
 </span>
 <span class="fg-el fg-leaves fg-el--sway" data-fg-in="right">
-<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/maple-leaves.webp" width="1774"/>
+<img alt="" decoding="async" height="887" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/maple-leaves.webp" width="1774"/>
 </span>
 <span class="fg-el fg-lantern" data-fg-in="up">
-<img alt="" decoding="async" height="1536" loading="lazy" src="secret-pathways-assets/foreground/png/stone-lantern.webp" width="1024"/>
+<img alt="" decoding="async" height="1536" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/stone-lantern.webp" width="1024"/>
 </span>
 <span class="fg-el fg-bush" data-fg-in="up">
-<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/garden-bush.webp" width="2172"/>
+<img alt="" decoding="async" height="724" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/garden-bush.webp" width="2172"/>
 </span>
 </div>
 <div class="sec-head" data-rv="fade">
@@ -1086,21 +1087,21 @@ html[lang="en"] .cur-head h2{max-width:none;font-size:clamp(30px,3vw,44px)}
 </div>
 <div class="cards" id="cards">
 <article class="card" data-cursor="" data-rv="up" data-view="0">
-<div class="card-fr" data-frame="">
+<div class="card-fr" data-background-src="secret-pathways-assets/generated/kage-approach.webp" data-frame="">
 <span class="card-ar"><svg fill="none" viewbox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg></span>
 <div class="card-lab"><b data-i18n="card.0.title">Qua Phường Môn</b><span class="locale-note" data-i18n="card.0.note">Long vân</span></div>
 </div>
 <div class="card-meta"><span data-i18n="card.0.caption">Cột đồng mở lối vào chiều</span><span>01 / 03</span></div>
 </article>
 <article class="card" data-cursor="" data-rv="up" data-view="1">
-<div class="card-fr" data-frame="">
+<div class="card-fr" data-background-src="secret-pathways-assets/generated/kage-lantern-court.webp" data-frame="">
 <span class="card-ar"><svg fill="none" viewbox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg></span>
 <div class="card-lab"><b data-i18n="card.1.title">Bậc đá, cột son</b><span class="locale-note" data-i18n="card.1.note">Nét chạm</span></div>
 </div>
 <div class="card-meta"><span data-i18n="card.1.caption">Nắng nghiêng trên thềm cũ</span><span>02 / 03</span></div>
 </article>
 <article class="card" data-cursor="" data-rv="up" data-view="2">
-<div class="card-fr" data-frame="">
+<div class="card-fr" data-background-src="secret-pathways-assets/generated/kage-moonwater.webp" data-frame="">
 <span class="card-ar"><svg fill="none" viewbox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"></path></svg></span>
 <div class="card-lab"><b data-i18n="card.2.title">Hồ Thái Dịch</b><span class="locale-note" data-i18n="card.2.note">Bóng nước</span></div>
 </div>
@@ -1113,13 +1114,13 @@ html[lang="en"] .cur-head h2{max-width:none;font-size:clamp(30px,3vw,44px)}
 <!-- foreground: a low periphery for the atlas — wall fragment, basalt, one stand of grass -->
 <div aria-hidden="true" class="fg" data-fg="lessons">
 <span class="fg-el fg-wall fg-el--flip" data-fg-in="right">
-<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/temple-wall.webp" width="2172"/>
+<img alt="" decoding="async" height="724" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/temple-wall.webp" width="2172"/>
 </span>
 <span class="fg-el fg-stones" data-fg-in="up">
-<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/basalt-stones.webp" width="2172"/>
+<img alt="" decoding="async" height="724" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/basalt-stones.webp" width="2172"/>
 </span>
 <span class="fg-el fg-grass" data-fg-in="up">
-<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/tall-grass.webp" width="1774"/>
+<img alt="" decoding="async" height="887" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/tall-grass.webp" width="1774"/>
 </span>
 </div>
 <div class="sec-head" data-rv="fade">
@@ -1168,16 +1169,16 @@ html[lang="en"] .cur-head h2{max-width:none;font-size:clamp(30px,3vw,44px)}
 <!-- foreground: the closing horizon: hill, ruins, grass, and the last branch -->
 <div aria-hidden="true" class="fg" data-fg="eternity">
 <span class="fg-el fg-hill" data-fg-in="up">
-<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/hill.webp" width="2172"/>
+<img alt="" decoding="async" height="724" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/hill.webp" width="2172"/>
 </span>
 <span class="fg-el fg-ruins" data-fg-in="left">
-<img alt="" decoding="async" height="1024" loading="lazy" src="secret-pathways-assets/foreground/png/shrine-ruins.webp" width="1536"/>
+<img alt="" decoding="async" height="1024" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/shrine-ruins.webp" width="1536"/>
 </span>
 <span class="fg-el fg-grass" data-fg-in="up">
-<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/tall-grass.webp" width="1774"/>
+<img alt="" decoding="async" height="887" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/tall-grass.webp" width="1774"/>
 </span>
 <span class="fg-el fg-sakura" data-fg-in="left">
-<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/sakura-branch.webp" width="1774"/>
+<img alt="" decoding="async" height="887" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/sakura-branch.webp" width="1774"/>
 </span>
 </div>
 <div class="eyebrow" data-i18n="closing.chapter" data-rv="fade">04 — Giữ chút chiều</div>
@@ -1219,13 +1220,13 @@ html[lang="en"] .cur-head h2{max-width:none;font-size:clamp(30px,3vw,44px)}
 <!-- foreground: one planting along the lower edge of the colophon -->
 <div aria-hidden="true" class="fg" data-fg="foot">
 <span class="fg-el fg-bush" data-fg-in="up">
-<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/garden-bush.webp" width="2172"/>
+<img alt="" decoding="async" height="724" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/garden-bush.webp" width="2172"/>
 </span>
 <span class="fg-el fg-grass" data-fg-in="up">
-<img alt="" decoding="async" height="887" loading="lazy" src="secret-pathways-assets/foreground/png/tall-grass.webp" width="1774"/>
+<img alt="" decoding="async" height="887" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/tall-grass.webp" width="1774"/>
 </span>
 <span class="fg-el fg-stones" data-fg-in="up">
-<img alt="" decoding="async" height="724" loading="lazy" src="secret-pathways-assets/foreground/png/basalt-stones.webp" width="2172"/>
+<img alt="" decoding="async" height="724" loading="lazy" data-lazy-src="secret-pathways-assets/foreground/png/basalt-stones.webp" width="2172"/>
 </span>
 </div>
 <div class="foot-grid">
@@ -1266,12 +1267,12 @@ html[lang="en"] .cur-head h2{max-width:none;font-size:clamp(30px,3vw,44px)}
 <div class="music-control" hidden><button id="music-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♫</span><span id="music-label"></span></button><span id="music-status" role="status" aria-live="polite"></span></div>
 <!-- Text source: secret-pathways-assets/i18n.js (vi / en / zh).
      data-i18n HTML is a fallback; the dictionary replaces it on page load. -->
+<script src="secret-pathways-assets/startup.js"></script>
 <script src="secret-pathways-assets/site-config.js"></script>
 <script src="secret-pathways-assets/programme-data.js"></script>
 <script src="secret-pathways-assets/i18n.js"></script>
 <script src="secret-pathways-assets/programme.js"></script>
 <script src="secret-pathways-assets/rsvp.js"></script><script src="secret-pathways-assets/three.min.js"></script>
-<script src="secret-pathways-assets/vendor/RGBELoader.js"></script>
 <script src="secret-pathways-assets/hue-courtyard.js"></script>
 <script>
 /* =====================================================================
@@ -1281,6 +1282,7 @@ html[lang="en"] .cur-head h2{max-width:none;font-size:clamp(30px,3vw,44px)}
    ===================================================================== */
 (function () {
 'use strict';
+if(window.HueStartup?.failed)return;
 
 /* ------------------------------------------------------------ 0 · basics */
 const Q      = new URLSearchParams(location.search);
@@ -3067,7 +3069,10 @@ function buildAtmosphere() {
 let programmeOpen=false;
 document.addEventListener('hue:programme-state',e=>{programmeOpen=!!e.detail.open;});
 function buildPetalFall() {
-  const N=REDUCE?6:(LOW?52:96), rnd=mulberry32(704);
+  /* Higher currents carry part of the blossom stream away from the canopy.
+     They stay seeded from the same tree line, but form occasional loose
+     clusters in the open sky instead of concentrating only at the trunks. */
+  const N=REDUCE?6:(LOW?84:156), rnd=mulberry32(704);
   // Four alpha silhouettes share one atlas; no external texture or per-frame allocation.
   const canvas=cvs(512,128),ctx=canvas.getContext('2d');
   for(let v=0;v<4;v++){
@@ -3096,14 +3101,17 @@ function buildPetalFall() {
   const mesh=new THREE.InstancedMesh(geom,mat,N);mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.frustumCulled=false;mesh.renderOrder=5;mesh.name='courtyard-purple-petals';
   const roots=WORLD.courtyard.trees,list=[];
   function spawn(p){
-    const root=roots[Math.floor(rnd()*roots.length)],a=rnd()*TAU,r=Math.sqrt(rnd())*1.9;
-    p.x=root.x+Math.cos(a)*r;p.z=root.z+Math.sin(a)*r-.35;p.y=3.2+rnd()*1.55;
+    const root=roots[Math.floor(rnd()*roots.length)],a=rnd()*TAU;
+    p.airborne=rnd()<.48;
+    const r=Math.sqrt(rnd())*(p.airborne?7.2:1.9);
+    p.x=root.x+Math.cos(a)*r;p.z=root.z+Math.sin(a)*r-(p.airborne?1.8:.35);
+    p.y=p.airborne?6.0+rnd()*5.4:3.2+rnd()*1.55;
     p.vx=(rnd()-.5)*.4;p.vz=.35+rnd()*.45;p.vy=-.08-rnd()*.13;
-    p.lofted=rnd()<.18;p.gravity=p.lofted?.0018:.025;p.terminal=p.lofted?-.09:-.30;
-    if(p.lofted){p.vy=-.045-rnd()*.025;p.vz=1+rnd()*.3;}
-    p.age=0;p.life=p.lofted?48+rnd()*12:15+rnd()*13;p.phase=rnd()*TAU;p.freq=.55+rnd()*1.2;p.spin=(rnd()-.5)*1.8;p.roll=rnd()*TAU;p.tilt=rnd()*TAU;p.s=.45+rnd()*.45+(rnd()<.07?.3:0);
+    p.lofted=p.airborne||rnd()<.18;p.gravity=p.lofted?.0018:.025;p.terminal=p.lofted?-.09:-.30;
+    if(p.lofted){p.vy=-(p.airborne?.025:.045)-rnd()*(p.airborne?.020:.025);p.vz=p.airborne?.9+rnd()*1.25:1+rnd()*.3;}
+    p.age=0;p.life=p.airborne?32+rnd()*18:(p.lofted?48+rnd()*12:15+rnd()*13);p.phase=rnd()*TAU;p.freq=.55+rnd()*1.2;p.spin=(rnd()-.5)*1.8;p.roll=rnd()*TAU;p.tilt=rnd()*TAU;p.s=p.airborne?.30+rnd()*.40:.45+rnd()*.45+(rnd()<.07?.3:0);
   }
-  for(let i=0;i<N;i++){const p={delay:rnd()*12};spawn(p);list.push(p);}
+  for(let i=0;i<N;i++){const p={delay:rnd()*(i<N*.4?3:10)};spawn(p);list.push(p);}
   scene.add(mesh);WORLD.petals={mesh,list,rnd,spawn,fades,time:0};
   if(REDUCE)mesh.visible=false;
   else for(let warm=0;warm<600;warm++)updatePetals(.05); // Staggered prior emissions, all starting at real crowns.
@@ -3124,7 +3132,8 @@ function stepPetals(dt){
       p.age+=step;
       const gust=Math.sin(system.time*.37+p.phase)+.4*Math.sin(system.time*1.13+p.phase*2.3);
       const drag=1-Math.exp(-1.2*step);
-      p.vx+=(((p.lofted?-Math.sign(p.x)*.22:.15)+gust*.32)-p.vx)*drag;p.vz+=(((p.lofted?1.22:.6)+.22*Math.sin(system.time*.53+p.phase))-p.vz)*drag;
+      const airPulse=p.airborne?(.55+.45*Math.sin(system.time*.24+p.phase*.31)):1;
+      p.vx+=(((p.lofted?-Math.sign(p.x)*.22:.15)+gust*.32*airPulse)-p.vx)*drag;p.vz+=(((p.lofted?1.22:.6)+.22*Math.sin(system.time*.53+p.phase)*airPulse)-p.vz)*drag;
       p.vy=Math.max(p.terminal,p.vy-p.gravity*step);
       p.x+=p.vx*step;p.z+=p.vz*step;p.y+=p.vy*step;
       p.roll+=p.spin*step;p.tilt+=step*(.25+.18*gust);
@@ -3136,7 +3145,7 @@ function stepPetals(dt){
       for(const x of pond.centers){const dx=Math.abs(p.x-x),dz=Math.abs(p.z-pond.z);if((Math.abs(dx-half)<.65&&dz<half+.65)||(Math.abs(dz-half)<.65&&dx<half+.65))clearance=Math.min(clearance,(p.y-1.12)/.65);}
       const distance=Math.hypot(p.x-camera.position.x,p.y-camera.position.y,p.z-camera.position.z);
       opacity=Math.max(0,Math.min(1,p.age/1.3,(p.life-p.age)/2,clearance,(distance-1.8)/2));
-      if(p.y<ground+.02||p.age>p.life||clearance<0){system.spawn(p);p.delay=.25+system.rnd()*1.25;opacity=0;}
+      if(p.y<ground+.02||p.age>p.life||clearance<0){system.spawn(p);p.delay=.18+system.rnd()*(p.airborne?1.8:1.25);opacity=0;}
     }
     system.fades[i]=opacity;
     const flutter=Math.sin(p.age*p.freq+p.phase)*.14+Math.sin(p.age*2.71+p.phase*1.8)*.045;
@@ -3734,11 +3743,13 @@ function clothPlate(img, w, h) {
   return c;
 }
 
-function buildCardCloth() {
+function buildCardCloth(frames=$$('.cards .card-fr')) {
   if (COARSE) return;                     /* no pointer to brush it with */
-  $$('.cards .card-fr').forEach(fr => {
+  frames.forEach(fr => {
+    if(fr.dataset.clothStarted)return;
     const url = (getComputedStyle(fr).backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1];
     if (!url) return;
+    fr.dataset.clothStarted="true";
     const img = new Image();
     img.onload = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -4260,6 +4271,7 @@ function wireHeroExit() {
 }
 
 function wireNav() {
+  nav.dataset.hueNavWired="true";
   let last = 0;
   const rail = $('#rail');
   const names = SECS.map((_, i) => window.HueI18n.t('rail.' + i));
@@ -4662,7 +4674,7 @@ const JOBS = [
   ['Cutting the word', () => buildWordmark()],
   ['Raising the mist', () => { buildAtmosphere(); buildPetalFall(); buildWisps(); }],
   ['Polishing the water', () => {
-    initPost(); buildCards(); buildCardCloth();
+    initPost(); buildCards();
     WORLD.fg.forEach(m => m.layers.set(1));
     WORD.glyphs.forEach(m => m.layers.set(2));
     if (WORLD.rain) WORLD.rain.layers.set(1);
@@ -4677,13 +4689,21 @@ const JOBS = [
 ];
 
 function boot() {
+  if(window.HueStartup.failed)return;
+  performance.mark('hue:boot');
+  document.addEventListener('hue:card-ready',e=>buildCardCloth([e.detail.element]));
   makeGrain();
   wireReveals(); wireForegroundStages(); wireNav(); wireHeroExit(); wireFocus(); wireCursor();
   document.body.classList.add('is-locked');
   let i = 0;
   const step = () => {
+    if(window.HueStartup.failed)return;
     const j = JOBS[i];
+    const stage=i;performance.mark('hue:job:'+stage+':start');
     const done = () => {
+      if(window.HueStartup.failed)return;
+      performance.mark('hue:job:'+stage+':end');
+      performance.measure('hue:job:'+j[0],'hue:job:'+stage+':start','hue:job:'+stage+':end');
       i++;
       const p = i / JOBS.length;
       preFill.style.right = ((1 - p) * 100).toFixed(1) + '%';
@@ -4706,11 +4726,13 @@ function fallback(err) {
   document.body.classList.add('no-webgl');
   document.body.classList.remove('is-locked');
   preEl.classList.add('done');
+  window.HueStartup.complete();
   $$('[data-rv], .mask-line').forEach(e => e.classList.add('rv-in'));
   window.__hue = { fallback: true, error: String(err && err.message || err) };
 }
 
 function start() {
+  if(window.HueStartup.failed)return;
   addEventListener('resize', () => { resize(); }, { passive: true });
   addEventListener('orientationchange', () => setTimeout(resize, 250));
   document.addEventListener('visibilitychange', () => {
@@ -4727,9 +4749,7 @@ function start() {
     RIG.smooth = RIG.prog = progressFor(anchors[n]);
     $$('[data-rv], .mask-line').forEach(e => e.classList.add('rv-in'));
     document.body.classList.remove('is-locked');
-    preEl.classList.add('done');
   } else {
-    preEl.classList.add('done');
     setTimeout(() => {
       document.body.classList.remove('is-locked');
       $('#hero').querySelectorAll('[data-rv], .mask-line').forEach((e, i) =>
@@ -4738,6 +4758,19 @@ function start() {
   }
   running = true; tPrev = performance.now();
   INTRO.t0 = shot !== null ? 0 : (REDUCE ? performance.now() - 4000 : performance.now());
+  try {
+    performance.mark('hue:first-render:start');
+    applyCamera();updateWorld(0);render();
+    if(renderer.getContext().isContextLost())throw new Error('WebGL context lost before first frame');
+    performance.mark('hue:first-frame');
+    performance.measure('hue:first-render','hue:first-render:start','hue:first-frame');
+  } catch(error) {running=false;fallback(error);return;}
+  requestAnimationFrame(()=>{
+    preEl.classList.add('done');performance.mark('hue:loader-closed');
+    window.HueStartup.complete();
+    const upgrade=()=>window.HueCourtyard.upgradeSky({THREE,sky:WORLD.sky,LOW});
+    if('requestIdleCallback' in window)requestIdleCallback(upgrade,{timeout:1800});else setTimeout(upgrade,1200);
+  });
   queue();
   window.__hue = { RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST, renderer: renderer, scene: scene, camera: camera, anchors: () => anchors };
 }

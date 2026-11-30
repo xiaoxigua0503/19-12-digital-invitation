@@ -5,9 +5,11 @@ import vm from 'node:vm';
 const sandbox={window:{}};
 vm.runInNewContext(readFileSync(new URL('../secret-pathways-assets/programme-data.js',import.meta.url),'utf8'),sandbox);
 const {groups,dictionary}=sandbox.window.HueProgrammeData;
-test('programme contains every activity, contiguous noon–16:00, with shared times',()=>{
+test('programme keeps every activity contiguous and agrees with translated overview times',()=>{
   const rows=groups.flatMap(g=>g.items);
-  assert.equal(groups.length,3);assert.equal(rows.length,12);assert.equal(rows[0][1],'12:00');assert.equal(rows.at(-1)[2],'16:00');
+  assert.equal(groups.length,3);assert.equal(rows.length,12);
+  const interval=rows[0][1]+'–'+rows.at(-1)[2];
+  for(const lang of ['vi','en','zh'])assert.ok(dictionary[lang]['programme.date'].includes(interval),lang+': overview must match shared timeline');
   const minutes=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
   rows.forEach(([id,start,end],i)=>{assert.ok(minutes(end)>minutes(start),id);if(i)assert.equal(start,rows[i-1][2]);});
   assert.equal(new Set(rows.map(r=>r[0])).size,rows.length);
